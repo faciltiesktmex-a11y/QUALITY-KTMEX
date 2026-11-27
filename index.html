@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#10263d"><meta name="description" content="Quality Board KTMEX - Balanced Scorecard SQDCP">
+  <meta name="theme-color" content="#10263d"><link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png"><meta name="description" content="Quality Board KTMEX - Balanced Scorecard SQDCP">
   <link rel="manifest" href="manifest.webmanifest">
   <title>Quality Board KTMEX</title>
 <style>
@@ -15,6 +15,23 @@
 
 .summary-value,.kpi-result,.p-code,.period-tag{font-family:"Space Mono",monospace}
 
+
+/* ---- 2.0.1 ---- */
+.attention-item{width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit}.attention-item:hover{border-color:#a9c7d2;transform:translateY(-1px)}
+.connection[data-state=err] i{background:#f87171;box-shadow:0 0 0 4px #f8717122}.connection[data-state=off] i{background:#fbbf24;box-shadow:0 0 0 4px #fbbf2422}
+.app-shell.loading .main-area{cursor:progress}.app-shell.loading .topbar:after{content:"";position:fixed;left:248px;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,#2563EB,transparent);background-size:50% 100%;animation:qbload 1s linear infinite;z-index:30}
+@keyframes qbload{from{background-position:-50% 0}to{background-position:150% 0}}
+.btn:disabled,.is-busy{opacity:.65;cursor:progress;transform:none!important}
+.kpi-card:after{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:0 3px 3px 0;background:var(--st,#cbd5e1)}
+.kpi-card.kpi-dept{background:#fcfdff;border-style:dashed}.kpi-card.kpi-calc{background:linear-gradient(180deg,#f8fafc,#fff)}
+.tag{display:inline-block;font-style:normal;font-size:8.5px;font-weight:850;letter-spacing:.06em;padding:2px 7px;border-radius:20px;background:#10263d;color:#fff;vertical-align:middle;margin-left:3px}.tag.dept{background:#e0f2fe;color:#0369a1}
+.calc-note{font-size:10px!important;margin:0!important}
+.permission-tag.readonly{background:#f1f5f9;color:#64748b}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}.row-actions .btn{padding:7px 11px;font-size:11px}
+.toast[data-kind=error]{background:#7f1d1d}.toast[data-kind=ok]{background:#14532d}
+.modal-actions .spacer{margin-right:auto}.btn.danger{background:#fee2e2;color:#991b1b}
+.form-hint{font-size:11px;color:#8795a3;font-weight:500}
+@media(max-width:760px){.app-shell.loading .topbar:after{left:0}}
 </style></head>
 <body>
   <div id="loginView" class="login-shell">
@@ -34,7 +51,7 @@
 
   <div id="appView" class="app-shell hidden">
     <aside id="sidebar" class="sidebar">
-      <div class="side-brand"><div class="brand-mini">QB</div><div><b>QUALITY BOARD</b><small>KTMEX · V2.0</small></div></div>
+      <div class="side-brand"><div class="brand-mini">QB</div><div><b>QUALITY BOARD</b><small>KTMEX · V2.0.1</small></div></div>
       <div class="side-caption">MENÚ PRINCIPAL</div>
       <button class="nav-item active" data-view="dashboard"><span>▦</span> Resumen ejecutivo</button>
       <div class="side-caption">PILARES SQDCP</div>
@@ -44,15 +61,15 @@
       <button class="nav-item" data-pillar="C"><i class="pillar-dot c"></i> Costo <small>C</small></button>
       <button class="nav-item" data-pillar="P"><i class="pillar-dot p"></i> Personal <small>P</small></button>
       <div id="adminNav" class="admin-nav hidden"><div class="side-caption">ADMINISTRACIÓN</div><button class="nav-item" data-view="users"><span>♙</span> Usuarios</button><button class="nav-item" data-view="audit"><span>≡</span> Bitácora</button></div>
-      <div class="side-bottom"><div class="connection"><i></i><span>Conectado a base central</span></div><div class="version">Quality Board KTMEX · 2.0.0</div></div>
+      <div class="side-bottom"><div class="connection" id="connection" data-state="ok"><i></i><span id="connectionText">Conectado a base central</span></div><div class="version">Quality Board KTMEX · 2.0.1<span id="backendVersion"></span></div></div>
     </aside>
 
     <main class="main-area">
-      <header class="topbar"><button id="menuToggle" class="icon-btn mobile-only" aria-label="Menú">☰</button><div><div class="top-eyebrow">KTMEX / QUALITY MANAGEMENT</div><div id="pageTitle" class="page-title">Resumen ejecutivo</div></div><div class="top-actions"><button id="installBtn" class="btn secondary install-btn hidden">⇩ Instalar app</button><div class="period-control"><label for="yearSelect">Año</label><select id="yearSelect"></select><label for="monthSelect">Mes</label><select id="monthSelect"></select></div><div class="user-chip"><div id="userAvatar" class="avatar">U</div><div><b id="userName">Usuario</b><small id="userRole">Responsable</small></div></div><button id="logoutBtn" class="logout-btn" title="Cerrar sesión">↪</button></div></header>
+      <header class="topbar"><button id="menuToggle" class="icon-btn mobile-only" aria-label="Menú">☰</button><div><div class="top-eyebrow">KTMEX / QUALITY MANAGEMENT</div><div id="pageTitle" class="page-title">Resumen ejecutivo</div></div><div class="top-actions"><button id="installBtn" class="btn secondary install-btn hidden">⇩ Instalar app</button><div class="period-control"><label for="yearSelect">Año</label><select id="yearSelect"></select><label for="monthSelect">Mes</label><select id="monthSelect"></select></div><div class="user-chip"><div id="userAvatar" class="avatar">U</div><div><b id="userName">Usuario</b><small id="userRole">Responsable</small></div></div><button id="pwBtn" class="icon-btn" title="Cambiar contraseña" aria-label="Cambiar contraseña">🔑</button><button id="logoutBtn" class="logout-btn" title="Cerrar sesión" aria-label="Cerrar sesión">↪</button></div></header>
 
       <section id="dashboardView" class="view-section">
         <div class="welcome-row"><div><div class="eyebrow">PANEL DE DESEMPEÑO</div><h1>Indicadores SQDCP</h1><p class="muted">Seguimiento de objetivos y resultados del periodo seleccionado.</p></div><div class="period-tag" id="periodTag">—</div></div>
-        <div class="summary-grid"><article class="summary-card total"><div class="summary-label">INDICADORES</div><div id="totalCount" class="summary-value">0</div><div class="summary-note">Indicadores visibles</div></article><article class="summary-card green"><div class="summary-label">EN META</div><div id="greenCount" class="summary-value">0</div><div class="summary-note">Cumplimiento satisfactorio</div></article><article class="summary-card yellow"><div class="summary-label">EN ALERTA</div><div id="yellowCount" class="summary-value">0</div><div class="summary-note">Desviación de hasta 5%</div></article><article class="summary-card red"><div class="summary-label">FUERA DE META</div><div id="redCount" class="summary-value">0</div><div class="summary-note">Requiere atención</div></article></div>
+        <div class="summary-grid"><article class="summary-card total"><div class="summary-label">INDICADORES</div><div id="totalCount" class="summary-value">0</div><div class="summary-note" id="notEvalNote">Indicadores del scorecard</div></article><article class="summary-card green"><div class="summary-label">EN META</div><div id="greenCount" class="summary-value">0</div><div class="summary-note">Cumplimiento satisfactorio</div></article><article class="summary-card yellow"><div class="summary-label">EN ALERTA</div><div id="yellowCount" class="summary-value">0</div><div class="summary-note">Desviación de hasta 5%</div></article><article class="summary-card red"><div class="summary-label">FUERA DE META</div><div id="redCount" class="summary-value">0</div><div class="summary-note">Requiere atención</div></article></div>
         <div class="section-heading"><div><h2>Desempeño por pilar</h2><p class="muted">Selecciona un pilar para consultar sus indicadores.</p></div></div>
         <div id="pillarGrid" class="pillar-grid"></div>
         <div class="section-heading"><div><h2>Indicadores que requieren atención</h2><p class="muted">Resultados amarillos y rojos del periodo.</p></div></div>
@@ -69,40 +86,236 @@
     </main>
   </div>
 
-  <div id="resultModal" class="modal-backdrop hidden"><div class="modal-card"><div class="modal-head"><div><div class="eyebrow">CAPTURA DE RESULTADO</div><h2 id="modalKpiName">Indicador</h2><p id="modalKpiMeta" class="muted"></p></div><button class="icon-btn" data-close="resultModal">✕</button></div><form id="resultForm"><input type="hidden" id="resultKpiId"><label>Resultado del periodo<input id="resultValue" type="number" step="any" required placeholder="Ej. 95.5"></label><label>Comentario / observaciones<textarea id="resultComment" rows="3" placeholder="Comentario opcional"></textarea></label><div class="modal-actions"><button type="button" class="btn secondary" data-close="resultModal">Cancelar</button><button type="submit" class="btn primary">Guardar resultado</button></div></form></div></div>
+  <div id="resultModal" class="modal-backdrop hidden"><div class="modal-card"><div class="modal-head"><div><div class="eyebrow">CAPTURA DE RESULTADO</div><h2 id="modalKpiName">Indicador</h2><p id="modalKpiMeta" class="muted"></p></div><button class="icon-btn" data-close="resultModal">✕</button></div><form id="resultForm"><input type="hidden" id="resultKpiId"><label>Resultado del periodo<input id="resultValue" type="text" inputmode="decimal" autocomplete="off" required placeholder="Ej. 95.5 o 95,5"></label><label>Comentario / observaciones<textarea id="resultComment" rows="3" placeholder="Comentario opcional"></textarea></label><p id="resultError" class="error-text" role="alert"></p><div class="modal-actions"><button type="button" id="clearResult" class="btn danger spacer hidden">Borrar resultado</button><button type="button" class="btn secondary" data-close="resultModal">Cancelar</button><button type="submit" class="btn primary">Guardar resultado</button></div></form></div></div>
 
-  <div id="userModal" class="modal-backdrop hidden"><div class="modal-card"><div class="modal-head"><div><div class="eyebrow">ADMINISTRACIÓN</div><h2>Nuevo usuario</h2><p class="muted">La contraseña se almacena mediante hash y salt.</p></div><button class="icon-btn" data-close="userModal">✕</button></div><form id="userForm"><label>Nombre completo<input id="newDisplayName" required></label><label>Nombre de usuario<input id="newUsername" required minlength="3" maxlength="40"></label><label>Contraseña inicial<input id="newPassword" type="password" required minlength="12" autocomplete="new-password"></label><label>Pilar asignado<select id="newPillar" required><option value="S">Seguridad</option><option value="Q">Calidad</option><option value="D">Entrega</option><option value="C">Costo</option><option value="P">Personal</option></select></label><div class="modal-actions"><button type="button" class="btn secondary" data-close="userModal">Cancelar</button><button type="submit" class="btn primary">Crear usuario</button></div></form></div></div>
+  <div id="userModal" class="modal-backdrop hidden"><div class="modal-card"><div class="modal-head"><div><div class="eyebrow">ADMINISTRACIÓN</div><h2 id="userModalTitle">Nuevo usuario</h2><p class="muted" id="userModalHint">La contraseña se almacena mediante hash, salt y pepper del servidor.</p></div><button class="icon-btn" data-close="userModal">✕</button></div><form id="userForm"><input type="hidden" id="editUserId"><label>Nombre completo<input id="newDisplayName" required></label><label>Nombre de usuario<input id="newUsername" required minlength="3" maxlength="40"></label><label><span id="pwLabelText">Contraseña inicial</span><input id="newPassword" type="password" required minlength="12" autocomplete="new-password"><span class="form-hint">Mínimo 12 caracteres y sin incluir el nombre de usuario.</span></label><label>Pilar asignado<select id="newPillar" required><option value="S">Seguridad</option><option value="Q">Calidad</option><option value="D">Entrega</option><option value="C">Costo</option><option value="P">Personal</option></select></label><p id="userError" class="error-text" role="alert"></p><div class="modal-actions"><button type="button" class="btn secondary" data-close="userModal">Cancelar</button><button type="submit" id="userSubmit" class="btn primary">Crear usuario</button></div></form></div></div>
+  <div id="pwModal" class="modal-backdrop hidden"><div class="modal-card"><div class="modal-head"><div><div class="eyebrow">SEGURIDAD DE LA CUENTA</div><h2>Cambiar contraseña</h2><p class="muted">Al cambiarla se cierran tus sesiones abiertas en otros equipos.</p></div><button class="icon-btn" data-close="pwModal">✕</button></div><form id="pwForm"><input type="text" autocomplete="username" style="display:none"><label>Contraseña actual<input id="pwCurrent" type="password" required autocomplete="current-password"></label><label>Nueva contraseña<input id="pwNew" type="password" required minlength="12" autocomplete="new-password"><span class="form-hint">Mínimo 12 caracteres y sin incluir tu nombre de usuario.</span></label><label>Confirmar nueva contraseña<input id="pwNew2" type="password" required minlength="12" autocomplete="new-password"></label><p id="pwError" class="error-text" role="alert"></p><div class="modal-actions"><button type="button" class="btn secondary" data-close="pwModal">Cancelar</button><button type="submit" class="btn primary">Cambiar contraseña</button></div></form></div></div>
   <div id="toast" class="toast"></div>
-  <script>window.QB_CONFIG={API_URL:'https://script.google.com/macros/s/AKfycbyjhOeEPVJ70v745Hu9G2rrLA-sWOjxfhjNdSh223H04rWDNlQ3y9-IKBXRUk8D8wEv/exec',APP_NAME:'Quality Board KTMEX',VERSION:'2.0.0'};</script><script>
+  <script>window.QB_CONFIG={API_URL:'https://script.google.com/macros/s/AKfycbyjhOeEPVJ70v745Hu9G2rrLA-sWOjxfhjNdSh223H04rWDNlQ3y9-IKBXRUk8D8wEv/exec',APP_NAME:'Quality Board KTMEX',VERSION:'2.0.1'};</script><script>
+/* Quality Board KTMEX 2.0.1 — frontend logic */
 const PILLARS={S:{name:'Seguridad',color:'#dc2626'},Q:{name:'Calidad',color:'#2563eb'},D:{name:'Entrega',color:'#d97706'},C:{name:'Costo',color:'#059669'},P:{name:'Personal',color:'#7c3aed'}};
 const MONTHS=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-const $=id=>document.getElementById(id);let deferredInstallPrompt=null;let state={token:sessionStorage.getItem('qb_token')||'',user:null,dashboard:null,view:'dashboard',pillar:null,users:[]};
+const STATUS={g:'EN META',y:'ALERTA',r:'FUERA DE META',n:'SIN DATOS',x:'SIN META NUMÉRICA'};
+const $=id=>document.getElementById(id);
+let deferredInstallPrompt=null;
+let state={token:sessionStorage.getItem('qb_token')||'',user:null,dashboard:null,view:'dashboard',pillar:null,users:[],loadSeq:0};
+
 function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const st=s=>Object.prototype.hasOwnProperty.call(STATUS,s)?s:'n';                       // only known status codes reach class names
+function fmt(v,unit){if(v===null||v===undefined||v==='')return '—';const n=Number(v);if(!isFinite(n))return escapeHtml(v);const s=(Math.abs(n)>=1000?Math.round(n):Math.round(n*100)/100).toLocaleString('es-MX');return unit==='%'?s+'%':unit==='USD'?'$'+s:s;}
+function parseNum(s){s=String(s??'').trim().replace(/\s/g,'');if(s==='')return '';if(/^-?\d+,\d+$/.test(s))s=s.replace(',','.');else s=s.replace(/,/g,'');return /^-?(\d+\.?\d*|\.\d+)$/.test(s)?s:null;}
+
+// ---------- API ----------
+class ApiError extends Error{constructor(msg,code){super(msg);this.code=code||'';}}
+function setConnection(mode,text){const el=$('connection');if(!el)return;el.dataset.state=mode;$('connectionText').textContent=text;}
 async function api(action,data={}){
- const url=window.QB_CONFIG?.API_URL||'';if(!url||url.includes('PEGA_AQUI'))throw new Error('Falta configurar la URL de Google Apps Script dentro de index.html.');
- const payload={action,token:state.token,...data};
- const response=await fetch(url,{method:'POST',mode:'cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
- const text=await response.text();let result;try{result=JSON.parse(text)}catch(e){throw new Error('Respuesta no válida del servidor. Verifica la implementación de Apps Script y el acceso de la aplicación.');}
- if(!result.success)throw new Error(result.error||'No se pudo completar la operación.');return result;
+  const url=window.QB_CONFIG?.API_URL||'';
+  if(!url||url.includes('PEGA_AQUI'))throw new ApiError('Falta configurar la URL de Google Apps Script dentro de index.html.');
+  if(!navigator.onLine){setConnection('off','Sin conexión a internet');throw new ApiError('Sin conexión a internet. Revisa la red e intenta de nuevo.');}
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),45000);
+  let response;
+  try{response=await fetch(url,{method:'POST',mode:'cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:state.token,...data}),signal:ctrl.signal});}
+  catch(e){setConnection('err','Sin comunicación con la base central');
+    throw new ApiError(e.name==='AbortError'?'El servidor tardó demasiado en responder. Intenta de nuevo.':'No se pudo conectar con la base central. Revisa la conexión; si persiste, verifica que la implementación de Apps Script tenga acceso "Cualquier persona".');}
+  finally{clearTimeout(timer);}
+  const text=await response.text();let result;
+  try{result=JSON.parse(text);}catch(e){setConnection('err','Respuesta no válida del servidor');throw new ApiError('Respuesta no válida del servidor. Verifica la implementación de Apps Script y su acceso "Cualquier persona".');}
+  setConnection('ok','Conectado a base central');
+  if(!result.success){
+    if(result.code==='AUTH'&&action!=='login'&&action!=='me'){sessionLost(result.error);}
+    throw new ApiError(result.error||'No se pudo completar la operación.',result.code);
+  }
+  return result;
 }
-function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2800)}
-function showLogin(){ $('loginView').classList.remove('hidden');$('appView').classList.add('hidden'); }
-function showApp(){ $('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('userName').textContent=state.user.displayName;$('userRole').textContent=state.user.role==='ADMIN'?'Administrador general':'Responsable · '+(PILLARS[state.user.pillar]?.name||'');$('userAvatar').textContent=(state.user.displayName||'U').trim().charAt(0).toUpperCase();$('adminNav').classList.toggle('hidden',state.user.role!=='ADMIN'); }
-async function login(e){e.preventDefault();$('loginError').textContent='';const btn=$('loginForm').querySelector('button');btn.disabled=true;try{const r=await api('login',{username:$('loginUser').value,password:$('loginPass').value});state.token=r.token;state.user=r.user;sessionStorage.setItem('qb_token',state.token);showApp();await loadDashboard();}catch(err){$('loginError').textContent=err.message;}finally{btn.disabled=false;}}
-async function boot(){window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;$('installBtn').classList.remove('hidden')});$('installBtn').addEventListener('click',async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$('installBtn').classList.add('hidden')});window.addEventListener('appinstalled',()=>{$('installBtn').classList.add('hidden');toast('Quality Board quedó instalado.')});const y=new Date().getFullYear(),m=new Date().getMonth()+1;for(let i=y-2;i<=y+1;i++)$('yearSelect').add(new Option(i,i));$('yearSelect').value=y;MONTHS.forEach((x,i)=>$('monthSelect').add(new Option(x,i+1)));$('monthSelect').value=m;$('loginForm').addEventListener('submit',login);$('yearSelect').addEventListener('change',loadDashboard);$('monthSelect').addEventListener('change',loadDashboard);$('logoutBtn').addEventListener('click',logout);$('menuToggle').addEventListener('click',()=>$('sidebar').classList.toggle('open'));$('addUserBtn').addEventListener('click',()=>$('userModal').classList.remove('hidden'));$('userForm').addEventListener('submit',createUser);$('resultForm').addEventListener('submit',saveResult);$('refreshAudit').addEventListener('click',loadAudit);document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).classList.add('hidden')));document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.view)));document.querySelectorAll('[data-pillar]').forEach(b=>b.addEventListener('click',()=>navigate('pillar',b.dataset.pillar)));if('serviceWorker'in navigator)navigator.serviceWorker.register('./service-worker.js').catch(()=>{});if(state.token){try{const me=await api('me');state.user=me.user;showApp();await loadDashboard();}catch(e){sessionStorage.removeItem('qb_token');state.token='';showLogin();}}else showLogin();}
-async function logout(){try{await api('logout')}catch(e){}sessionStorage.removeItem('qb_token');state.token='';state.user=null;showLogin();}
-function navigate(view,pillar){state.view=view;state.pillar=pillar||null;document.querySelectorAll('.view-section').forEach(x=>x.classList.add('hidden'));document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));if(view==='dashboard'){$('dashboardView').classList.remove('hidden');document.querySelector('[data-view="dashboard"]').classList.add('active');$('pageTitle').textContent='Resumen ejecutivo';loadDashboard();}else if(view==='pillar'){$('pillarView').classList.remove('hidden');document.querySelector(`[data-pillar="${pillar}"]`)?.classList.add('active');$('pageTitle').textContent=PILLARS[pillar].name;renderPillar();}else{$(view+'View').classList.remove('hidden');document.querySelector(`[data-view="${view}"]`)?.classList.add('active');$('pageTitle').textContent=view==='users'?'Administración de usuarios':'Bitácora del sistema';if(view==='users')loadUsers();if(view==='audit')loadAudit();}$('sidebar').classList.remove('open');}
-async function loadDashboard(){try{const year=Number($('yearSelect').value),month=Number($('monthSelect').value);const r=await api('dashboard',{year,month});state.dashboard=r;$('periodTag').textContent=MONTHS[month-1]+' '+year;$('totalCount').textContent=r.cards.length;$('greenCount').textContent=r.counts.g;$('yellowCount').textContent=r.counts.y;$('redCount').textContent=r.counts.r;renderPillars(r);renderAttention(r);$('lastRefresh').textContent='Actualizado '+new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});if(state.view==='pillar')renderPillar();}catch(e){toast(e.message);}}
-function renderPillars(r){$('pillarGrid').innerHTML=Object.entries(PILLARS).map(([id,p])=>{const a=r.cards.filter(k=>k.pillar===id),c={g:0,y:0,r:0,n:0,x:0};a.forEach(k=>c[k.status]++);return `<button class="pillar-card" style="--pc:${p.color}" data-pillar-card="${id}"><div class="p-code">${id}</div><b>${p.name}</b><small>${a.length} indicadores</small><div class="mini-counts"><span style="--dot:#22a06b">${c.g}</span><span style="--dot:#eab308">${c.y}</span><span style="--dot:#ef4444">${c.r}</span></div></button>`}).join('');document.querySelectorAll('[data-pillar-card]').forEach(b=>b.addEventListener('click',()=>navigate('pillar',b.dataset.pillarCard)));}
-function renderAttention(r){const items=r.cards.filter(x=>['y','r'].includes(x.status));$('attentionList').innerHTML=items.length?items.map(k=>`<div class="attention-item" style="--status:${k.status==='r'?'#ef4444':'#eab308'}"><div><b>${escapeHtml(k.name)}</b><small>${PILLARS[k.pillar].name} · ${k.result??'—'} ${escapeHtml(k.unit)}</small></div><span class="status-pill status-${k.status}">${k.status==='r'?'FUERA DE META':'EN ALERTA'}</span></div>`).join(''):'<div class="table-card" style="padding:18px;color:#64748b;font-size:12px">No hay indicadores amarillos o rojos en el periodo seleccionado.</div>';}
-function renderPillar(){if(!state.dashboard)return;const p=PILLARS[state.pillar];$('pillarEyebrow').textContent='PILAR SQDCP · '+state.pillar;$('pillarTitle').textContent=p.name;$('pillarDescription').textContent='Indicadores, objetivos y resultados del periodo seleccionado.';$('pillarPermission').textContent=state.user.role==='ADMIN'?'Administración completa':(state.user.pillar===state.pillar?'Permiso de captura':'Solo consulta');const canEdit=state.user.role==='ADMIN'||state.user.pillar===state.pillar;const list=state.dashboard.cards.filter(k=>k.pillar===state.pillar);$('kpiGrid').innerHTML=list.map(k=>`<article class="kpi-card"><div class="kpi-top"><h3>${escapeHtml(k.name)}</h3><span class="status-pill status-${k.status}">${statusLabel(k.status)}</span></div><div class="kpi-result">${k.result===null?'—':escapeHtml(k.result)}</div><div class="kpi-unit">${escapeHtml(k.unit)} · ${escapeHtml(k.objective||'Sin meta numérica')}</div><div class="kpi-meta"><b>Responsable:</b> ${escapeHtml(k.responsible||'—')}<br><b>Fórmula:</b> ${escapeHtml(k.formula||'No especificada')}</div><div class="kpi-actions"><span class="muted">${k.updatedAt?'Actualizado':'Sin captura'}</span><button data-capture="${escapeHtml(k.id)}" ${canEdit?'':'disabled'}>${k.result===null?'Capturar':'Editar resultado'}</button></div></article>`).join('');document.querySelectorAll('[data-capture]').forEach(b=>b.addEventListener('click',()=>openResult(b.dataset.capture)));}
-function statusLabel(s){return ({g:'EN META',y:'ALERTA',r:'FUERA DE META',n:'SIN DATOS',x:'SIN META NUMÉRICA'})[s]||s;}
-function openResult(id){const k=state.dashboard.cards.find(x=>x.id===id);if(!k)return;$('resultKpiId').value=id;$('modalKpiName').textContent=k.name;$('modalKpiMeta').textContent=PILLARS[k.pillar].name+' · '+MONTHS[Number($('monthSelect').value)-1]+' '+$('yearSelect').value+' · Objetivo: '+(k.objective||'No definido');$('resultValue').value=k.result??'';$('resultComment').value=k.comment||'';$('resultModal').classList.remove('hidden');}
-async function saveResult(e){e.preventDefault();try{await api('saveResult',{kpiId:$('resultKpiId').value,year:Number($('yearSelect').value),month:Number($('monthSelect').value),value:$('resultValue').value,comment:$('resultComment').value});$('resultModal').classList.add('hidden');toast('Resultado guardado correctamente.');await loadDashboard();}catch(err){toast(err.message);}}
-async function loadUsers(){try{const r=await api('listUsers');state.users=r.users;$('usersTable').innerHTML=r.users.map(u=>`<tr><td><b>${escapeHtml(u.username)}</b></td><td>${escapeHtml(u.displayName)}</td><td>${u.role==='ADMIN'?'Administrador':'Responsable'}</td><td>${u.role==='ADMIN'?'Todos los pilares':escapeHtml(PILLARS[u.pillar]?.name||u.pillar)}</td><td><span class="status-pill ${u.active?'status-g':'status-r'}">${u.active?'ACTIVO':'INACTIVO'}</span></td><td>${u.role==='ADMIN'?'—':`<button class="btn secondary" data-toggle-user="${escapeHtml(u.userId)}" data-active="${u.active}">${u.active?'Desactivar':'Activar'}</button>`}</td></tr>`).join('');document.querySelectorAll('[data-toggle-user]').forEach(b=>b.addEventListener('click',()=>toggleUser(b.dataset.toggleUser,b.dataset.active==='true')));}catch(e){toast(e.message);}}
-async function createUser(e){e.preventDefault();try{await api('saveUser',{user:{displayName:$('newDisplayName').value,username:$('newUsername').value,password:$('newPassword').value,role:'USER',pillar:$('newPillar').value}});$('userModal').classList.add('hidden');$('userForm').reset();toast('Usuario creado.');loadUsers();}catch(err){toast(err.message);}}
-async function toggleUser(userId,active){if(!confirm(active?'¿Desactivar este usuario?':'¿Activar este usuario?'))return;try{await api('setUserActive',{userId,active:!active});toast('Estado actualizado.');loadUsers();}catch(e){toast(e.message);}}
-async function loadAudit(){try{const r=await api('getAudit',{limit:150});$('auditTable').innerHTML=r.items.map(x=>`<tr><td>${new Date(x.timestamp).toLocaleString('es-MX')}</td><td>${escapeHtml(x.username)}</td><td>${escapeHtml(x.action)}</td><td>${escapeHtml(x.entity)}</td><td>${escapeHtml(x.details)}</td></tr>`).join('')||'<tr><td colspan="5">Sin movimientos registrados.</td></tr>';}catch(e){toast(e.message);}}
+function sessionLost(msg){sessionStorage.removeItem('qb_token');state.token='';state.user=null;state.dashboard=null;closeModals();showLogin();$('loginError').textContent=msg||'Tu sesión terminó. Inicia sesión nuevamente.';}
+async function busy(btn,fn){if(btn.disabled)return;const txt=btn.innerHTML;btn.disabled=true;btn.classList.add('is-busy');try{return await fn();}finally{btn.disabled=false;btn.classList.remove('is-busy');btn.innerHTML=txt;}}
+
+// ---------- UI shell ----------
+function toast(msg,kind){const el=$('toast');el.textContent=msg;el.dataset.kind=kind||'';el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),3200);}
+function showLogin(){$('loginView').classList.remove('hidden');$('appView').classList.add('hidden');setTimeout(()=>$('loginUser').focus(),50);}
+function showApp(){
+  $('loginView').classList.add('hidden');$('appView').classList.remove('hidden');
+  $('userName').textContent=state.user.displayName;
+  $('userRole').textContent=state.user.role==='ADMIN'?'Administrador general':'Responsable · '+(PILLARS[state.user.pillar]?.name||'');
+  $('userAvatar').textContent=(state.user.displayName||'U').trim().charAt(0).toUpperCase();
+  $('adminNav').classList.toggle('hidden',state.user.role!=='ADMIN');
+  navigate('dashboard');                                   // always start on the summary (never on a previous user's screen)
+}
+function closeModals(){document.querySelectorAll('.modal-backdrop').forEach(m=>m.classList.add('hidden'));}
+function openModal(id){$(id).classList.remove('hidden');setTimeout(()=>{const f=$(id).querySelector('input:not([type=hidden]),select,textarea');if(f)f.focus();},50);}
+
+async function login(e){
+  e.preventDefault();$('loginError').textContent='';
+  await busy($('loginForm').querySelector('button[type=submit]'),async()=>{
+    try{const r=await api('login',{username:$('loginUser').value,password:$('loginPass').value});
+      state.token=r.token;state.user=r.user;sessionStorage.setItem('qb_token',state.token);$('loginPass').value='';showApp();}
+    catch(err){$('loginError').textContent=err.message;}
+  });
+}
+async function logout(){
+  const t=state.token;sessionStorage.removeItem('qb_token');state={...state,token:'',user:null,dashboard:null,view:'dashboard',pillar:null,users:[]};
+  closeModals();['pillarGrid','attentionList','kpiGrid','usersTable','auditTable'].forEach(id=>$(id).innerHTML='');
+  showLogin();if(t){try{await fetch(window.QB_CONFIG.API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'logout',token:t})});}catch(e){}}
+}
+function navigate(view,pillar){
+  if((view==='users'||view==='audit')&&state.user?.role!=='ADMIN')view='dashboard';
+  state.view=view;state.pillar=pillar||null;
+  document.querySelectorAll('.view-section').forEach(x=>x.classList.add('hidden'));
+  document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
+  if(view==='dashboard'){$('dashboardView').classList.remove('hidden');document.querySelector('[data-view="dashboard"]').classList.add('active');$('pageTitle').textContent='Resumen ejecutivo';loadDashboard();}
+  else if(view==='pillar'){$('pillarView').classList.remove('hidden');document.querySelector(`.nav-item[data-pillar="${pillar}"]`)?.classList.add('active');$('pageTitle').textContent=PILLARS[pillar].name;renderPillar();if(!state.dashboard)loadDashboard();}
+  else{$(view+'View').classList.remove('hidden');document.querySelector(`[data-view="${view}"]`)?.classList.add('active');$('pageTitle').textContent=view==='users'?'Administración de usuarios':'Bitácora del sistema';if(view==='users')loadUsers();if(view==='audit')loadAudit();}
+  $('sidebar').classList.remove('open');window.scrollTo(0,0);
+}
+
+// ---------- dashboard ----------
+const scored=cards=>cards.filter(k=>!k.parent);              // departments count through their average
+async function loadDashboard(){
+  const seq=++state.loadSeq;$('appView').classList.add('loading');
+  try{
+    const year=Number($('yearSelect').value),month=Number($('monthSelect').value);
+    const r=await api('dashboard',{year,month});if(seq!==state.loadSeq)return;   // ignore answers to an older period
+    state.dashboard=r;const cards=scored(r.cards);
+    $('periodTag').textContent=MONTHS[month-1]+' '+year;$('totalCount').textContent=cards.length;
+    $('greenCount').textContent=r.counts.g;$('yellowCount').textContent=r.counts.y;$('redCount').textContent=r.counts.r;
+    $('notEvalNote').textContent=`${(r.counts.n||0)+(r.counts.x||0)} sin evaluar`;
+    renderPillars(r);renderAttention(r);
+    $('lastRefresh').textContent='Actualizado '+new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+    if(r.version)$('backendVersion').textContent=' · servidor '+r.version;
+    if(state.view==='pillar')renderPillar();
+  }catch(e){if(seq===state.loadSeq&&state.user)toast(e.message,'error');}
+  finally{if(seq===state.loadSeq)$('appView').classList.remove('loading');}
+}
+function renderPillars(r){
+  $('pillarGrid').innerHTML=Object.entries(PILLARS).map(([id,p])=>{
+    const a=scored(r.cards).filter(k=>k.pillar===id),c={g:0,y:0,r:0,n:0,x:0};a.forEach(k=>c[st(k.status)]++);
+    return `<button class="pillar-card" style="--pc:${p.color}" data-pillar-card="${id}"><div class="p-code">${id}</div><b>${p.name}</b><small>${a.length} indicadores${state.user?.pillar===id?' · tu pilar':''}</small><div class="mini-counts"><span style="--dot:#22a06b" title="En meta">${c.g}</span><span style="--dot:#eab308" title="Alerta">${c.y}</span><span style="--dot:#ef4444" title="Fuera de meta">${c.r}</span><span style="--dot:#cbd5e1" title="Sin evaluar">${c.n+c.x}</span></div></button>`;}).join('');
+  document.querySelectorAll('[data-pillar-card]').forEach(b=>b.addEventListener('click',()=>navigate('pillar',b.dataset.pillarCard)));
+}
+function renderAttention(r){
+  const items=r.cards.filter(x=>['y','r'].includes(x.status)).sort((a,b)=>(a.status==='r'?0:1)-(b.status==='r'?0:1));
+  $('attentionList').innerHTML=items.length?items.map(k=>`<button class="attention-item" style="--status:${k.status==='r'?'#ef4444':'#eab308'}" data-go-pillar="${escapeHtml(k.pillar)}"><div><b>${escapeHtml(k.name)}</b><small>${escapeHtml(PILLARS[k.pillar]?.name||k.pillar)} · ${fmt(k.result,k.unit)} · Objetivo: ${escapeHtml(k.objective||'—')}</small></div><span class="status-pill status-${st(k.status)}">${k.status==='r'?'FUERA DE META':'EN ALERTA'}</span></button>`).join('')
+    :'<div class="table-card" style="padding:18px;color:#64748b;font-size:12px">No hay indicadores amarillos o rojos en el periodo seleccionado.</div>';
+  document.querySelectorAll('[data-go-pillar]').forEach(b=>b.addEventListener('click',()=>navigate('pillar',b.dataset.goPillar)));
+}
+function canEditPillar(p){return state.user&&(state.user.role==='ADMIN'||state.user.pillar===p);}
+function renderPillar(){
+  if(!state.pillar)return;const p=PILLARS[state.pillar];
+  $('pillarEyebrow').textContent='PILAR SQDCP · '+state.pillar;$('pillarTitle').textContent=p.name;
+  $('pillarDescription').textContent='Indicadores, objetivos y resultados del periodo seleccionado.';
+  const canEdit=canEditPillar(state.pillar);
+  $('pillarPermission').textContent=state.user.role==='ADMIN'?'Administración completa':(canEdit?'Permiso de captura':'Solo consulta');
+  $('pillarPermission').classList.toggle('readonly',!canEdit);
+  if(!state.dashboard){$('kpiGrid').innerHTML='<div class="table-card" style="padding:18px;color:#64748b;font-size:12px">Cargando indicadores…</div>';return;}
+  const list=state.dashboard.cards.filter(k=>k.pillar===state.pillar);
+  $('kpiGrid').innerHTML=list.map(k=>{
+    const calc=k.calculated,dept=!!k.parent;
+    const action=calc?`<span class="muted calc-note">Promedio de ${k.children.length} departamentos</span>`
+      :`<button data-capture="${escapeHtml(k.id)}" ${canEdit?'':'disabled title="Solo el responsable de este pilar puede capturar"'}>${k.result===null?'Capturar':'Editar resultado'}</button>`;
+    return `<article class="kpi-card${dept?' kpi-dept':''}${calc?' kpi-calc':''}" style="--st:${({g:'#22a06b',y:'#eab308',r:'#ef4444'})[k.status]||'#cbd5e1'}"><div class="kpi-top"><h3>${dept?'↳ ':''}${escapeHtml(k.name)}${calc?' <em class="tag">PROMEDIO</em>':''}${dept?' <em class="tag dept">DEPTO.</em>':''}</h3><span class="status-pill status-${st(k.status)}">${STATUS[st(k.status)]}</span></div>
+      <div class="kpi-result">${fmt(k.result,k.unit)}</div><div class="kpi-unit">${escapeHtml(k.unit)} · Objetivo: ${escapeHtml(k.objective||'Sin meta numérica')}</div>
+      <div class="kpi-meta"><b>Responsable:</b> ${escapeHtml(k.responsible||'—')}<br><b>Fórmula:</b> ${escapeHtml(k.formula||'No especificada')}${k.comment?`<br><b>Comentario:</b> ${escapeHtml(k.comment)}`:''}</div>
+      <div class="kpi-actions"><span class="muted">${calc?'Calculado':k.updatedAt?'Actualizado '+new Date(k.updatedAt).toLocaleDateString('es-MX'):'Sin captura'}</span>${action}</div></article>`;}).join('');
+  document.querySelectorAll('[data-capture]').forEach(b=>b.addEventListener('click',()=>openResult(b.dataset.capture)));
+}
+
+// ---------- capture ----------
+function openResult(id){
+  const k=state.dashboard.cards.find(x=>x.id===id);if(!k||!canEditPillar(k.pillar)||k.calculated)return;
+  $('resultKpiId').value=id;$('modalKpiName').textContent=k.name;
+  $('modalKpiMeta').textContent=PILLARS[k.pillar].name+' · '+MONTHS[Number($('monthSelect').value)-1]+' '+$('yearSelect').value+' · Objetivo: '+(k.objective||'No definido')+(k.unit?' · Unidad: '+k.unit:'');
+  $('resultValue').value=k.result??'';$('resultComment').value=k.comment||'';$('resultError').textContent='';
+  $('clearResult').classList.toggle('hidden',k.result===null);openModal('resultModal');
+}
+async function saveResult(e,clear){
+  if(e)e.preventDefault();
+  const v=clear?'':parseNum($('resultValue').value);
+  if(v===null||(!clear&&v==='')){$('resultError').textContent='Escribe un número (por ejemplo 95.5 o 95,5).';return;}
+  if(clear&&!confirm('¿Borrar el resultado de este periodo?'))return;
+  await busy(clear?$('clearResult'):$('resultForm').querySelector('button[type=submit]'),async()=>{
+    try{await api('saveResult',{kpiId:$('resultKpiId').value,year:Number($('yearSelect').value),month:Number($('monthSelect').value),value:v,comment:clear?'':$('resultComment').value});
+      $('resultModal').classList.add('hidden');toast(clear?'Resultado borrado.':'Resultado guardado correctamente.','ok');await loadDashboard();}
+    catch(err){$('resultError').textContent=err.message;}
+  });
+}
+
+// ---------- password ----------
+async function changePassword(e){
+  e.preventDefault();$('pwError').textContent='';
+  const cur=$('pwCurrent').value,n1=$('pwNew').value,n2=$('pwNew2').value;
+  if(n1!==n2){$('pwError').textContent='La confirmación no coincide.';return;}
+  if(n1.length<12){$('pwError').textContent='La nueva contraseña debe tener al menos 12 caracteres.';return;}
+  await busy($('pwForm').querySelector('button[type=submit]'),async()=>{
+    try{await api('changePassword',{currentPassword:cur,newPassword:n1});$('pwForm').reset();$('pwModal').classList.add('hidden');toast('Contraseña actualizada. Se cerraron tus otras sesiones.','ok');}
+    catch(err){$('pwError').textContent=err.message;}
+  });
+}
+
+// ---------- users (admin) ----------
+async function loadUsers(){
+  try{const r=await api('listUsers');state.users=r.users;
+    $('usersTable').innerHTML=r.users.map(u=>`<tr><td><b>${escapeHtml(u.username)}</b></td><td>${escapeHtml(u.displayName)}</td><td>${u.role==='ADMIN'?'Administrador':'Responsable'}</td><td>${u.role==='ADMIN'?'Todos los pilares':escapeHtml(PILLARS[u.pillar]?.name||u.pillar)}</td><td><span class="status-pill ${u.active?'status-g':'status-r'}">${u.active?'ACTIVO':'INACTIVO'}</span></td><td class="row-actions">${u.role==='ADMIN'?'—':`<button class="btn secondary" data-edit-user="${escapeHtml(u.userId)}">Editar</button><button class="btn secondary" data-toggle-user="${escapeHtml(u.userId)}" data-active="${u.active}">${u.active?'Desactivar':'Activar'}</button>`}</td></tr>`).join('');
+    document.querySelectorAll('[data-toggle-user]').forEach(b=>b.addEventListener('click',()=>toggleUser(b,b.dataset.toggleUser,b.dataset.active==='true')));
+    document.querySelectorAll('[data-edit-user]').forEach(b=>b.addEventListener('click',()=>openUser(b.dataset.editUser)));
+  }catch(e){toast(e.message,'error');}
+}
+function openUser(userId){
+  const u=userId?state.users.find(x=>x.userId===userId):null;
+  $('userForm').reset();$('userError').textContent='';$('editUserId').value=u?u.userId:'';
+  $('userModalTitle').textContent=u?'Editar usuario':'Nuevo usuario';
+  $('userModalHint').textContent=u?'Deja la contraseña vacía para conservar la actual. Si escribes una nueva, se cerrarán las sesiones del usuario.':'La contraseña se almacena mediante hash, salt y pepper del servidor.';
+  $('pwLabelText').textContent=u?'Nueva contraseña (opcional)':'Contraseña inicial';
+  $('newPassword').required=!u;
+  if(u){$('newDisplayName').value=u.displayName;$('newUsername').value=u.username;$('newPillar').value=u.pillar;}
+  $('userSubmit').textContent=u?'Guardar cambios':'Crear usuario';openModal('userModal');
+}
+async function saveUser(e){
+  e.preventDefault();$('userError').textContent='';
+  const id=$('editUserId').value,pw=$('newPassword').value;
+  if(pw&&pw.length<12){$('userError').textContent='La contraseña debe tener al menos 12 caracteres.';return;}
+  await busy($('userSubmit'),async()=>{
+    try{await api('saveUser',{user:{userId:id||undefined,displayName:$('newDisplayName').value,username:$('newUsername').value,password:pw,role:'USER',pillar:$('newPillar').value}});
+      $('userModal').classList.add('hidden');$('userForm').reset();toast(id?'Usuario actualizado.':'Usuario creado.','ok');loadUsers();}
+    catch(err){$('userError').textContent=err.message;}
+  });
+}
+async function toggleUser(btn,userId,active){
+  if(!confirm(active?'¿Desactivar este usuario? Sus sesiones abiertas se cerrarán.':'¿Activar este usuario?'))return;
+  await busy(btn,async()=>{try{await api('setUserActive',{userId,active:!active});toast('Estado actualizado.','ok');loadUsers();}catch(e){toast(e.message,'error');}});
+}
+async function loadAudit(){
+  try{const r=await api('getAudit',{limit:150});
+    $('auditTable').innerHTML=r.items.map(x=>`<tr><td>${escapeHtml(new Date(x.timestamp).toLocaleString('es-MX'))}</td><td>${escapeHtml(x.username)}</td><td>${escapeHtml(x.action)}</td><td>${escapeHtml(x.entity)}</td><td>${escapeHtml(x.details)}</td></tr>`).join('')||'<tr><td colspan="5">Sin movimientos registrados.</td></tr>';
+  }catch(e){toast(e.message,'error');}
+}
+
+// ---------- boot ----------
+async function boot(){
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;$('installBtn').classList.remove('hidden');});
+  $('installBtn').addEventListener('click',async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$('installBtn').classList.add('hidden');});
+  window.addEventListener('appinstalled',()=>{$('installBtn').classList.add('hidden');toast('Quality Board quedó instalado.','ok');});
+  window.addEventListener('offline',()=>setConnection('off','Sin conexión a internet'));
+  window.addEventListener('online',()=>{setConnection('ok','Conexión restablecida');if(state.user)loadDashboard();});
+  const y=new Date().getFullYear(),m=new Date().getMonth()+1;
+  for(let i=Math.min(2025,y-2);i<=y+1;i++)$('yearSelect').add(new Option(i,i));$('yearSelect').value=y;
+  MONTHS.forEach((x,i)=>$('monthSelect').add(new Option(x,i+1)));$('monthSelect').value=m;
+  $('loginForm').addEventListener('submit',login);
+  $('yearSelect').addEventListener('change',loadDashboard);$('monthSelect').addEventListener('change',loadDashboard);
+  $('logoutBtn').addEventListener('click',logout);$('pwBtn').addEventListener('click',()=>{$('pwForm').reset();$('pwError').textContent='';openModal('pwModal');});
+  $('menuToggle').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
+  $('addUserBtn').addEventListener('click',()=>openUser(null));
+  $('userForm').addEventListener('submit',saveUser);$('resultForm').addEventListener('submit',e=>saveResult(e,false));
+  $('clearResult').addEventListener('click',()=>saveResult(null,true));$('pwForm').addEventListener('submit',changePassword);
+  $('refreshAudit').addEventListener('click',loadAudit);
+  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).classList.add('hidden')));
+  document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('mousedown',e=>{if(e.target===m)m.classList.add('hidden');}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModals();});
+  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.view)));
+  document.querySelectorAll('.nav-item[data-pillar]').forEach(b=>b.addEventListener('click',()=>navigate('pillar',b.dataset.pillar)));
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('./service-worker.js').then(r=>r.update()).catch(()=>{});
+  if(state.token){try{const me=await api('me');state.user=me.user;showApp();}catch(e){sessionStorage.removeItem('qb_token');state.token='';showLogin();if(e.code==='AUTH')$('loginError').textContent=e.message;}}
+  else showLogin();
+}
 document.addEventListener('DOMContentLoaded',boot);
 
 </script>
