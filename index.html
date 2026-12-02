@@ -51,7 +51,7 @@
 
   <div id="appView" class="app-shell hidden">
     <aside id="sidebar" class="sidebar">
-      <div class="side-brand"><div class="brand-mini">QB</div><div><b>QUALITY BOARD</b><small>KTMEX · V2.0.1</small></div></div>
+      <div class="side-brand"><div class="brand-mini">QB</div><div><b>QUALITY BOARD</b><small>KTMEX · V3.0.0</small></div></div>
       <div class="side-caption">MENÚ PRINCIPAL</div>
       <button class="nav-item active" data-view="dashboard"><span>▦</span> Resumen ejecutivo</button>
       <div class="side-caption">PILARES SQDCP</div>
@@ -61,11 +61,11 @@
       <button class="nav-item" data-pillar="C"><i class="pillar-dot c"></i> Costo <small>C</small></button>
       <button class="nav-item" data-pillar="P"><i class="pillar-dot p"></i> Personal <small>P</small></button>
       <div id="adminNav" class="admin-nav hidden"><div class="side-caption">ADMINISTRACIÓN</div><button class="nav-item" data-view="users"><span>♙</span> Usuarios</button><button class="nav-item" data-view="audit"><span>≡</span> Bitácora</button></div>
-      <div class="side-bottom"><div class="connection" id="connection" data-state="ok"><i></i><span id="connectionText">Conectado a base central</span></div><div class="version">Quality Board KTMEX · 2.0.1<span id="backendVersion"></span></div></div>
+      <div class="side-bottom"><div class="connection" id="connection" data-state="ok"><i></i><span id="connectionText">Conectado a base central</span></div><div class="version">Quality Board KTMEX · 3.0.0<span id="backendVersion"></span></div></div>
     </aside>
 
     <main class="main-area">
-      <header class="topbar"><button id="menuToggle" class="icon-btn mobile-only" aria-label="Menú">☰</button><div><div class="top-eyebrow">KTMEX / QUALITY MANAGEMENT</div><div id="pageTitle" class="page-title">Resumen ejecutivo</div></div><div class="top-actions"><button id="installBtn" class="btn secondary install-btn hidden">⇩ Instalar app</button><div class="period-control"><label for="yearSelect">Año</label><select id="yearSelect"></select><label for="monthSelect">Mes</label><select id="monthSelect"></select></div><div class="user-chip"><div id="userAvatar" class="avatar">U</div><div><b id="userName">Usuario</b><small id="userRole">Responsable</small></div></div><button id="pwBtn" class="icon-btn" title="Cambiar contraseña" aria-label="Cambiar contraseña">🔑</button><button id="logoutBtn" class="logout-btn" title="Cerrar sesión" aria-label="Cerrar sesión">↪</button></div></header>
+      <header class="topbar"><button id="menuToggle" class="icon-btn mobile-only" aria-label="Menú">☰</button><div><div class="top-eyebrow">KTMEX / QUALITY MANAGEMENT</div><div id="pageTitle" class="page-title">Resumen ejecutivo</div></div><div class="top-actions"><button id="installBtn" class="btn secondary install-btn hidden">⇩ Instalar app</button><div class="period-control"><label for="yearSelect">Año</label><select id="yearSelect"></select><label for="monthSelect" id="monthLabel">Mes</label><select id="monthSelect"></select><label for="periodMode">Captura</label><select id="periodMode"><option value="month">Mensual</option><option value="week">Semanal</option><option value="day">Diaria</option></select><input id="periodDate" type="date" class="hidden" aria-label="Fecha"><input id="periodWeek" type="week" class="hidden" aria-label="Semana"></div><div id="adminTools" class="top-actions hidden"><button id="migrationBtn" class="btn secondary">Importar histórico JSON / Excel</button><button id="exportBtn" class="btn secondary">Exportar Excel</button><input id="migrationFile" type="file" accept=".json,.xlsx,.xls,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="hidden"></div><div class="user-chip"><div id="userAvatar" class="avatar">U</div><div><b id="userName">Usuario</b><small id="userRole">Responsable</small></div></div><button id="pwBtn" class="icon-btn" title="Cambiar contraseña" aria-label="Cambiar contraseña">🔑</button><button id="logoutBtn" class="logout-btn" title="Cerrar sesión" aria-label="Cerrar sesión">↪</button></div></header>
 
       <section id="dashboardView" class="view-section">
         <div class="welcome-row"><div><div class="eyebrow">PANEL DE DESEMPEÑO</div><h1>Indicadores SQDCP</h1><p class="muted">Seguimiento de objetivos y resultados del periodo seleccionado.</p></div><div class="period-tag" id="periodTag">—</div></div>
@@ -88,17 +88,17 @@
 
   <div id="resultModal" class="modal-backdrop hidden"><div class="modal-card"><div class="modal-head"><div><div class="eyebrow">CAPTURA DE RESULTADO</div><h2 id="modalKpiName">Indicador</h2><p id="modalKpiMeta" class="muted"></p></div><button class="icon-btn" data-close="resultModal">✕</button></div><form id="resultForm"><input type="hidden" id="resultKpiId"><label>Resultado del periodo<input id="resultValue" type="text" inputmode="decimal" autocomplete="off" required placeholder="Ej. 95.5 o 95,5"></label><label>Comentario / observaciones<textarea id="resultComment" rows="3" placeholder="Comentario opcional"></textarea></label><p id="resultError" class="error-text" role="alert"></p><div class="modal-actions"><button type="button" id="clearResult" class="btn danger spacer hidden">Borrar resultado</button><button type="button" class="btn secondary" data-close="resultModal">Cancelar</button><button type="submit" class="btn primary">Guardar resultado</button></div></form></div></div>
 
-  <div id="userModal" class="modal-backdrop hidden"><div class="modal-card"><div class="modal-head"><div><div class="eyebrow">ADMINISTRACIÓN</div><h2 id="userModalTitle">Nuevo usuario</h2><p class="muted" id="userModalHint">La contraseña se almacena mediante hash, salt y pepper del servidor.</p></div><button class="icon-btn" data-close="userModal">✕</button></div><form id="userForm"><input type="hidden" id="editUserId"><label>Nombre completo<input id="newDisplayName" required></label><label>Nombre de usuario<input id="newUsername" required minlength="3" maxlength="40"></label><label><span id="pwLabelText">Contraseña inicial</span><input id="newPassword" type="password" required minlength="12" autocomplete="new-password"><span class="form-hint">Mínimo 12 caracteres y sin incluir el nombre de usuario.</span></label><label>Pilar asignado<select id="newPillar" required><option value="S">Seguridad</option><option value="Q">Calidad</option><option value="D">Entrega</option><option value="C">Costo</option><option value="P">Personal</option></select></label><p id="userError" class="error-text" role="alert"></p><div class="modal-actions"><button type="button" class="btn secondary" data-close="userModal">Cancelar</button><button type="submit" id="userSubmit" class="btn primary">Crear usuario</button></div></form></div></div>
+  <div id="userModal" class="modal-backdrop hidden"><div class="modal-card"><div class="modal-head"><div><div class="eyebrow">ADMINISTRACIÓN</div><h2 id="userModalTitle">Nuevo usuario</h2><p class="muted" id="userModalHint">La contraseña se almacena mediante hash y salt individual.</p></div><button class="icon-btn" data-close="userModal">✕</button></div><form id="userForm"><input type="hidden" id="editUserId"><label>Nombre completo<input id="newDisplayName" required></label><label>Nombre de usuario<input id="newUsername" required minlength="3" maxlength="40"></label><label><span id="pwLabelText">Contraseña inicial</span><input id="newPassword" type="password" required minlength="12" autocomplete="new-password"><span class="form-hint">Mínimo 12 caracteres y sin incluir el nombre de usuario.</span></label><label>Pilar asignado<select id="newPillar" required><option value="S">Seguridad</option><option value="Q">Calidad</option><option value="D">Entrega</option><option value="C">Costo</option><option value="P">Personal</option></select></label><p id="userError" class="error-text" role="alert"></p><div class="modal-actions"><button type="button" class="btn secondary" data-close="userModal">Cancelar</button><button type="submit" id="userSubmit" class="btn primary">Crear usuario</button></div></form></div></div>
   <div id="pwModal" class="modal-backdrop hidden"><div class="modal-card"><div class="modal-head"><div><div class="eyebrow">SEGURIDAD DE LA CUENTA</div><h2>Cambiar contraseña</h2><p class="muted">Al cambiarla se cierran tus sesiones abiertas en otros equipos.</p></div><button class="icon-btn" data-close="pwModal">✕</button></div><form id="pwForm"><input type="text" autocomplete="username" style="display:none"><label>Contraseña actual<input id="pwCurrent" type="password" required autocomplete="current-password"></label><label>Nueva contraseña<input id="pwNew" type="password" required minlength="12" autocomplete="new-password"><span class="form-hint">Mínimo 12 caracteres y sin incluir tu nombre de usuario.</span></label><label>Confirmar nueva contraseña<input id="pwNew2" type="password" required minlength="12" autocomplete="new-password"></label><p id="pwError" class="error-text" role="alert"></p><div class="modal-actions"><button type="button" class="btn secondary" data-close="pwModal">Cancelar</button><button type="submit" class="btn primary">Cambiar contraseña</button></div></form></div></div>
   <div id="toast" class="toast"></div>
-  <script>window.QB_CONFIG={API_URL:'https://script.google.com/macros/s/AKfycbyjhOeEPVJ70v745Hu9G2rrLA-sWOjxfhjNdSh223H04rWDNlQ3y9-IKBXRUk8D8wEv/exec',APP_NAME:'Quality Board KTMEX',VERSION:'2.0.1'};</script><script>
-/* Quality Board KTMEX 2.0.1 — frontend logic */
+  <script>window.QB_CONFIG={API_URL:'https://script.google.com/macros/s/AKfycbyjhOeEPVJ70v745Hu9G2rrLA-sWOjxfhjNdSh223H04rWDNlQ3y9-IKBXRUk8D8wEv/exec',APP_NAME:'Quality Board KTMEX',VERSION:'3.0.0'};</script><script>
+/* Quality Board KTMEX 3.0.0 — frontend logic */
 const PILLARS={S:{name:'Seguridad',color:'#dc2626'},Q:{name:'Calidad',color:'#2563eb'},D:{name:'Entrega',color:'#d97706'},C:{name:'Costo',color:'#059669'},P:{name:'Personal',color:'#7c3aed'}};
 const MONTHS=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const STATUS={g:'EN META',y:'ALERTA',r:'FUERA DE META',n:'SIN DATOS',x:'SIN META NUMÉRICA'};
 const $=id=>document.getElementById(id);
 let deferredInstallPrompt=null;
-let state={token:sessionStorage.getItem('qb_token')||'',user:null,dashboard:null,view:'dashboard',pillar:null,users:[],loadSeq:0};
+let state={token:sessionStorage.getItem('qb_token')||'',user:null,dashboard:null,view:'dashboard',pillar:null,users:[],loadSeq:0,periodType:'month',periodKey:''};
 
 function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 const st=s=>Object.prototype.hasOwnProperty.call(STATUS,s)?s:'n';                       // only known status codes reach class names
@@ -138,7 +138,7 @@ function showApp(){
   $('userName').textContent=state.user.displayName;
   $('userRole').textContent=state.user.role==='ADMIN'?'Administrador general':'Responsable · '+(PILLARS[state.user.pillar]?.name||'');
   $('userAvatar').textContent=(state.user.displayName||'U').trim().charAt(0).toUpperCase();
-  $('adminNav').classList.toggle('hidden',state.user.role!=='ADMIN');
+  $('adminNav').classList.toggle('hidden',state.user.role!=='ADMIN');$('adminTools').classList.toggle('hidden',state.user.role!=='ADMIN');
   navigate('dashboard');                                   // always start on the summary (never on a previous user's screen)
 }
 function closeModals(){document.querySelectorAll('.modal-backdrop').forEach(m=>m.classList.add('hidden'));}
@@ -173,10 +173,14 @@ const scored=cards=>cards.filter(k=>!k.parent);              // departments coun
 async function loadDashboard(){
   const seq=++state.loadSeq;$('appView').classList.add('loading');
   try{
-    const year=Number($('yearSelect').value),month=Number($('monthSelect').value);
-    const r=await api('dashboard',{year,month});if(seq!==state.loadSeq)return;   // ignore answers to an older period
+    let year=Number($('yearSelect').value),month=Number($('monthSelect').value),periodType=$('periodMode').value,periodKey='';
+    if(periodType==='month')periodKey=`${year}-${String(month).padStart(2,'0')}`;
+    else if(periodType==='day'){periodKey=$('periodDate').value;if(!periodKey)periodKey=new Date().toISOString().slice(0,10);year=Number(periodKey.slice(0,4));month=Number(periodKey.slice(5,7));}
+    else {periodKey=$('periodWeek').value;if(!periodKey)periodKey=isoWeekInput(new Date());year=Number(periodKey.slice(0,4));}
+    state.periodType=periodType;state.periodKey=periodKey;
+    const r=await api('dashboard',{year,month,periodType,periodKey});if(seq!==state.loadSeq)return;
     state.dashboard=r;const cards=scored(r.cards);
-    $('periodTag').textContent=MONTHS[month-1]+' '+year;$('totalCount').textContent=cards.length;
+    $('periodTag').textContent=periodType==='month'?MONTHS[month-1]+' '+year:periodKey;$('totalCount').textContent=cards.length;
     $('greenCount').textContent=r.counts.g;$('yellowCount').textContent=r.counts.y;$('redCount').textContent=r.counts.r;
     $('notEvalNote').textContent=`${(r.counts.n||0)+(r.counts.x||0)} sin evaluar`;
     renderPillars(r);renderAttention(r);
@@ -211,7 +215,7 @@ function renderPillar(){
   $('kpiGrid').innerHTML=list.map(k=>{
     const calc=k.calculated,dept=!!k.parent;
     const action=calc?`<span class="muted calc-note">Promedio de ${k.children.length} departamentos</span>`
-      :`<button data-capture="${escapeHtml(k.id)}" ${canEdit?'':'disabled title="Solo el responsable de este pilar puede capturar"'}>${k.result===null?'Capturar':'Editar resultado'}</button>`;
+      :`<button data-capture="${escapeHtml(k.id)}" ${canEdit?'':'disabled title="Solo el responsable de este pilar puede capturar"'}>${k.source==='captured'?'Editar resultado':'Capturar resultado'}</button>`;
     return `<article class="kpi-card${dept?' kpi-dept':''}${calc?' kpi-calc':''}" style="--st:${({g:'#22a06b',y:'#eab308',r:'#ef4444'})[k.status]||'#cbd5e1'}"><div class="kpi-top"><h3>${dept?'↳ ':''}${escapeHtml(k.name)}${calc?' <em class="tag">PROMEDIO</em>':''}${dept?' <em class="tag dept">DEPTO.</em>':''}</h3><span class="status-pill status-${st(k.status)}">${STATUS[st(k.status)]}</span></div>
       <div class="kpi-result">${fmt(k.result,k.unit)}</div><div class="kpi-unit">${escapeHtml(k.unit)} · Objetivo: ${escapeHtml(k.objective||'Sin meta numérica')}</div>
       <div class="kpi-meta"><b>Responsable:</b> ${escapeHtml(k.responsible||'—')}<br><b>Fórmula:</b> ${escapeHtml(k.formula||'No especificada')}${k.comment?`<br><b>Comentario:</b> ${escapeHtml(k.comment)}`:''}</div>
@@ -223,9 +227,9 @@ function renderPillar(){
 function openResult(id){
   const k=state.dashboard.cards.find(x=>x.id===id);if(!k||!canEditPillar(k.pillar)||k.calculated)return;
   $('resultKpiId').value=id;$('modalKpiName').textContent=k.name;
-  $('modalKpiMeta').textContent=PILLARS[k.pillar].name+' · '+MONTHS[Number($('monthSelect').value)-1]+' '+$('yearSelect').value+' · Objetivo: '+(k.objective||'No definido')+(k.unit?' · Unidad: '+k.unit:'');
+  $('modalKpiMeta').textContent=PILLARS[k.pillar].name+' · '+(state.periodKey||MONTHS[Number($('monthSelect').value)-1]+' '+$('yearSelect').value)+' · Objetivo: '+(k.objective||'No definido')+(k.unit?' · Unidad: '+k.unit:'');
   $('resultValue').value=k.result??'';$('resultComment').value=k.comment||'';$('resultError').textContent='';
-  $('clearResult').classList.toggle('hidden',k.result===null);openModal('resultModal');
+  $('clearResult').classList.toggle('hidden',k.source!=='captured');openModal('resultModal');
 }
 async function saveResult(e,clear){
   if(e)e.preventDefault();
@@ -233,7 +237,7 @@ async function saveResult(e,clear){
   if(v===null||(!clear&&v==='')){$('resultError').textContent='Escribe un número (por ejemplo 95.5 o 95,5).';return;}
   if(clear&&!confirm('¿Borrar el resultado de este periodo?'))return;
   await busy(clear?$('clearResult'):$('resultForm').querySelector('button[type=submit]'),async()=>{
-    try{await api('saveResult',{kpiId:$('resultKpiId').value,year:Number($('yearSelect').value),month:Number($('monthSelect').value),value:v,comment:clear?'':$('resultComment').value});
+    try{await api('saveResult',{kpiId:$('resultKpiId').value,year:Number($('yearSelect').value),month:Number($('monthSelect').value),periodType:state.periodType,periodKey:state.periodKey,value:v,comment:clear?'':$('resultComment').value});
       $('resultModal').classList.add('hidden');toast(clear?'Resultado borrado.':'Resultado guardado correctamente.','ok');await loadDashboard();}
     catch(err){$('resultError').textContent=err.message;}
   });
@@ -263,7 +267,7 @@ function openUser(userId){
   const u=userId?state.users.find(x=>x.userId===userId):null;
   $('userForm').reset();$('userError').textContent='';$('editUserId').value=u?u.userId:'';
   $('userModalTitle').textContent=u?'Editar usuario':'Nuevo usuario';
-  $('userModalHint').textContent=u?'Deja la contraseña vacía para conservar la actual. Si escribes una nueva, se cerrarán las sesiones del usuario.':'La contraseña se almacena mediante hash, salt y pepper del servidor.';
+  $('userModalHint').textContent=u?'Deja la contraseña vacía para conservar la actual. Si escribes una nueva, se cerrarán las sesiones del usuario.':'La contraseña se almacena mediante hash y salt individual.';
   $('pwLabelText').textContent=u?'Nueva contraseña (opcional)':'Contraseña inicial';
   $('newPassword').required=!u;
   if(u){$('newDisplayName').value=u.displayName;$('newUsername').value=u.username;$('newPillar').value=u.pillar;}
@@ -289,6 +293,22 @@ async function loadAudit(){
   }catch(e){toast(e.message,'error');}
 }
 
+// ---------- V3: historical migration and administrator Excel export ----------
+function isoWeekInput(date){const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));const y=d.getUTCFullYear(),jan=new Date(Date.UTC(y,0,1)),w=Math.ceil((((d-jan)/86400000)+1)/7);return `${y}-W${String(w).padStart(2,'0')}`;}
+async function loadXlsxLib(){if(window.XLSX)return window.XLSX;await new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';sc.onload=resolve;sc.onerror=reject;document.head.appendChild(sc);});return window.XLSX;}
+async function parseLegacyWorkbook(file){const X=await loadXlsxLib(),wb=X.read(await file.arrayBuffer(),{type:'array'}),data={kpis:[],values:{},weekly:{},daily:{}};const current=(state.dashboard?.cards||[]);const idByName=new Map(current.map(k=>[String(k.name).trim().toLowerCase(),k.id]));
+ const norm=v=>String(v??'').trim().toLowerCase();
+ if(wb.Sheets.KPIs){const a=X.utils.sheet_to_json(wb.Sheets.KPIs,{header:1,defval:''});const h=(a[0]||[]).map(norm),ii=h.indexOf('id'),ni=h.findIndex(x=>x.includes('key performance indicator')||x==='indicador');for(const r of a.slice(1)){if(r[ii]&&r[ni])idByName.set(norm(r[ni]),String(r[ii]));}}
+ const monthNames=['january','february','march','april','may','june','july','august','september','october','november','december'];
+ for(const sn of wb.SheetNames){let m=sn.match(/^(\d{4})$/);if(m){const y=m[1],a=X.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:''});const hi=a.findIndex(r=>r.some(c=>/key performance indicator|indicador/i.test(norm(c))));if(hi<0)continue;const h=a[hi].map(norm),ki=h.findIndex(x=>x.includes('key performance indicator')||x==='indicador'),mi=monthNames.map(n=>h.indexOf(n));for(const r of a.slice(hi+1)){const name=r[ki];const id=idByName.get(norm(name));if(!id)continue;data.values[y]=data.values[y]||{};data.values[y][id]=data.values[y][id]||Array(12).fill('');mi.forEach((ix,i)=>{if(ix>=0&&r[ix]!==''&&r[ix]!==null)data.values[y][id][i]=r[ix];});}}
+ m=sn.match(/^(\d{4})\s+Weekly$/i);if(m){const y=m[1],a=X.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:''}),hi=a.findIndex(r=>r.some(c=>/key performance indicator|indicador/i.test(norm(c))));if(hi<0)continue;const h=a[hi].map(norm),ki=h.findIndex(x=>x.includes('key performance indicator')||x==='indicador');for(const r of a.slice(hi+1)){const id=idByName.get(norm(r[ki]));if(!id)continue;data.weekly[y]=data.weekly[y]||{};data.weekly[y][id]={};h.forEach((v,i)=>{const w=v.match(/^(?:w|week|semana)\s*(\d+)$/);if(w&&r[i]!==''&&r[i]!==null)data.weekly[y][id][w[1]]=r[i];});}}
+ if(norm(sn)==='daily'){const a=X.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:''}),h=(a[0]||[]).map(norm),di=h.findIndex(x=>x==='date'||x==='fecha'),ki=h.findIndex(x=>x.includes('key performance indicator')||x==='indicador'),vi=h.findIndex(x=>x==='value'||x==='valor');for(const r of a.slice(1)){const id=idByName.get(norm(r[ki]));if(!id||!r[di])continue;const d=r[di] instanceof Date?r[di]:typeof r[di]==='number'?new Date(Date.UTC(1899,11,30)+r[di]*86400000):new Date(r[di]);if(isNaN(d.getTime()))continue;const y=String(d.getFullYear()),key=`${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;data.daily[y]=data.daily[y]||{};data.daily[y][id]=data.daily[y][id]||{};data.daily[y][id][key]=r[vi];}}
+ }
+ if(wb.Sheets.Resultados){const a=X.utils.sheet_to_json(wb.Sheets.Resultados,{defval:''});for(const row of a){const id=String(row.kpiId||row['ID KPI']||'');const type=String(row.periodType||row['Tipo periodo']||'month');const key=String(row.periodKey||row['Clave periodo']||'');const val=row.value!==undefined?row.value:row['Valor'];if(!id||!key||val===''||val===undefined)continue;const y=String(row.year||row['Año']||key.slice(0,4));if(type==='month'){data.values[y]=data.values[y]||{};data.values[y][id]=data.values[y][id]||Array(12).fill('');data.values[y][id][Number(key.slice(5,7))-1]=val;}else if(type==='week'){data.weekly[y]=data.weekly[y]||{};data.weekly[y][id]=data.weekly[y][id]||{};data.weekly[y][id][String(Number(key.slice(-2)))]=val;}else if(type==='day'){data.daily[y]=data.daily[y]||{};data.daily[y][id]=data.daily[y][id]||{};data.daily[y][id][key.slice(5)]=val;}}}
+ return data;}
+async function migrateLegacyFile(e){const f=e.target.files?.[0];e.target.value='';if(!f)return;if(!confirm('Se importarán resultados históricos sin sobrescribir los registros existentes. ¿Continuar?'))return;try{const data=/\.xlsx?$/i.test(f.name)?await parseLegacyWorkbook(f):JSON.parse(await f.text());const r=await api('migrateLegacy',{data});toast(`Migración: ${r.imported} importados · ${r.duplicates} duplicados · ${r.conflicts} conflictos · ${r.rejected} rechazados`,r.conflicts?'error':'ok');await loadDashboard();}catch(err){toast(err.message||'No se pudo migrar el archivo.','error');}}
+async function exportExcelAdmin(){try{const r=await api('exportData');let X=window.XLSX;if(!X){await new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';sc.onload=resolve;sc.onerror=reject;document.head.appendChild(sc);});X=window.XLSX;}const wb=X.utils.book_new();const defs=[['ID','Pilar','Indicador','Unidad','Objetivo','Responsable','Comparación','Meta','Agregación','Fórmula','Padre'],...r.kpis.map(k=>[k.id,k.pillar,k.name,k.unit,k.objective,k.responsible,k.comparison,k.target,k.aggregation,k.formula,k.parent])];X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet(defs),'KPIs');const rows=[['ID resultado','ID KPI','Pilar','Año','Mes','Tipo periodo','Clave periodo','Valor','Comentario','Creado por','Creado','Actualizado'],...r.results.map(x=>[x.resultId,x.kpiId,x.pillar,x.year,x.month,x.periodType,x.periodKey,x.value,x.comment,x.createdBy,x.createdAt,x.updatedAt])];X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet(rows),'Resultados');X.writeFile(wb,`Quality_Board_KTMEX_${new Date().toISOString().slice(0,10)}.xlsx`);toast('Excel exportado correctamente.','ok');}catch(e){toast(e.message||'Error al exportar Excel.','error');}}
+
 // ---------- boot ----------
 async function boot(){
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;$('installBtn').classList.remove('hidden');});
@@ -296,11 +316,11 @@ async function boot(){
   window.addEventListener('appinstalled',()=>{$('installBtn').classList.add('hidden');toast('Quality Board quedó instalado.','ok');});
   window.addEventListener('offline',()=>setConnection('off','Sin conexión a internet'));
   window.addEventListener('online',()=>{setConnection('ok','Conexión restablecida');if(state.user)loadDashboard();});
-  const y=new Date().getFullYear(),m=new Date().getMonth()+1;
+  const y=new Date().getFullYear(),m=new Date().getMonth()+1;$('periodDate').value=new Date().toISOString().slice(0,10);$('periodWeek').value=isoWeekInput(new Date());
   for(let i=Math.min(2025,y-2);i<=y+1;i++)$('yearSelect').add(new Option(i,i));$('yearSelect').value=y;
   MONTHS.forEach((x,i)=>$('monthSelect').add(new Option(x,i+1)));$('monthSelect').value=m;
   $('loginForm').addEventListener('submit',login);
-  $('yearSelect').addEventListener('change',loadDashboard);$('monthSelect').addEventListener('change',loadDashboard);
+  $('yearSelect').addEventListener('change',loadDashboard);$('monthSelect').addEventListener('change',loadDashboard);$('periodMode').addEventListener('change',()=>{const t=$('periodMode').value;$('monthSelect').classList.toggle('hidden',t!=='month');$('monthLabel').classList.toggle('hidden',t!=='month');$('periodDate').classList.toggle('hidden',t!=='day');$('periodWeek').classList.toggle('hidden',t!=='week');if(t==='day')$('periodDate').value=new Date().toISOString().slice(0,10);if(t==='week')$('periodWeek').value=isoWeekInput(new Date());loadDashboard();});$('periodDate').addEventListener('change',loadDashboard);$('periodWeek').addEventListener('change',loadDashboard);$('migrationBtn').addEventListener('click',()=>$('migrationFile').click());$('migrationFile').addEventListener('change',migrateLegacyFile);$('exportBtn').addEventListener('click',exportExcelAdmin);
   $('logoutBtn').addEventListener('click',logout);$('pwBtn').addEventListener('click',()=>{$('pwForm').reset();$('pwError').textContent='';openModal('pwModal');});
   $('menuToggle').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
   $('addUserBtn').addEventListener('click',()=>openUser(null));
