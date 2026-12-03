@@ -1159,6 +1159,21 @@ body.qb-locked>*:not(#qb-login){visibility:hidden}#qb-userbar{position:fixed;rig
 
 #qb-area-modal{position:fixed;inset:0;z-index:7900;background:#0f172a99;display:none;align-items:center;justify-content:center;padding:18px}#qb-area-card{background:#fff;border-radius:18px;padding:22px;width:min(100%,900px);max-height:92vh;overflow:auto;color:#172033}#qb-area-card h2{margin:0 0 6px}#qb-area-controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}#qb-area-controls label{display:grid;gap:5px;font-size:12px;font-weight:700}#qb-area-controls select,#qb-area-controls input{padding:9px;border:1px solid #cbd5e1;border-radius:8px}#qb-area-rows{display:grid;gap:10px}.qb-area-row{display:grid;grid-template-columns:minmax(180px,1fr) minmax(120px,220px);gap:14px;align-items:center;padding:12px;border:1px solid #e2e8f0;border-radius:10px}.qb-area-row small{display:block;color:#64748b;margin-top:4px}.qb-area-row input{padding:10px;border:1px solid #cbd5e1;border-radius:8px;width:100%}.qb-area-actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}.qb-area-actions button{padding:10px 15px;border:0;border-radius:9px;background:#0e7490;color:white;font-weight:700;cursor:pointer}@media(max-width:600px){.qb-area-row{grid-template-columns:1fr}}
 
+
+/* V3.5.0 · administración de usuarios, contraseña inicial y aviso de actualización */
+#qb-users-btn{border:0;border-radius:16px;padding:7px 11px;background:#dcfce7;color:#166534;font-weight:800;cursor:pointer}
+#qb-users-modal,#qb-temp-pass-modal,#qb-version-modal{position:fixed;inset:0;z-index:8800;background:#0f172a99;display:none;align-items:center;justify-content:center;padding:16px}
+#qb-users-card,#qb-temp-pass-card,#qb-version-card{background:#fff;color:#172033;border-radius:18px;padding:22px;width:min(100%,1000px);max-height:92vh;overflow:auto;box-shadow:0 24px 70px #0004}
+.qb-users-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.qb-users-head h2,#qb-temp-pass-card h2,#qb-version-card h2{margin:0 0 6px}.qb-users-head p,#qb-temp-pass-card p,#qb-version-card p{margin:0 0 14px;color:#64748b;font-size:13px;line-height:1.5}.qb-users-close{border:0;background:#e2e8f0;border-radius:9px;padding:8px 12px;cursor:pointer}
+.qb-users-toolbar{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin:16px 0}.qb-users-toolbar input,.qb-user-form-grid input,.qb-user-form-grid select,#qb-temp-pass-card input,#qb-force-password-card input{border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;font:inherit;min-width:0}.qb-users-toolbar input{flex:1;min-width:220px}
+.qb-primary,.qb-secondary{border:0;border-radius:9px;padding:10px 14px;font-weight:800;cursor:pointer}.qb-primary{background:#0e7490;color:#fff}.qb-secondary{background:#e2e8f0;color:#334155}.qb-users-table-wrap{overflow:auto;border:1px solid #e2e8f0;border-radius:12px}.qb-users-table{width:100%;border-collapse:collapse;font-size:13px;min-width:680px}.qb-users-table th,.qb-users-table td{padding:10px 12px;border-bottom:1px solid #e2e8f0;text-align:left}.qb-users-table th{background:#f1f5f9;color:#475569;font-size:11px;text-transform:uppercase}.qb-users-table tr:last-child td{border-bottom:0}.qb-users-table .qb-user-state{font-weight:800}.qb-users-table .qb-state-on{color:#15803d}.qb-users-table .qb-state-off{color:#b91c1c}.qb-user-actions{display:flex;gap:5px;flex-wrap:wrap}.qb-user-actions button{border:0;border-radius:7px;padding:6px 8px;font-size:11px;font-weight:700;cursor:pointer;background:#e2e8f0;color:#334155}.qb-user-actions button.danger{background:#fee2e2;color:#991b1b}.qb-user-actions button:disabled{opacity:.35;cursor:not-allowed}
+#qb-user-editor{margin-top:18px;border:1px solid #bae6fd;background:#f0f9ff;border-radius:13px;padding:16px}.qb-user-editor h3{margin:0 0 12px}.qb-user-form-grid{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:12px}.qb-user-form-grid label,#qb-temp-pass-card label,#qb-force-password-card label{display:grid;gap:6px;font-size:12px;font-weight:800;color:#475569}.qb-user-editor>small{display:block;margin-top:10px;color:#64748b}.qb-user-editor-actions,.qb-users-foot,.qb-temp-actions,.qb-version-actions{display:flex;justify-content:flex-end;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}.qb-users-foot{justify-content:space-between;border-top:1px solid #e2e8f0;padding-top:14px}.qb-users-foot small{color:#64748b}.qb-users-foot button{margin-left:auto}#qb-user-editor-error{color:#b91c1c;font-size:12px;margin-top:8px}
+#qb-temp-pass-card{width:min(100%,520px)}#qb-temp-pass-card label{margin:12px 0}.qb-temp-copy-row{display:flex;gap:8px}.qb-temp-copy-row input{flex:1;min-width:0;font-family:monospace;font-weight:800}.qb-temp-copy-row button{border:0;border-radius:9px;background:#0e7490;color:#fff;padding:9px 13px;font-weight:800;cursor:pointer}#qb-temp-copied{color:#15803d;font-size:12px;min-height:16px}
+#qb-force-password-modal{position:fixed;inset:0;z-index:9900;display:none;align-items:center;justify-content:center;background:#07182beF;padding:18px}body.qb-locked>*:not(#qb-login):not(#qb-force-password-modal){visibility:hidden}#qb-force-password-card{background:#fff;color:#172033;border-radius:20px;padding:28px;width:min(100%,440px);box-shadow:0 26px 80px #0005;display:grid;gap:12px}#qb-force-password-card h2{margin:0}#qb-force-password-card p{margin:0 0 4px;color:#64748b;line-height:1.5;font-size:13px}#qb-force-password-card button{border:0;border-radius:10px;padding:12px;background:#0e7490;color:#fff;font-weight:800;cursor:pointer}#qb-force-password-card button:disabled{opacity:.6}#qb-force-error{color:#b91c1c;font-size:12px}.qb-force-mark{font-weight:900;color:#0e7490;font-size:26px}.qb-force-mark span{color:#2563eb}
+#qb-version-card{width:min(100%,550px)}.qb-version-kicker{font-size:10px;letter-spacing:2px;font-weight:900;color:#0e7490}#qb-version-list{margin:8px 0 0;padding-left:22px;line-height:1.6;font-size:13px;color:#334155}.qb-version-actions button{border:0;border-radius:9px;padding:10px 16px;background:#0e7490;color:white;font-weight:800;cursor:pointer}
+.qb-update-notice{position:fixed;z-index:9600;top:14px;left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),760px);display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#10263d;color:#fff;padding:12px 16px;border-radius:14px;box-shadow:0 12px 35px #0f172a55;font:13px Arial,sans-serif}.qb-update-notice span{flex:1;min-width:180px}.qb-update-notice button{border:0;border-radius:9px;padding:8px 12px;font-weight:800;cursor:pointer}.qb-update-notice .update-now{background:#bbf7d0;color:#14532d}.qb-update-notice .update-later{background:#334155;color:#fff}
+@media(max-width:650px){#qb-users-card{padding:16px;max-height:95vh}.qb-user-form-grid{grid-template-columns:1fr}.qb-users-foot{align-items:flex-start;flex-direction:column}.qb-users-foot button{margin-left:0}.qb-update-notice{top:8px}.qb-users-toolbar input{min-width:100%}}
+
 </style>
 </head>
 <body class="qb-locked">
@@ -1172,7 +1187,7 @@ body.qb-locked>*:not(#qb-login){visibility:hidden}#qb-userbar{position:fixed;rig
   <small>Conexión segura con la base central KTMEX</small>
  </form>
 </div>
-<div id="qb-userbar"><button id="qb-home-btn" type="button" onclick="showHome()">⌂ Inicio</button><button id="qb-board-btn" type="button" onclick="showQualityBoard()">📊 KTMEX - KPI Board</button><span id="qb-user-name"></span><span id="qb-user-role"></span><button id="qb-logout" type="button">Cerrar sesión</button></div>
+<div id="qb-userbar"><button id="qb-users-btn" type="button" style="display:none" onclick="qbOpenUsers()">👥 Usuarios</button><button id="qb-home-btn" type="button" onclick="showHome()">⌂ Inicio</button><button id="qb-board-btn" type="button" onclick="showQualityBoard()">📊 KTMEX - KPI Board</button><span id="qb-user-name"></span><span id="qb-user-role"></span><button id="qb-logout" type="button">Cerrar sesión</button></div>
     <section id="qb-home" class="qb-home" style="display:none">
  <div class="qb-home-head"><div><span class="qb-home-kicker">KTMEX · QUALITY MANAGEMENT</span><h1>Centro de Calidad KTMEX</h1><p>Selecciona un área para registrar resultados o consulta el tablero integral.</p></div></div>
  <div class="qb-home-grid">
@@ -1401,127 +1416,110 @@ body.qb-locked>*:not(#qb-login){visibility:hidden}#qb-userbar{position:fixed;rig
 <div id="qb-area-modal" onclick="if(event.target===this)closeAreaCapture()"><div id="qb-area-card"><h2 id="qb-area-title">Registro de área</h2><p>Captura los indicadores autorizados para este pilar. Los resultados se guardan en la base central.</p><div class="qb-area-excel"><button type="button" class="qb-area-export" onclick="exportAreaExcel()">⬇ Exportar Excel del apartado</button><button type="button" onclick="document.getElementById('qb-area-excel-file').click()">⬆ Importar Excel al apartado</button><input id="qb-area-excel-file" type="file" accept=".xlsx,.xls" style="display:none" onchange="importAreaExcel(this)"><small>La plantilla incluye indicadores, unidad, objetivo y resultados diarios, semanales, mensuales o semestrales. La importación actualiza los periodos incluidos.</small></div><div id="qb-area-controls"><label>Periodo<select id="qb-area-period" onchange="renderAreaPeriodControls()"><option value="month">Mensual</option><option value="week">Semanal</option><option value="day">Diario</option></select></label><label>Año<input id="qb-area-year" type="number" min="2020" max="2100" value="2026" onchange="renderAreaPeriodControls()"></label><label id="qb-area-key-label">Mes<select id="qb-area-key"></select></label></div><div id="qb-area-rows"></div><div class="qb-area-actions"><button onclick="showHome()" style="background:#64748b">Volver al inicio</button><div style="display:flex;gap:10px"><button onclick="closeAreaCapture()" style="background:#64748b">Cerrar</button><button onclick="saveAreaCapture()">Guardar registros</button></div></div></div></div>
 <div id="qb-csat-modal" onclick="if(event.target===this)closeCustomerSatisfaction()"><div id="qb-csat-card"><h2>Customer Satisfaction</h2><p>Captura por cliente; el sistema conserva la letra A, B o C.</p><div id="qb-csat-forms"></div><h3>Distribución de evaluaciones</h3><div id="qb-csat-chart" aria-label="Distribución de evaluaciones por cliente"></div><div class="qb-csat-actions"><button onclick="closeCustomerSatisfaction()" style="background:#64748b">Cerrar</button></div></div></div>
 <div id="qb-table-cols-modal" onclick="if(event.target===this)closeTableColumns()"><div id="qb-table-cols-card"><h2>Agregar o quitar columnas · Tabla de resultados</h2><p>Selecciona las columnas disponibles que deseas agregar o quitar de la tabla. Los KPI y los periodos siempre permanecen visibles. La configuración se comparte con todos los usuarios.</p><div id="qb-table-cols-options"></div><div class="qb-table-cols-actions"><button type="button" onclick="closeTableColumns()" class="qb-secondary">Cancelar</button><button type="button" onclick="resetTableColumns()" class="qb-secondary">Restablecer</button><button type="button" onclick="saveTableColumns()" class="qb-primary">Guardar configuración</button></div></div></div>
+
+<div id="qb-users-modal" onclick="if(event.target===this)qbCloseUsers()">
+ <div id="qb-users-card" role="dialog" aria-modal="true" aria-labelledby="qb-users-title">
+  <div class="qb-users-head"><div><h2 id="qb-users-title">Administración de usuarios</h2><p>Alta, edición, reinicio de contraseña y baja lógica. Se conserva el historial.</p></div><button type="button" onclick="qbCloseUsers()" class="qb-users-close">✕</button></div>
+  <div class="qb-users-toolbar"><input id="qb-users-search" placeholder="Buscar usuario o nombre" oninput="qbRenderUsers()"><button type="button" onclick="qbNewUser()" class="qb-primary">＋ Nuevo usuario</button></div>
+  <div class="qb-users-table-wrap"><table class="qb-users-table"><thead><tr><th>Usuario</th><th>Nombre</th><th>Pilar</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="qb-users-body"><tr><td colspan="5">Cargando usuarios…</td></tr></tbody></table></div>
+  <div id="qb-user-editor" style="display:none">
+   <h3 id="qb-user-editor-title">Nuevo usuario</h3>
+   <div class="qb-user-form-grid"><label>Usuario<input id="qb-user-username" maxlength="40" autocomplete="off" placeholder="nombre.apellido"></label><label>Nombre completo<input id="qb-user-displayname" maxlength="80" autocomplete="name"></label><label>Pilar<select id="qb-user-pillar"><option value="S">Seguridad</option><option value="Q">Calidad</option><option value="D">Entrega</option><option value="C">Costo</option><option value="P">Personal</option></select></label></div>
+   <small id="qb-user-editor-note">Se generará una contraseña temporal que solo se mostrará una vez.</small>
+   <div class="qb-user-editor-actions"><button type="button" class="qb-secondary" onclick="qbCancelUserEdit()">Cancelar</button><button type="button" class="qb-primary" id="qb-user-save" onclick="qbSaveUser()">Guardar usuario</button></div>
+   <div id="qb-user-editor-error" role="alert"></div>
+  </div>
+  <div class="qb-users-foot"><small>Las cuentas desactivadas no pueden ingresar. Sus registros y bitácora no se eliminan.</small><button type="button" class="qb-secondary" onclick="qbCloseUsers()">Cerrar</button></div>
+ </div>
+</div>
+<div id="qb-temp-pass-modal" onclick="if(event.target===this)qbCloseTempPassword()"><div id="qb-temp-pass-card"><h2>Contraseña temporal</h2><p>Entrégala al usuario. No se almacena en texto ni se volverá a mostrar. El sistema le pedirá crear una contraseña propia al ingresar.</p><label>Usuario<input id="qb-temp-user" readonly></label><label>Contraseña temporal<div class="qb-temp-copy-row"><input id="qb-temp-password" readonly><button type="button" onclick="qbCopyTempPassword()">Copiar</button></div></label><div id="qb-temp-copied"></div><div class="qb-temp-actions"><button type="button" class="qb-primary" onclick="qbCloseTempPassword()">Entendido</button></div></div></div>
+<div id="qb-force-password-modal"><div id="qb-force-password-card"><div class="qb-force-mark">K<span>Q</span></div><h2>Actualiza tu contraseña</h2><p>Por seguridad, debes sustituir tu contraseña temporal antes de usar KTMEX - KPI Board.</p><label>Contraseña temporal / actual<input id="qb-force-current" type="password" autocomplete="current-password" required></label><label>Nueva contraseña (mínimo 12 caracteres)<input id="qb-force-new" type="password" autocomplete="new-password" required minlength="12"></label><label>Confirmar nueva contraseña<input id="qb-force-confirm" type="password" autocomplete="new-password" required minlength="12"></label><div id="qb-force-error" role="alert"></div><button type="button" id="qb-force-save" onclick="qbSubmitForcedPassword()">Guardar nueva contraseña</button></div></div>
+<div id="qb-version-modal" onclick="if(event.target===this)qbCloseVersionNotes()"><div id="qb-version-card"><div class="qb-version-kicker">KTMEX · KPI BOARD</div><h2 id="qb-version-title">Novedades de la versión</h2><p>El sistema se actualizó. Estos son los cambios incluidos:</p><ul id="qb-version-list"></ul><div class="qb-version-actions"><button type="button" onclick="qbCloseVersionNotes()">Entendido</button></div></div></div>
 <script>
-window.QB_CONFIG={API_URL:'https://script.google.com/macros/s/AKfycbyjhOeEPVJ70v745Hu9G2rrLA-sWOjxfhjNdSh223H04rWDNlQ3y9-IKBXRUk8D8wEv/exec',VERSION:'3.4.0'};
+window.QB_CONFIG={API_URL:'https://script.google.com/macros/s/AKfycbyjhOeEPVJ70v745Hu9G2rrLA-sWOjxfhjNdSh223H04rWDNlQ3y9-IKBXRUk8D8wEv/exec',VERSION:'3.5.0'};
 const QBBridge={token:sessionStorage.getItem('qb_token')||'',user:null,remote:new Map(),remoteKpis:new Map(),tableColumns:null,backendVersion:null,saving:false,queued:false,hasPending:false};
+let QB_USERS=[],QB_EDITING_USER=null;
 async function qbApi(action,data={}){const r=await fetch(QB_CONFIG.API_URL,{method:'POST',mode:'cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:QBBridge.token,...data})});const t=await r.text();let j;try{j=JSON.parse(t)}catch(e){throw Error('Respuesta no válida de Google Apps Script.')}if(!j.success){if(j.code==='AUTH'){sessionStorage.removeItem('qb_token');QBBridge.token='';document.body.classList.add('qb-locked');document.getElementById('qb-login').style.display='grid'}throw Error(j.error||'Error de conexión.')}return j;}
 async function qbVerifyBackend(showAlert=true){try{const h=await qbApi('health');QBBridge.backendVersion=String(h.version||'');const ok=QBBridge.backendVersion===String(QB_CONFIG.VERSION);if(!ok&&showAlert)alert(`La interfaz es ${QB_CONFIG.VERSION}, pero Google Apps Script responde con ${QBBridge.backendVersion||'una versión desconocida'}. Actualiza gas/Code.gs y publica una Nueva versión de la implementación antes de guardar.`);return ok;}catch(e){QBBridge.backendVersion='no disponible';if(showAlert)alert('No fue posible verificar la versión de Google Apps Script. Revisa la conexión y el despliegue antes de guardar. '+e.message);return false;}}
 function qbSetPending(value){QBBridge.hasPending=!!value;const b=document.getElementById('btn-save-central');if(!b)return;b.classList.toggle('pending',QBBridge.hasPending);b.textContent=QBBridge.hasPending?'💾 Guardar cambios *':'💾 Guardar';}
-function qbDbFromServer(data){
- const db={app:'ktmex-quality-board',version:3,updated:new Date().toISOString(),kpis:[],values:{},weekly:{},daily:{},semiannual:{}};
- QBBridge.remote=new Map();QBBridge.remoteKpis=new Map();QBBridge.tableColumns=data.tableColumns||null;
- const seed=(typeof SEED_KPIS!=='undefined'?SEED_KPIS:[]);
- // Use the active server catalog as the source of truth. Seed definitions only enrich
- // built-in KPI metadata; removed/deactivated KPIs must not reappear after refresh.
- if(Array.isArray(data.kpis)&&data.kpis.length){
-  db.kpis=data.kpis.map(sk=>{const base=seed.find(x=>String(x.id)===String(sk.id))||seed.find(x=>String(x.name).trim().toLowerCase()===String(sk.name||'').trim().toLowerCase());return base?{...base}:{id:String(sk.id),p:sk.pillar||'Q',name:sk.name||'',unit:sk.unit||'',objective:sk.objective||'',resp:sk.responsible||'',cmp:sk.comparison||'none',target:sk.target===''?'':sk.target,agg:sk.aggregation||'avg',formula:sk.formula||'',parent:sk.parent||''};});
- }else db.kpis=seed.map(k=>({...k}));
- (data.kpis||[]).forEach(sk=>{
-  QBBridge.remoteKpis.set(String(sk.id),{id:String(sk.id),pillar:sk.pillar||'',name:sk.name||'',unit:sk.unit||'',objective:sk.objective||'',responsible:sk.responsible||'',comparison:sk.comparison||'none',target:sk.target===''?'':sk.target,aggregation:sk.aggregation||'avg',formula:sk.formula||'',parent:sk.parent||''});
-  let k=db.kpis.find(x=>x.id===sk.id)||db.kpis.find(x=>x.name.trim().toLowerCase()===String(sk.name).trim().toLowerCase());
-  if(!k){k={id:sk.id,p:sk.pillar||'Q',name:sk.name||'',unit:sk.unit||'',objective:sk.objective||'',resp:sk.responsible||'',cmp:sk.comparison||'none',target:sk.target===''?'':sk.target,agg:sk.aggregation||'avg',formula:sk.formula||''};db.kpis.push(k);}
-  k.p=sk.pillar||k.p;k.name=sk.name||k.name;k.unit=sk.unit??k.unit;k.objective=sk.objective??k.objective;k.resp=sk.responsible||k.resp;k.cmp=sk.comparison||k.cmp;k.target=sk.target===''?k.target:sk.target;k.agg=sk.aggregation||k.agg;k.formula=sk.formula||k.formula;if(sk.parent)k.parent=sk.parent;else delete k.parent;
- });
- (data.results||[]).forEach(r=>{
-  const k=db.kpis.find(x=>x.id===r.kpiId);if(!k||r.value===''||r.value===null||r.value===undefined)return;
-  let type=String(r.periodType||'month').toLowerCase(),y=Number(r.year),key=String(r.periodKey||'').trim(),m=Number(r.month),raw=r.value,n=Number(raw),value=Number.isFinite(n)?n:String(raw);
-  type=({monthly:'month',weekly:'week',daily:'day',semester:'halfyear',semiannual:'halfyear'}[type]||type);
-  if(type==='month'){
-   const mt=key.match(/^(\d{4})-(\d{1,2})(?:-\d{1,2})?$/);
-   const keyMonth=mt?Number(mt[2]):NaN;
-   if(mt && keyMonth>=1 && keyMonth<=12){y=Number(mt[1]);m=keyMonth;}
-   else if(Number.isInteger(m)&&m>=1&&m<=12&&Number.isInteger(y)&&y>=2020&&y<=2100){key=`${y}-${String(m).padStart(2,'0')}`;}
-   else return;
-   if(!Number.isInteger(y)||y<2020||y>2100)return;
-   key=`${y}-${String(m).padStart(2,'0')}`;db.values[y]=db.values[y]||{};db.values[y][k.id]=db.values[y][k.id]||Array(12).fill('');db.values[y][k.id][m-1]=value;
-  }else if(type==='halfyear'){
-   const hm=key.match(/^(\d{4})-H([12])$/);if(hm){y=Number(hm[1]);}else if(Number.isInteger(y)&&Number.isInteger(m)&&m>=1&&m<=12){key=`${y}-${m<=6?'H1':'H2'}`;}else return;
-   db.semiannual[y]=db.semiannual[y]||{};db.semiannual[y][k.id]=db.semiannual[y][k.id]||{};db.semiannual[y][k.id][key.slice(-1)]=value;
-  }else if(type==='week'){
-   if(!/^\d{4}-W\d{2}$/.test(key))return;y=Number(key.slice(0,4));db.weekly[y]=db.weekly[y]||{};db.weekly[y][k.id]=db.weekly[y][k.id]||{};const wm=key.match(/W(\d+)/);if(wm)db.weekly[y][k.id][Number(wm[1])]=value;
-  }else if(type==='day'){
-   if(!/^\d{4}-\d{2}-\d{2}$/.test(key))return;y=Number(key.slice(0,4));db.daily[y]=db.daily[y]||{};db.daily[y][k.id]=db.daily[y][k.id]||{};db.daily[y][k.id][key.slice(5)]=value;
-  }else return;
-  // Track only normalized, saveable keys. Legacy malformed rows are not turned into
-  // invalid delete requests during the next synchronization pass.
-  QBBridge.remote.set(`${k.id}|${type}|${key}`,value);
- });
- return sanitizeDB(db);
+function qbApplyRoleUI(user){
+ const isAdmin=user.role==='ADMIN',canManage=isAdmin||user.role==='USER_ADMIN';
+ const manageBtn=document.getElementById('qb-users-btn');if(manageBtn)manageBtn.style.display=canManage?'':'none';
+ document.getElementById('qb-user-role').textContent=isAdmin?'Administrador general':user.role==='USER_ADMIN'?'Administradora de usuarios':'Usuario · '+(user.pillar||'');
+ document.getElementById('btn-xl').style.display=isAdmin?'':'none';document.querySelector('.btn-add')?.style.setProperty('display',isAdmin?'':'none');
 }
-function qbDbRows(db){
- const a=[];
- Object.keys(db.values||{}).forEach(y=>{const year=Number(y);if(!Number.isInteger(year)||year<2020||year>2100)return;Object.keys(db.values[y]||{}).forEach(id=>(db.values[y][id]||[]).slice(0,12).forEach((v,i)=>{if(v!==''&&v!==null&&v!==undefined)a.push({kpiId:id,year,month:i+1,periodType:'month',periodKey:`${year}-${String(i+1).padStart(2,'0')}`,value:v});}));});
- Object.keys(db.weekly||{}).forEach(y=>{const year=Number(y);if(!Number.isInteger(year)||year<2020||year>2100)return;Object.keys(db.weekly[y]||{}).forEach(id=>Object.keys(db.weekly[y][id]||{}).forEach(w=>{const v=db.weekly[y][id][w],week=Number(w);if(v!==''&&v!==null&&v!==undefined&&Number.isInteger(week)&&week>=1&&week<=53)a.push({kpiId:id,year,month:1,periodType:'week',periodKey:`${year}-W${String(week).padStart(2,'0')}`,value:v});}));});
- Object.keys(db.daily||{}).forEach(y=>{const year=Number(y);if(!Number.isInteger(year)||year<2020||year>2100)return;Object.keys(db.daily[y]||{}).forEach(id=>Object.keys(db.daily[y][id]||{}).forEach(md=>{const v=db.daily[y][id][md];if(v!==''&&v!==null&&v!==undefined&&/^\d{2}-\d{2}$/.test(md)){const [m,d]=md.split('-').map(Number);if(m>=1&&m<=12&&d>=1&&d<=31)a.push({kpiId:id,year,month:m,periodType:'day',periodKey:`${year}-${md}`,value:v});}}));});
- Object.keys(db.semiannual||{}).forEach(y=>{const year=Number(y);if(!Number.isInteger(year)||year<2020||year>2100)return;Object.keys(db.semiannual[y]||{}).forEach(id=>Object.entries(db.semiannual[y][id]||{}).forEach(([h,v])=>{if((h==='1'||h==='2')&&v!==''&&v!==null&&v!==undefined)a.push({kpiId:id,year,month:h==='1'?6:12,periodType:'halfyear',periodKey:`${year}-H${h}`,value:v});}));});
- return a;
+async function qbLoadAuthenticatedApp(user,backendOk){
+ const data=await qbApi('appData');DB=qbDbFromServer(data);qbSetPending(false);localStorage.setItem(DATA_KEY,JSON.stringify(DB));loadUi();applyLanguage();document.body.classList.remove('qb-locked');document.getElementById('qb-login').style.display='none';document.getElementById('qb-force-password-modal').style.display='none';document.getElementById('qb-userbar').style.display='flex';document.getElementById('qb-user-name').textContent=user.displayName||user.username;qbApplyRoleUI(user);document.getElementById('qb-login-pass').value='';renderAll();initNav();showHome();if(!backendOk)qbVerifyBackend(true);qbShowVersionNotes();
 }
-function qbApplyResultLocal(item){
- const id=String(item.kpiId),type=String(item.periodType||'month'),year=String(item.year),value=typed(item.value),key=String(item.periodKey||'');
- if(type==='month'){
-  const month=Number(item.month||key.slice(5,7));if(month<1||month>12)return;
-  ensureYear(year);const arr=monthDirect({id},year);arr[month-1]=value;DB.values[year][id]=arr;
- }else if(type==='week'){
-  const week=Number(key.slice(-2));if(week<1||week>53)return;DB.weekly[year]=DB.weekly[year]||{};DB.weekly[year][id]=DB.weekly[year][id]||{};if(value===''||value===null)delete DB.weekly[year][id][week];else DB.weekly[year][id][week]=value;
- }else if(type==='day'){
-  const md=key.slice(5);if(!/^\d{2}-\d{2}$/.test(md))return;DB.daily[year]=DB.daily[year]||{};DB.daily[year][id]=DB.daily[year][id]||{};if(value===''||value===null)delete DB.daily[year][id][md];else DB.daily[year][id][md]=value;
- }else if(type==='halfyear'){
-  const h=key.slice(-1);if(!['1','2'].includes(h))return;DB.semiannual=DB.semiannual||{};DB.semiannual[year]=DB.semiannual[year]||{};DB.semiannual[year][id]=DB.semiannual[year][id]||{};DB.semiannual[year][id][h]=value;
- }
- if(key)QBBridge.remote.set(`${id}|${type}|${key}`,value);
+function qbShowForcePassword(temporaryPassword){
+ document.getElementById('qb-login').style.display='none';document.getElementById('qb-force-password-modal').style.display='flex';document.body.classList.add('qb-locked');
+ document.getElementById('qb-force-current').value=temporaryPassword||'';document.getElementById('qb-force-new').value='';document.getElementById('qb-force-confirm').value='';document.getElementById('qb-force-error').textContent='';
+ setTimeout(()=>document.getElementById(temporaryPassword?'qb-force-new':'qb-force-current').focus(),50);
 }
-async function qbSyncDb(db){
- QBBridge.pendingDb=db;if(QBBridge.saving){QBBridge.queued=true;return {saved:0,failed:0,errors:[]};}QBBridge.saving=true;
- let saved=0,failed=0,errors=[];
- try{
-  do{
-   QBBridge.queued=false;db=QBBridge.pendingDb;
-   const rows=qbDbRows(db),present=new Set(rows.map(r=>`${r.kpiId}|${r.periodType}|${r.periodKey}`));
-   const changed=rows.filter(r=>{const key=`${r.kpiId}|${r.periodType}|${r.periodKey}`;return String(QBBridge.remote.get(key)??'')!==String(r.value??'');});
-   const validRemoteKey=(type,key)=>type==='month'?/^\d{4}-(0[1-9]|1[0-2])$/.test(key):type==='day'?/^\d{4}-(0[1-9]|1[0-2])-([0-2]\d|3[01])$/.test(key):type==='week'?/^\d{4}-W(0[1-9]|[1-4]\d|5[0-3])$/.test(key):type==='halfyear'?/^\d{4}-H[12]$/.test(key):false;
-   const activeKpiIds=new Set((db.kpis||[]).map(k=>String(k.id)));
-   QBBridge.remote.forEach((v,key)=>{if(!present.has(key)){const [kpiId,periodType,periodKey]=key.split('|');if(!activeKpiIds.has(String(kpiId)))return;if(!validRemoteKey(periodType,periodKey))return;const y=Number(periodKey.slice(0,4)),m=periodType==='month'||periodType==='day'?Number(periodKey.slice(5,7)):periodType==='halfyear'?(periodKey.endsWith('H1')?6:12):1;changed.push({kpiId,year:y,month:m,periodType,periodKey,value:''});}});
-   for(let i=0;i<changed.length;i+=100){
-    const batch=changed.slice(i,i+100),result=await qbApi('saveBatchResults',{items:batch});
-    saved+=Number(result.saved)||0;failed+=Number(result.failed)||0;errors=errors.concat(result.errors||[]);
-    batch.forEach((r,j)=>{const bad=(result.errors||[]).some(e=>e.index===j);if(bad)return;const key=`${r.kpiId}|${r.periodType}|${r.periodKey}`;if(r.value==='')QBBridge.remote.delete(key);else QBBridge.remote.set(key,r.value);});
-   }
-  }while(QBBridge.queued);
- }finally{QBBridge.saving=false;}
- return {saved,failed,errors};
+async function qbSubmitForcedPassword(){
+ const btn=document.getElementById('qb-force-save'),err=document.getElementById('qb-force-error');const current=document.getElementById('qb-force-current').value,newPass=document.getElementById('qb-force-new').value,confirmPass=document.getElementById('qb-force-confirm').value;
+ err.textContent='';if(newPass.length<12){err.textContent='La nueva contraseña debe tener al menos 12 caracteres.';return;}if(newPass!==confirmPass){err.textContent='La confirmación no coincide.';return;}if(newPass===current){err.textContent='La nueva contraseña debe ser distinta de la temporal.';return;}
+ btn.disabled=true;btn.textContent='Guardando…';try{await qbApi('changePassword',{currentPassword:current,newPassword:newPass});const me=await qbApi('me');QBBridge.user=me.user;const backendOk=await qbVerifyBackend(false);document.getElementById('qb-force-password-modal').style.display='none';await qbLoadAuthenticatedApp(me.user,backendOk);alert('Contraseña actualizada correctamente.');}catch(e){err.textContent=e.message;}finally{btn.disabled=false;btn.textContent='Guardar nueva contraseña';}
 }
-async function saveQualityBoardNow(){
- const b=document.getElementById('btn-save-central');if(!QBBridge.token){alert('Inicia sesión para guardar en la base central.');return;}
- if(!(await qbVerifyBackend(true)))return;
- if(b){b.disabled=true;b.textContent='Guardando…';}
- let metaSaved=0,metaFailed=0,metaErrors=[],deactivated=0;
- try{
-  if(QBBridge.user&&QBBridge.user.role==='ADMIN'){
-   const payload=DB.kpis.map(k=>({id:k.id,pillar:k.p,name:k.name,unit:k.unit||'',objective:k.objective||'',responsible:k.resp||'',comparison:k.cmp||'none',target:k.target===''?'':k.target,aggregation:k.agg||'avg',formula:k.formula||'',parent:k.parent||''}));
-   const changed=payload.filter(k=>{const old=QBBridge.remoteKpis.get(String(k.id));if(!old)return true;return ['pillar','name','unit','objective','responsible','comparison','target','aggregation','formula','parent'].some(f=>String(old[f]??'')!==String(k[f]??''));});
-   if(changed.length){const r=await qbApi('saveKpis',{kpis:changed});metaSaved=Number(r.saved)||0;metaFailed=Number(r.failed)||0;metaErrors=metaErrors.concat(r.errors||[]);}
-   const active=new Set(payload.map(k=>String(k.id))),remove=[...QBBridge.remoteKpis.keys()].filter(id=>!active.has(id));
-   if(remove.length){const r=await qbApi('deactivateKpis',{ids:remove});deactivated=Number(r.deactivated)||0;}
-  }
-  const localSnapshot=JSON.parse(JSON.stringify(DB));
-  const result=await qbSyncDb(DB),totalFailed=metaFailed+result.failed;
-  const latest=await qbApi('appData'),serverDb=qbDbFromServer(latest);
-  DB=totalFailed?localSnapshot:serverDb;
-  localStorage.setItem(DATA_KEY,JSON.stringify(DB));qbSetPending(totalFailed>0);renderAll();
-  const detail=[...metaErrors.map(e=>`KPI ${e.id||''}: ${e.error}`),...result.errors.map(e=>`${e.kpiId||''} ${e.periodType||''} ${e.periodKey||''} (año ${e.year??'—'}, mes ${e.month??'—'}): ${e.error}`)].slice(0,10);
-  alert(`${totalFailed?'Guardado parcial en la base central; los cambios rechazados permanecen pendientes.':'Guardado en la base central.'}\nResultados guardados/actualizados: ${result.saved}\nDefiniciones KPI actualizadas: ${metaSaved}\nKPI desactivados: ${deactivated}\nRechazados: ${totalFailed}${detail.length?'\n\nDetalles:\n'+detail.join('\n'):''}`);
- }catch(e){qbSetPending(true);alert('No se pudo completar el guardado: '+e.message);}
- finally{if(b){b.disabled=false;b.textContent=QBBridge.hasPending?'💾 Guardar cambios *':'💾 Guardar';}}
+async function qbLogin(e){
+ e.preventDefault();const b=document.getElementById('qb-login-submit'),err=document.getElementById('qb-login-error');b.disabled=true;err.textContent='Validando acceso…';
+ const temporaryPassword=document.getElementById('qb-login-pass').value;
+ try{const r=await qbApi('login',{username:document.getElementById('qb-login-user').value,password:temporaryPassword});QBBridge.token=r.token;QBBridge.user=r.user;sessionStorage.setItem('qb_token',r.token);const backendOk=await qbVerifyBackend(false);if(r.user.mustChangePassword){qbShowForcePassword(temporaryPassword);return;}await qbLoadAuthenticatedApp(r.user,backendOk);}
+ catch(x){err.textContent=x.message;}
+ finally{b.disabled=false;}
 }
-
-async function qbLogin(e){e.preventDefault();const b=document.getElementById('qb-login-submit'),err=document.getElementById('qb-login-error');b.disabled=true;err.textContent='Validando acceso…';try{const r=await qbApi('login',{username:document.getElementById('qb-login-user').value,password:document.getElementById('qb-login-pass').value});QBBridge.token=r.token;QBBridge.user=r.user;sessionStorage.setItem('qb_token',r.token);const backendOk=await qbVerifyBackend(false);const data=await qbApi('appData');DB=qbDbFromServer(data);qbSetPending(false);localStorage.setItem(DATA_KEY,JSON.stringify(DB));loadUi();applyLanguage();document.body.classList.remove('qb-locked');document.getElementById('qb-login').style.display='none';document.getElementById('qb-userbar').style.display='flex';document.getElementById('qb-user-name').textContent=r.user.displayName||r.user.username;document.getElementById('qb-user-role').textContent=r.user.role==='ADMIN'?'Administrador':'Usuario · '+(r.user.pillar||'');document.getElementById('btn-xl').style.display=r.user.role==='ADMIN'?'':'none';document.querySelector('.btn-add')?.style.setProperty('display',r.user.role==='ADMIN'?'':'none');document.getElementById('qb-login-pass').value='';renderAll();initNav();showHome();if(!backendOk)qbVerifyBackend(true);}catch(x){err.textContent=x.message;}finally{b.disabled=false;}}
-async function qbResume(){if(!QBBridge.token)return false;try{const me=await qbApi('me');QBBridge.user=me.user;const backendOk=await qbVerifyBackend(false);const data=await qbApi('appData');DB=qbDbFromServer(data);qbSetPending(false);localStorage.setItem(DATA_KEY,JSON.stringify(DB));loadUi();applyLanguage();document.body.classList.remove('qb-locked');document.getElementById('qb-login').style.display='none';document.getElementById('qb-userbar').style.display='flex';document.getElementById('qb-user-name').textContent=me.user.displayName||me.user.username;document.getElementById('qb-user-role').textContent=me.user.role==='ADMIN'?'Administrador':'Usuario · '+(me.user.pillar||'');document.getElementById('btn-xl').style.display=me.user.role==='ADMIN'?'':'none';document.querySelector('.btn-add')?.style.setProperty('display',me.user.role==='ADMIN'?'':'none');renderAll();initNav();showHome();if(!backendOk)qbVerifyBackend(true);return true;}catch(e){return false;}}
-async function qbLogout(){try{await qbApi('logout')}catch(e){}sessionStorage.removeItem('qb_token');QBBridge.token='';QBBridge.user=null;document.body.classList.add('qb-locked');document.getElementById('qb-login').style.display='grid';document.getElementById('qb-userbar').style.display='none';}
+async function qbResume(){
+ if(!QBBridge.token)return false;
+ try{const me=await qbApi('me');QBBridge.user=me.user;if(me.user.mustChangePassword){qbShowForcePassword('');return true;}const backendOk=await qbVerifyBackend(false);await qbLoadAuthenticatedApp(me.user,backendOk);return true;}
+ catch(e){return false;}
+}
+async function qbLogout(){try{await qbApi('logout')}catch(e){}sessionStorage.removeItem('qb_token');QBBridge.token='';QBBridge.user=null;document.getElementById('qb-force-password-modal').style.display='none';document.getElementById('qb-users-modal').style.display='none';document.body.classList.add('qb-locked');document.getElementById('qb-login').style.display='grid';document.getElementById('qb-userbar').style.display='none';}
 document.addEventListener('DOMContentLoaded',()=>{document.getElementById('qb-login-form').addEventListener('submit',qbLogin);document.getElementById('qb-logout').addEventListener('click',qbLogout);});
+
+// ── Administración de usuarios para ADMIN / USER_ADMIN ─────────────────
+function qbEsc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function qbCanManageUsers(){return !!QBBridge.user&&['ADMIN','USER_ADMIN'].includes(QBBridge.user.role);}
+async function qbOpenUsers(){if(!qbCanManageUsers()){alert('Tu cuenta no tiene permiso para administrar usuarios.');return;}document.getElementById('qb-users-modal').style.display='flex';document.getElementById('qb-user-editor').style.display='none';document.getElementById('qb-users-body').innerHTML='<tr><td colspan="5">Cargando usuarios…</td></tr>';await qbLoadUsers();}
+function qbCloseUsers(){document.getElementById('qb-users-modal').style.display='none';}
+async function qbLoadUsers(){try{const r=await qbApi('listUsers');QB_USERS=r.users||[];qbRenderUsers();}catch(e){document.getElementById('qb-users-body').innerHTML=`<tr><td colspan="5">${qbEsc(e.message)}</td></tr>`;}}
+function qbRenderUsers(){const q=(document.getElementById('qb-users-search').value||'').trim().toLowerCase(),me=QBBridge.user||{},body=document.getElementById('qb-users-body');const rows=QB_USERS.filter(u=>(String(u.username).toLowerCase().includes(q)||String(u.displayName).toLowerCase().includes(q)));
+ body.innerHTML=rows.length?rows.map(u=>{const protectedAccount=u.role==='ADMIN'||(u.role==='USER_ADMIN'&&me.role!=='ADMIN'),isSelf=u.userId===me.userId;const state=u.active?'<span class="qb-user-state qb-state-on">Activo</span>':'<span class="qb-user-state qb-state-off">Inactivo</span>';const pwd=u.mustChangePassword?' · Cambio pendiente':'';const role=u.role==='ADMIN'?'Administrador general':u.role==='USER_ADMIN'?'Administradora de usuarios':'Usuario';return `<tr><td><b>${qbEsc(u.username)}</b><small style="display:block;color:#64748b">${qbEsc(role)}</small></td><td>${qbEsc(u.displayName||'')}</td><td>${qbEsc(({S:'Seguridad',Q:'Calidad',D:'Entrega',C:'Costo',P:'Personal',ALL:'Todos'}[u.pillar]||u.pillar||'—'))}</td><td>${state}<small style="display:block;color:#64748b">${qbEsc(pwd)}</small></td><td><div class="qb-user-actions"><button type="button" onclick="qbEditUser('${qbEsc(u.userId)}')" ${protectedAccount?'disabled':''}>Editar</button><button type="button" onclick="qbResetUserPassword('${qbEsc(u.userId)}')" ${protectedAccount||isSelf?'disabled':''}>Reiniciar contraseña</button><button type="button" class="${u.active?'danger':''}" onclick="qbToggleUser('${qbEsc(u.userId)}',${!u.active})" ${protectedAccount||isSelf?'disabled':''}>${u.active?'Desactivar':'Activar'}</button></div></td></tr>`;}).join(''):'<tr><td colspan="5" style="text-align:center;color:#64748b;padding:20px">No hay usuarios que coincidan.</td></tr>';}
+function qbNewUser(){QB_EDITING_USER=null;document.getElementById('qb-user-editor').style.display='block';document.getElementById('qb-user-editor-title').textContent='Nuevo usuario';document.getElementById('qb-user-username').disabled=false;document.getElementById('qb-user-username').value='';document.getElementById('qb-user-displayname').value='';document.getElementById('qb-user-pillar').value='Q';document.getElementById('qb-user-editor-note').textContent='Se generará una contraseña temporal de un solo uso. El usuario deberá cambiarla al ingresar.';document.getElementById('qb-user-editor-error').textContent='';document.getElementById('qb-user-username').focus();}
+function qbEditUser(userId){const u=QB_USERS.find(x=>x.userId===userId);if(!u||u.role==='ADMIN'||(u.role==='USER_ADMIN'&&QBBridge.user.role!=='ADMIN'))return;QB_EDITING_USER=u;document.getElementById('qb-user-editor').style.display='block';document.getElementById('qb-user-editor-title').textContent='Editar usuario';document.getElementById('qb-user-username').disabled=true;document.getElementById('qb-user-username').value=u.username;document.getElementById('qb-user-displayname').value=u.displayName||'';document.getElementById('qb-user-pillar').value=u.pillar||'Q';document.getElementById('qb-user-editor-note').textContent='La edición no cambia la contraseña ni los permisos de cuenta.';document.getElementById('qb-user-editor-error').textContent='';}
+function qbCancelUserEdit(){QB_EDITING_USER=null;document.getElementById('qb-user-editor').style.display='none';}
+async function qbSaveUser(){const btn=document.getElementById('qb-user-save'),err=document.getElementById('qb-user-editor-error');err.textContent='';const user={username:document.getElementById('qb-user-username').value.trim(),displayName:document.getElementById('qb-user-displayname').value.trim(),pillar:document.getElementById('qb-user-pillar').value};if(QB_EDITING_USER)user.userId=QB_EDITING_USER.userId;btn.disabled=true;try{const r=await qbApi('saveUser',{user});qbCancelUserEdit();await qbLoadUsers();if(r.temporaryPassword)qbShowTemporaryPassword(r.username||user.username,r.temporaryPassword);else alert(r.message||'Cambios guardados.');}catch(e){err.textContent=e.message;}finally{btn.disabled=false;}}
+async function qbResetUserPassword(userId){const u=QB_USERS.find(x=>x.userId===userId);if(!u||!confirm(`¿Reiniciar la contraseña de ${u.displayName||u.username}? Se cerrarán sus sesiones y deberá crear una contraseña nueva en el próximo acceso.`))return;try{const r=await qbApi('resetUserPassword',{userId});qbShowTemporaryPassword(r.username,r.temporaryPassword);await qbLoadUsers();}catch(e){alert('No se pudo reiniciar la contraseña: '+e.message);}}
+async function qbToggleUser(userId,active){const u=QB_USERS.find(x=>x.userId===userId);if(!u)return;const prompt=active?`¿Activar nuevamente a ${u.displayName||u.username}?`:`¿Desactivar/eliminar el acceso de ${u.displayName||u.username}? Sus registros históricos se conservarán.`;if(!confirm(prompt))return;try{const r=await qbApi('setUserActive',{userId,active});alert(r.message||'Estatus actualizado.');await qbLoadUsers();}catch(e){alert('No se pudo actualizar el usuario: '+e.message);}}
+function qbShowTemporaryPassword(username,password){document.getElementById('qb-temp-user').value=username;document.getElementById('qb-temp-password').value=password;document.getElementById('qb-temp-copied').textContent='';document.getElementById('qb-temp-pass-modal').style.display='flex';}
+function qbCloseTempPassword(){document.getElementById('qb-temp-pass-modal').style.display='none';document.getElementById('qb-temp-password').value='';}
+async function qbCopyTempPassword(){const el=document.getElementById('qb-temp-password');try{await navigator.clipboard.writeText(el.value);document.getElementById('qb-temp-copied').textContent='Contraseña copiada.';}catch(e){el.select();document.execCommand('copy');document.getElementById('qb-temp-copied').textContent='Selecciona y copia la contraseña.';}}
+
+// ── Aviso de actualización y novedades al volver a iniciar sesión ─────
+const QB_VERSION_KEY='ktmex_kpi_board_version_vista';
+const QB_RELEASE_NOTES={
+ '3.5.0':[
+  'Nueva administración de usuarios para Dulce Rangel con permiso exclusivo para gestionar cuentas.',
+  'Alta de usuarios con contraseña temporal generada automáticamente y cambio obligatorio en el primer ingreso.',
+  'Reinicio de contraseña con cierre de sesiones activas y entrega de una nueva contraseña temporal.',
+  'Desactivación lógica de cuentas para bloquear el acceso sin borrar resultados ni bitácora.',
+  'Aviso de actualización al iniciar sesión y comprobación de nuevas versiones publicadas.'
+ ]
+};
+function qbShowVersionNotes(){
+ let seen='';try{seen=localStorage.getItem(QB_VERSION_KEY)||'3.4.0';}catch(e){return;}
+ if(seen===QB_CONFIG.VERSION)return;
+ const notes=QB_RELEASE_NOTES[QB_CONFIG.VERSION]||[];document.getElementById('qb-version-title').textContent='Novedades de la versión '+QB_CONFIG.VERSION;document.getElementById('qb-version-list').innerHTML=notes.map(x=>'<li>'+qbEsc(x)+'</li>').join('');
+ document.getElementById('qb-version-modal').style.display='flex';
+}
+function qbCloseVersionNotes(){try{localStorage.setItem(QB_VERSION_KEY,QB_CONFIG.VERSION);}catch(e){}document.getElementById('qb-version-modal').style.display='none';}
+let QB_UPDATE_FOUND='';
+async function qbCheckPublishedVersion(){try{const r=await fetch('index.html?vcheck='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();const m=/window\.QB_CONFIG\s*=\s*\{[^}]*VERSION\s*:\s*'([^']+)'/.exec(t);if(m&&m[1]!==QB_CONFIG.VERSION&&QB_UPDATE_FOUND!==m[1]){QB_UPDATE_FOUND=m[1];qbShowUpdateBanner(m[1]);}}catch(e){}}
+function qbShowUpdateBanner(version){if(document.querySelector('.qb-update-notice'))return;const d=document.createElement('div');d.className='qb-update-notice';d.setAttribute('role','alert');d.innerHTML=`<span>Hay una nueva actualización de KTMEX - KPI Board (v${qbEsc(version)}).</span><button type="button" class="update-now">Actualizar</button><button type="button" class="update-later">Más tarde</button>`;d.querySelector('.update-now').onclick=async()=>{if(QBBridge.hasPending&&!confirm('Tienes cambios pendientes. Si actualizas ahora, primero guarda o confirma que puedes descartarlos. ¿Continuar?'))return;try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg){await reg.update();if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});}}catch(e){}location.reload();};d.querySelector('.update-later').onclick=()=>d.remove();document.body.appendChild(d);}
+setTimeout(qbCheckPublishedVersion,8000);setInterval(qbCheckPublishedVersion,15*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')qbCheckPublishedVersion();});
 </script>
 <script>
 // =====================================================================
-// KTMEX - KPI BOARD v3.4.0 — KPI Balanced Scorecard (SQDCP)
+// KTMEX - KPI BOARD v3.5.0 — KPI Balanced Scorecard (SQDCP)
 // Source: KPI_Balanced_Scorecard_KTMEX.xlsx, sheet "2026".
 // v1.1: chart customizer, day / week / month views, KPI pop-up, Excel export/import,
 //       year-over-year comparison.
@@ -3664,7 +3662,7 @@ function renderCustomerGradeChart(records){
 window.onload = async function () {
     detectDevice(); document.body.classList.add('qb-locked');
     const resumed=await qbResume();
-    if(!resumed){document.getElementById('qb-login').style.display='grid';document.getElementById('qb-login-user').focus();}
+    if(!resumed){document.getElementById('qb-force-password-modal').style.display='none';document.getElementById('qb-login').style.display='grid';document.getElementById('qb-login-user').focus();}
     tryReconnect();
 };
 
