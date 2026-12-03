@@ -1019,6 +1019,23 @@
         .sc-s-r { background: #fee2e2; color: #991b1b !important; }
         .sc-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; vertical-align: middle; box-shadow: inset 0 0 0 1px rgba(15,23,42,.1); }
         .sc-table input, .sc-table select { width: 100%; min-width: 50px; padding: 5px 6px; font: inherit; font-size: 12px; border: 1px solid #dbe3ee; border-radius: 7px; background: rgba(255,255,255,.85); text-align: center; }
+        /* V3.3.0: avoid overlapping KPI metadata when editing objectives and units */
+        .sc-table { min-width: 1180px; table-layout: auto; }
+        .sc-table tr.sc-row td:nth-child(2) { min-width: 220px; }
+        .sc-table tr.sc-row td:nth-child(3) { min-width: 150px; }
+        .sc-table tr.sc-row td:nth-child(4) { min-width: 125px; }
+        .sc-table tr.sc-row td:nth-child(5) { min-width: 250px; }
+        .sc-table tr.sc-row td:nth-child(2) input,
+        .sc-table tr.sc-row td:nth-child(3) input,
+        .sc-table tr.sc-row td:nth-child(4) input,
+        .sc-table tr.sc-row td:nth-child(5) input { display:block; box-sizing:border-box; width:100%; min-width:0; min-height:34px; padding:7px 9px; line-height:1.35; white-space:normal; }
+        .sc-table tr.sc-row td:nth-child(4) input { min-width:110px; }
+        .sc-table tr.sc-row td:nth-child(5) input { min-width:230px; }
+        .qb-area-excel { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0 14px; padding:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; }
+        .qb-area-excel button { border:0; border-radius:8px; padding:9px 13px; color:#fff; background:#0e7490; font-weight:700; cursor:pointer; }
+        .qb-area-excel button.qb-area-export { background:#059669; }
+        .qb-area-excel small { color:#64748b; flex:1 1 100%; }
+
         .sc-table input.left { text-align: left; min-width: 120px; }
         .sc-table input:focus, .sc-table select:focus { outline: 2px solid #0891b2; outline-offset: -1px; background: #fff; }
         .sc-mini { margin-left: 10px; border: 1px dashed #94a3b8; background: #fff; color: #334155; font: inherit; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 8px; cursor: pointer; letter-spacing: 0; }
@@ -1358,10 +1375,10 @@ body.qb-locked>*:not(#qb-login){visibility:hidden}#qb-userbar{position:fixed;rig
     <button type="button" class="fab-top" id="fab-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 </div>
-<div id="qb-area-modal" onclick="if(event.target===this)closeAreaCapture()"><div id="qb-area-card"><h2 id="qb-area-title">Registro de área</h2><p>Captura los indicadores autorizados para este pilar. Los resultados se guardan en la base central.</p><div id="qb-area-controls"><label>Periodo<select id="qb-area-period" onchange="renderAreaPeriodControls()"><option value="month">Mensual</option><option value="week">Semanal</option><option value="day">Diario</option></select></label><label>Año<input id="qb-area-year" type="number" min="2020" max="2100" value="2026" onchange="renderAreaPeriodControls()"></label><label id="qb-area-key-label">Mes<select id="qb-area-key"></select></label></div><div id="qb-area-rows"></div><div class="qb-area-actions"><button onclick="showHome()" style="background:#64748b">Volver al inicio</button><div style="display:flex;gap:10px"><button onclick="closeAreaCapture()" style="background:#64748b">Cerrar</button><button onclick="saveAreaCapture()">Guardar registros</button></div></div></div></div>
+<div id="qb-area-modal" onclick="if(event.target===this)closeAreaCapture()"><div id="qb-area-card"><h2 id="qb-area-title">Registro de área</h2><p>Captura los indicadores autorizados para este pilar. Los resultados se guardan en la base central.</p><div class="qb-area-excel"><button type="button" class="qb-area-export" onclick="exportAreaExcel()">⬇ Exportar Excel del apartado</button><button type="button" onclick="document.getElementById('qb-area-excel-file').click()">⬆ Importar Excel al apartado</button><input id="qb-area-excel-file" type="file" accept=".xlsx,.xls" style="display:none" onchange="importAreaExcel(this)"><small>La plantilla incluye indicadores, unidad, objetivo y resultados diarios, semanales, mensuales o semestrales. La importación actualiza los periodos incluidos.</small></div><div id="qb-area-controls"><label>Periodo<select id="qb-area-period" onchange="renderAreaPeriodControls()"><option value="month">Mensual</option><option value="week">Semanal</option><option value="day">Diario</option></select></label><label>Año<input id="qb-area-year" type="number" min="2020" max="2100" value="2026" onchange="renderAreaPeriodControls()"></label><label id="qb-area-key-label">Mes<select id="qb-area-key"></select></label></div><div id="qb-area-rows"></div><div class="qb-area-actions"><button onclick="showHome()" style="background:#64748b">Volver al inicio</button><div style="display:flex;gap:10px"><button onclick="closeAreaCapture()" style="background:#64748b">Cerrar</button><button onclick="saveAreaCapture()">Guardar registros</button></div></div></div></div>
 <div id="qb-csat-modal" onclick="if(event.target===this)closeCustomerSatisfaction()"><div id="qb-csat-card"><h2>Customer Satisfaction</h2><p>Captura por cliente; el sistema conserva la letra A, B o C.</p><div id="qb-csat-forms"></div><h3>Distribución de evaluaciones</h3><div id="qb-csat-chart" class="qb-csat-bars"></div><div class="qb-csat-actions"><button onclick="closeCustomerSatisfaction()" style="background:#64748b">Cerrar</button></div></div></div>
 <script>
-window.QB_CONFIG={API_URL:'https://script.google.com/macros/s/AKfycbyjhOeEPVJ70v745Hu9G2rrLA-sWOjxfhjNdSh223H04rWDNlQ3y9-IKBXRUk8D8wEv/exec',VERSION:'3.2.0'};
+window.QB_CONFIG={API_URL:'https://script.google.com/macros/s/AKfycbyjhOeEPVJ70v745Hu9G2rrLA-sWOjxfhjNdSh223H04rWDNlQ3y9-IKBXRUk8D8wEv/exec',VERSION:'3.3.0'};
 const QBBridge={token:sessionStorage.getItem('qb_token')||'',user:null,remote:new Map(),saving:false,queued:false};
 async function qbApi(action,data={}){const r=await fetch(QB_CONFIG.API_URL,{method:'POST',mode:'cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:QBBridge.token,...data})});const t=await r.text();let j;try{j=JSON.parse(t)}catch(e){throw Error('Respuesta no válida de Google Apps Script.')}if(!j.success){if(j.code==='AUTH'){sessionStorage.removeItem('qb_token');QBBridge.token='';document.body.classList.add('qb-locked');document.getElementById('qb-login').style.display='grid'}throw Error(j.error||'Error de conexión.')}return j;}
 function qbDbFromServer(data){const db={app:'ktmex-quality-board',version:3,updated:new Date().toISOString(),kpis:[],values:{},weekly:{},daily:{},semiannual:{}};
@@ -3409,6 +3426,58 @@ function closeAreaCapture(){document.getElementById('qb-area-modal').style.displ
 function renderAreaPeriodControls(){const type=document.getElementById('qb-area-period').value,lab=document.getElementById('qb-area-key-label');if(type==='month'){lab.innerHTML='Mes<select id="qb-area-key">'+months().map((m,i)=>`<option value="${String(i+1).padStart(2,'0')}" ${i===new Date().getMonth()?'selected':''}>${esc(m)}</option>`).join('')+'</select>';}else if(type==='week'){const n=weeksInYear(document.getElementById('qb-area-year').value);lab.innerHTML='Semana ISO<select id="qb-area-key">'+Array.from({length:n},(_,i)=>`<option value="${String(i+1).padStart(2,'0')}">W${String(i+1).padStart(2,'0')}</option>`).join('')+'</select>';}else{const today=new Date().toISOString().slice(0,10);lab.innerHTML='Fecha<input id="qb-area-key" type="date" value="'+today+'">';}loadAreaCaptureValues();}
 async function loadAreaCaptureValues(){const host=document.getElementById('qb-area-rows');if(!host)return;try{const data=await qbApi('appData'),type=document.getElementById('qb-area-period').value,year=Number(document.getElementById('qb-area-year').value);AREA_KPIS=(data.kpis||[]).filter(k=>k.pillar===ACTIVE_AREA&&!k.category&&!((data.kpis||[]).some(c=>c.parent===k.id)));AREA_RESULTS=data.results||[];const keyEl=document.getElementById('qb-area-key');let key=type==='month'?`${year}-${keyEl.value}`:type==='week'?`${year}-W${keyEl.value}`:keyEl.value;host.innerHTML=AREA_KPIS.map(k=>{const rec=AREA_RESULTS.find(r=>r.kpiId===k.id&&r.periodType===type&&r.periodKey===key);return `<div class="qb-area-row"><div><b>${esc(k.name)}</b><small>${esc(k.unit||'')} · Responsable: ${esc(k.responsible||'—')} · Objetivo: ${esc(k.objective||'—')}</small></div><input type="text" inputmode="decimal" data-area-kpi="${esc(k.id)}" value="${esc(rec?rec.value:'')}" placeholder="Resultado"></div>`}).join('')||'<p>No hay indicadores asignados a esta área.</p>';}catch(e){host.innerHTML='<p>'+esc(e.message)+'</p>';}}
 async function saveAreaCapture(){const type=document.getElementById('qb-area-period').value,year=Number(document.getElementById('qb-area-year').value),sel=document.getElementById('qb-area-key'),key=type==='month'?`${year}-${sel.value}`:type==='week'?`${year}-W${sel.value}`:sel.value;const inputs=[...document.querySelectorAll('[data-area-kpi]')];let saved=0;try{for(const input of inputs){const value=input.value.trim();if(value==='')continue;const k=AREA_KPIS.find(x=>x.id===input.dataset.areaKpi);await qbApi('saveResult',{kpiId:k.id,year,month:type==='day'?Number(key.slice(5,7)):type==='month'?Number(sel.value):1,periodType:type,periodKey:key,value,comment:''});saved++;}const data=await qbApi('appData');DB=qbDbFromServer(data);localStorage.setItem(DATA_KEY,JSON.stringify(DB));renderAll();alert(`Registros guardados: ${saved}`);await loadAreaCaptureValues();}catch(e){alert('No se pudieron guardar todos los registros. Guardados: '+saved+'. Error: '+e.message);}}
+// V3.3.0 — Excel por apartado/pilar. La plantilla permite intercambio seguro de resultados.
+function areaExcelKpis(){return DB.kpis.filter(k=>k.p===ACTIVE_AREA);}
+async function exportAreaExcel(){
+ const X=await loadXlsx().catch(()=>null);if(!X){alert('No fue posible cargar el componente de Excel.');return;}
+ try{
+  const names={S:'Seguridad',Q:'Calidad',D:'Entrega',C:'Costo',P:'Personal'},kpis=areaExcelKpis(),ids=new Set(kpis.map(k=>k.id));
+  const rows=[['KPI ID','Indicador','Pilar','Unidad','Objetivo','Periodo','Clave de periodo','Año','Mes','Resultado','Comentario']];
+  const results=AREA_RESULTS.length?AREA_RESULTS:((await qbApi('appData')).results||[]);
+  results.filter(r=>ids.has(r.kpiId)).sort((a,b)=>String(a.periodKey).localeCompare(String(b.periodKey))).forEach(r=>{const k=kpis.find(x=>x.id===r.kpiId);rows.push([r.kpiId,k?k.name:'',ACTIVE_AREA,k?k.unit:'',k?k.objective:'',r.periodType||'month',r.periodKey,Number(r.year),Number(r.month)||'',r.value,r.comment||'']);});
+  if(rows.length===1)kpis.forEach(k=>rows.push([k.id,k.name,ACTIVE_AREA,k.unit||'',k.objective||'','month','','','','','']));
+  const wb=X.utils.book_new(),ws=X.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:16},{wch:36},{wch:10},{wch:18},{wch:28},{wch:14},{wch:18},{wch:10},{wch:8},{wch:16},{wch:35}];X.utils.book_append_sheet(wb,ws,'Resultados');
+  const guide=X.utils.aoa_to_sheet([['INSTRUCCIONES DE IMPORTACIÓN'],['No cambies KPI ID ni Pilar.'],['Periodo permitido: day, week, month, halfyear.'],['Clave diaria: AAAA-MM-DD.'],['Clave semanal ISO: AAAA-W##.'],['Clave mensual: AAAA-MM.'],['Clave semestral: AAAA-H1 o AAAA-H2.'],['Resultado numérico para KPI cuantitativos. Customer Satisfaction acepta A, B o C.'],['Las filas sin Resultado se ignoran.'],['Al importar, los registros con el mismo KPI ID y periodo se actualizarán.']]);X.utils.book_append_sheet(wb,guide,'Instrucciones');
+  X.writeFile(wb,`Quality_Board_${names[ACTIVE_AREA]}_${new Date().toISOString().slice(0,10)}.xlsx`);
+ }catch(e){alert('No se pudo exportar el apartado: '+e.message);}
+}
+async function importAreaExcel(input){
+ const file=input.files&&input.files[0];input.value='';if(!file)return;
+ const X=await loadXlsx().catch(()=>null);if(!X){alert('No fue posible cargar el componente de Excel.');return;}
+ try{
+  const wb=X.read(await file.arrayBuffer(),{type:'array'}),ws=wb.Sheets['Resultados']||wb.Sheets[wb.SheetNames[0]];if(!ws)throw Error('El archivo no contiene una hoja de resultados.');
+  const data=X.utils.sheet_to_json(ws,{defval:'',raw:true});if(!data.length)throw Error('La hoja no contiene registros.');
+  const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+  const get=(r,...keys)=>{for(const key of keys){const found=Object.keys(r).find(x=>norm(x)===norm(key));if(found!==undefined)return r[found];}return '';};
+  const kpis=areaExcelKpis(),items=[],errors=[],seen=new Set();
+  data.forEach((r,i)=>{
+   const rawId=String(get(r,'KPI ID','ID')).trim(),name=String(get(r,'Indicador','KPI','Key Performance Indicator')).trim();
+   if(!rawId&&!name)return;
+   const k=kpis.find(x=>x.id===rawId)||kpis.find(x=>norm(x.name)===norm(name));if(!k){errors.push(`Fila ${i+2}: indicador no encontrado en ${ACTIVE_AREA}.`);return;}
+   const type=String(get(r,'Periodo','PeriodType')||'month').trim().toLowerCase(),key=String(get(r,'Clave de periodo','PeriodKey')).trim();
+   const valueRaw=get(r,'Resultado','Value');if(valueRaw===''||valueRaw===null||valueRaw===undefined)return;
+   if(!['day','week','month','halfyear'].includes(type)){errors.push(`Fila ${i+2}: tipo de periodo inválido.`);return;}
+   const valid=type==='day'?/^\d{4}-\d{2}-\d{2}$/.test(key):type==='week'?/^\d{4}-W\d{2}$/.test(key):type==='month'?/^\d{4}-\d{2}$/.test(key):/^\d{4}-H[12]$/.test(key);
+   if(!valid){errors.push(`Fila ${i+2}: clave de periodo inválida (${key}).`);return;}
+   const categorical=['k5','k5toyota'].includes(k.id);let value;
+   if(categorical){value=String(valueRaw).trim().toUpperCase();if(!/^[ABC]$/.test(value)){errors.push(`Fila ${i+2}: ${k.name} solo acepta A, B o C.`);return;}if((k.id==='k5'&&type!=='month')||(k.id==='k5toyota'&&type!=='halfyear')){errors.push(`Fila ${i+2}: frecuencia incorrecta para ${k.name}.`);return;}}
+   else{value=typeof valueRaw==='number'?valueRaw:Number(String(valueRaw).replace(',','.'));if(!Number.isFinite(value)){errors.push(`Fila ${i+2}: el resultado debe ser numérico.`);return;}}
+   const year=Number(key.slice(0,4)),month=type==='day'||type==='month'?Number(key.slice(5,7)):type==='halfyear'?(key.endsWith('H1')?6:12):1;
+   if(!Number.isInteger(year)||year<2020||year>2100){errors.push(`Fila ${i+2}: año fuera de rango.`);return;}
+   const sig=`${k.id}|${type}|${key}`;if(seen.has(sig)){errors.push(`Fila ${i+2}: periodo duplicado dentro del archivo (${sig}).`);return;}seen.add(sig);
+   items.push({kpiId:k.id,year,month,periodType:type,periodKey:key,value,comment:String(get(r,'Comentario','Comment')||'').slice(0,500)});
+  });
+  if(!items.length)throw Error('No hay resultados válidos para importar. '+errors.slice(0,5).join(' '));
+  const preview=`Importación de ${file.name}\nApartado: ${ACTIVE_AREA}\nRegistros válidos: ${items.length}\nFilas con error: ${errors.length}\n\nLos registros con el mismo indicador y periodo se actualizarán. ¿Deseas continuar?`;
+  if(!confirm(preview))return;
+  let saved=0,failed=0,serverErrors=[];
+  for(let i=0;i<items.length;i+=100){const res=await qbApi('saveBatchResults',{items:items.slice(i,i+100)});saved+=Number(res.saved)||0;failed+=Number(res.failed)||0;serverErrors=serverErrors.concat(res.errors||[]);}
+  const latest=await qbApi('appData');DB=qbDbFromServer(latest);localStorage.setItem(DATA_KEY,JSON.stringify(DB));AREA_RESULTS=latest.results||[];renderAll();await loadAreaCaptureValues();
+  const details=[...errors,...serverErrors.map(x=>`Servidor: ${x.error}`)].slice(0,12);
+  alert(`Importación terminada.\nGuardados/actualizados: ${saved}\nRechazados por servidor: ${failed}\nFilas inválidas: ${errors.length}${details.length?'\n\nDetalles:\n'+details.join('\n'):''}`);
+ }catch(e){alert('No se pudo importar el Excel: '+e.message);}
+}
+
 let CSAT_RECORDS=[];
 async function openCustomerSatisfaction(){const modal=document.getElementById('qb-csat-modal');modal.style.display='flex';await refreshCustomerSatisfaction();}
 function closeCustomerSatisfaction(){document.getElementById('qb-csat-modal').style.display='none';}
