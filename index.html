@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#10263d"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon-192.png"><meta name="description" content="Quality Board KTMEX - Balanced Scorecard SQDCP"><title>Quality Board KTMEX 3.3.1</title>
+    <meta name="theme-color" content="#10263d"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon-192.png"><meta name="description" content="KTMEX - KPI Board · Balanced Scorecard SQDCP"><title>KTMEX - KPI Board 3.4.0</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         :root {
@@ -1150,6 +1150,10 @@ body.qb-locked>*:not(#qb-login){visibility:hidden}#qb-userbar{position:fixed;rig
 #qb-csat-chart .qb-csat-total{margin-top:8px;color:#64748b;font-size:11px;}
 #qb-csat-card .qb-csat-actions{margin-top:18px;}
 @media(max-width:620px){#qb-csat-modal{padding:8px;}#qb-csat-card{padding:18px;width:100%;max-height:94vh;}#qb-csat-forms{grid-template-columns:1fr;}#qb-csat-chart{grid-template-columns:1fr;}#qb-csat-chart .qb-csat-bars{height:118px;}}
+#qb-table-cols-modal{position:fixed;inset:0;z-index:8100;background:#0f172a99;display:none;align-items:center;justify-content:center;padding:16px;}#qb-table-cols-card{width:min(100%,620px);max-height:88vh;overflow:auto;background:#fff;border-radius:18px;padding:24px;box-shadow:0 24px 70px #0f172a40;}#qb-table-cols-card h2{margin:0 0 8px;color:#172033;}#qb-table-cols-card>p{margin:0 0 16px;color:#64748b;font-size:13px;line-height:1.5;}#qb-table-cols-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}#qb-table-cols-options label{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #e2e8f0;border-radius:10px;font-size:13px;font-weight:600;}#qb-table-cols-options input{accent-color:#0e7490;width:17px;height:17px;}#qb-table-cols-options small{display:block;font-size:10px;color:#64748b;font-weight:400;}#qb-table-cols-card .qb-table-cols-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:18px;}#qb-table-cols-card button{border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer;}#qb-table-cols-card .qb-primary{background:#0e7490;color:white;}#qb-table-cols-card .qb-secondary{background:#e2e8f0;color:#334155;}@media(max-width:560px){#qb-table-cols-options{grid-template-columns:1fr;}}
+.qb-grade-a,.grade-a{background:#dcfce7!important;color:#166534!important;border-color:#86efac!important;} .qb-grade-b,.grade-b{background:#fef9c3!important;color:#854d0e!important;border-color:#fde047!important;} .qb-grade-c,.grade-c{background:#fee2e2!important;color:#991b1b!important;border-color:#fca5a5!important;} .qb-grade-pill{display:inline-flex;align-items:center;justify-content:center;min-width:28px;padding:4px 10px;border-radius:8px;font-weight:800;} .qb-grade-input{font-weight:800;text-align:center;}#qb-csat-chart .qb-csat-bar-a i{background:#16a34a;}#qb-csat-chart .qb-csat-bar-b i{background:#eab308;}#qb-csat-chart .qb-csat-bar-c i{background:#dc2626;}
+#btn-save-central{background:#0e7490;color:#fff;border:0;}#btn-save-central.pending{background:#b45309;color:#fff;}#btn-save-central:disabled{opacity:.65;cursor:wait;}
+
 
 
 
@@ -1161,18 +1165,18 @@ body.qb-locked>*:not(#qb-login){visibility:hidden}#qb-userbar{position:fixed;rig
 <div id="qb-login" role="dialog" aria-modal="true" aria-labelledby="qb-login-title">
  <form id="qb-login-form">
   <div class="qb-login-mark">K<span>Q</span></div><div class="qb-login-eyebrow">KTMEX · QUALITY</div>
-  <h1 id="qb-login-title">Quality Board KTMEX</h1><p>Inicia sesión para consultar y actualizar el tablero.</p>
+  <h1 id="qb-login-title">KTMEX - KPI Board</h1><p>Inicia sesión para consultar y actualizar el tablero.</p>
   <label>Usuario<input id="qb-login-user" autocomplete="username" required></label>
   <label>Contraseña<input id="qb-login-pass" type="password" autocomplete="current-password" required></label>
   <div id="qb-login-error" role="alert"></div><button type="submit" id="qb-login-submit">Iniciar sesión</button>
   <small>Conexión segura con la base central KTMEX</small>
  </form>
 </div>
-<div id="qb-userbar"><button id="qb-home-btn" type="button" onclick="showHome()">⌂ Inicio</button><button id="qb-board-btn" type="button" onclick="showQualityBoard()">📊 Quality Board</button><span id="qb-user-name"></span><span id="qb-user-role"></span><button id="qb-logout" type="button">Cerrar sesión</button></div>
+<div id="qb-userbar"><button id="qb-home-btn" type="button" onclick="showHome()">⌂ Inicio</button><button id="qb-board-btn" type="button" onclick="showQualityBoard()">📊 KTMEX - KPI Board</button><span id="qb-user-name"></span><span id="qb-user-role"></span><button id="qb-logout" type="button">Cerrar sesión</button></div>
     <section id="qb-home" class="qb-home" style="display:none">
  <div class="qb-home-head"><div><span class="qb-home-kicker">KTMEX · QUALITY MANAGEMENT</span><h1>Centro de Calidad KTMEX</h1><p>Selecciona un área para registrar resultados o consulta el tablero integral.</p></div></div>
  <div class="qb-home-grid">
-  <button class="qb-home-card qb-home-dashboard" onclick="showQualityBoard()"><span>📊</span><b>Quality Board</b><small>Dashboard integral SQDCP · indicadores, tendencias y resultados</small></button>
+  <button class="qb-home-card qb-home-dashboard" onclick="showQualityBoard()"><span>📊</span><b>KTMEX - KPI Board</b><small>Dashboard integral SQDCP · indicadores, tendencias y resultados</small></button>
   <button class="qb-home-card" onclick="openAreaCapture('S')"><span>🛡️</span><b>Seguridad</b><small>Registro de indicadores del pilar Safety</small></button>
   <button class="qb-home-card" onclick="openAreaCapture('Q')"><span>✓</span><b>Calidad</b><small>Registro de indicadores del pilar Quality</small></button>
   <button class="qb-home-card" onclick="openAreaCapture('D')"><span>🚚</span><b>Entrega</b><small>Registro de indicadores del pilar Delivery</small></button>
@@ -1198,7 +1202,7 @@ body.qb-locked>*:not(#qb-login){visibility:hidden}#qb-userbar{position:fixed;rig
         </div>
         <div class="hero-main">
             <div class="hero-text">
-                <h1 data-i18n="appTitle">Quality Board</h1>
+                <h1 data-i18n="appTitle">KTMEX - KPI Board</h1>
                 <p class="hero-tagline" data-i18n="heroTagline">KPI Balanced Scorecard — Safety, Quality, Delivery, Cost and People in one live view.</p>
                 <div class="hero-date" id="hero-date"></div>
             </div>
@@ -1239,6 +1243,7 @@ body.qb-locked>*:not(#qb-login){visibility:hidden}#qb-userbar{position:fixed;rig
             <button type="button" data-g="month" onclick="setUi('gran','month')" data-i18n="gran_month">Month</button></div></div>
         <div class="date-input-group" id="wrap-daymonth"><label><span data-i18n="dayMonth">Days of</span>:</label><select class="qb-dsel" id="sel-daymonth" onchange="setUi('dayMonth', +this.value)"></select></div>
         <button type="button" class="btn" id="btn-edit" onclick="toggleEdit()"></button>
+        <button type="button" class="btn btn-primary" id="btn-save-central" onclick="saveQualityBoardNow()">💾 Guardar</button>
         <button type="button" class="btn btn-add" onclick="addYear()">＋ <span data-i18n="addYearBtn">Add year</span></button>
         <button type="button" class="btn btn-sections" id="btn-sections" onclick="toggleSectionsMenu(event)">☰ <span data-i18n="secManage">Sections</span> <span class="sec-count" id="sec-count"></span></button>
         <button type="button" class="btn btn-newsec" id="btn-xl" onclick="toggleXlMenu(event)">▦ <span>Excel</span></button>
@@ -1331,13 +1336,13 @@ body.qb-locked>*:not(#qb-login){visibility:hidden}#qb-userbar{position:fixed;rig
         <div class="gantt-filters sc-chips" id="tbl-chips"></div>
         <div class="sc-table-scroll"><table class="sc-table" id="tbl"></table></div>
         <div class="gantt-footer"><div class="gantt-legend qb-legend-st"></div></div>
-        <div class="gantt-tip" data-i18n-html="tableTip">💡 <b>Quick entry tip:</b> press Tab to jump to the next cell; 95.5 and 95,5 are both accepted, and results are saved as you type.</div>
+        <div class="gantt-tip" data-i18n-html="tableTip">💡 <b>Quick entry tip:</b> press Tab to jump to the next cell; 95.5 and 95,5 are both accepted. Press Save to synchronize pending changes with the central database.</div>
     </div>
 
     <div class="sec-empty" id="sec-empty" style="display:none;"><div data-i18n="secEmpty">All sections are hidden.</div><button type="button" class="btn" onclick="restoreAllSections()" data-i18n="secRestoreAll">Restore all</button></div>
     <footer class="foot">
-        <span class="foot-brand">◆ <b data-i18n="appTitle">Quality Board</b></span>
-        <span class="foot-meta"><span data-i18n="footerText">KTMEX · Quality · KPI Balanced Scorecard — changes are saved automatically in this browser.</span> · Quality board V1.2.0 <span id="foot-upd"></span></span>
+        <span class="foot-brand">◆ <b data-i18n="appTitle">KTMEX - KPI Board</b></span>
+        <span class="foot-meta"><span data-i18n="footerText">KTMEX · KPI Balanced Scorecard — changes remain pending until you press Guardar.</span> · KTMEX - KPI Board V3.4.0 <span id="foot-upd"></span></span>
     </footer>
 
     <div class="sec-pop" id="sec-pop" role="dialog"></div>
@@ -1370,7 +1375,7 @@ body.qb-locked>*:not(#qb-login){visibility:hidden}#qb-userbar{position:fixed;rig
     <div class="sec-toast" id="sec-toast"><span id="sec-toast-msg"></span><button type="button" onclick="undoRemoveSection()" data-i18n="secUndo">Undo</button></div>
     <div class="pres-ui" id="pres-ui" aria-hidden="true">
         <div class="pres-top">
-            <div class="pres-brand">◆ <span data-i18n="appTitle">Quality Board</span></div>
+            <div class="pres-brand">◆ <span data-i18n="appTitle">KTMEX - KPI Board</span></div>
             <div class="pres-title" id="pres-title"></div>
             <div class="pres-tools">
                 <button type="button" class="pres-btn" id="pres-auto-btn" onclick="presToggleAuto()">▶ <span class="lbl" data-i18n="presAuto">Auto-play</span></button>
@@ -1395,30 +1400,128 @@ body.qb-locked>*:not(#qb-login){visibility:hidden}#qb-userbar{position:fixed;rig
 </div>
 <div id="qb-area-modal" onclick="if(event.target===this)closeAreaCapture()"><div id="qb-area-card"><h2 id="qb-area-title">Registro de área</h2><p>Captura los indicadores autorizados para este pilar. Los resultados se guardan en la base central.</p><div class="qb-area-excel"><button type="button" class="qb-area-export" onclick="exportAreaExcel()">⬇ Exportar Excel del apartado</button><button type="button" onclick="document.getElementById('qb-area-excel-file').click()">⬆ Importar Excel al apartado</button><input id="qb-area-excel-file" type="file" accept=".xlsx,.xls" style="display:none" onchange="importAreaExcel(this)"><small>La plantilla incluye indicadores, unidad, objetivo y resultados diarios, semanales, mensuales o semestrales. La importación actualiza los periodos incluidos.</small></div><div id="qb-area-controls"><label>Periodo<select id="qb-area-period" onchange="renderAreaPeriodControls()"><option value="month">Mensual</option><option value="week">Semanal</option><option value="day">Diario</option></select></label><label>Año<input id="qb-area-year" type="number" min="2020" max="2100" value="2026" onchange="renderAreaPeriodControls()"></label><label id="qb-area-key-label">Mes<select id="qb-area-key"></select></label></div><div id="qb-area-rows"></div><div class="qb-area-actions"><button onclick="showHome()" style="background:#64748b">Volver al inicio</button><div style="display:flex;gap:10px"><button onclick="closeAreaCapture()" style="background:#64748b">Cerrar</button><button onclick="saveAreaCapture()">Guardar registros</button></div></div></div></div>
 <div id="qb-csat-modal" onclick="if(event.target===this)closeCustomerSatisfaction()"><div id="qb-csat-card"><h2>Customer Satisfaction</h2><p>Captura por cliente; el sistema conserva la letra A, B o C.</p><div id="qb-csat-forms"></div><h3>Distribución de evaluaciones</h3><div id="qb-csat-chart" aria-label="Distribución de evaluaciones por cliente"></div><div class="qb-csat-actions"><button onclick="closeCustomerSatisfaction()" style="background:#64748b">Cerrar</button></div></div></div>
+<div id="qb-table-cols-modal" onclick="if(event.target===this)closeTableColumns()"><div id="qb-table-cols-card"><h2>Agregar o quitar columnas · Tabla de resultados</h2><p>Selecciona las columnas disponibles que deseas agregar o quitar de la tabla. Los KPI y los periodos siempre permanecen visibles. La configuración se comparte con todos los usuarios.</p><div id="qb-table-cols-options"></div><div class="qb-table-cols-actions"><button type="button" onclick="closeTableColumns()" class="qb-secondary">Cancelar</button><button type="button" onclick="resetTableColumns()" class="qb-secondary">Restablecer</button><button type="button" onclick="saveTableColumns()" class="qb-primary">Guardar configuración</button></div></div></div>
 <script>
-window.QB_CONFIG={API_URL:'https://script.google.com/macros/s/AKfycbyjhOeEPVJ70v745Hu9G2rrLA-sWOjxfhjNdSh223H04rWDNlQ3y9-IKBXRUk8D8wEv/exec',VERSION:'3.3.0'};
-const QBBridge={token:sessionStorage.getItem('qb_token')||'',user:null,remote:new Map(),saving:false,queued:false};
+window.QB_CONFIG={API_URL:'https://script.google.com/macros/s/AKfycbyjhOeEPVJ70v745Hu9G2rrLA-sWOjxfhjNdSh223H04rWDNlQ3y9-IKBXRUk8D8wEv/exec',VERSION:'3.4.0'};
+const QBBridge={token:sessionStorage.getItem('qb_token')||'',user:null,remote:new Map(),remoteKpis:new Map(),tableColumns:null,backendVersion:null,saving:false,queued:false,hasPending:false};
 async function qbApi(action,data={}){const r=await fetch(QB_CONFIG.API_URL,{method:'POST',mode:'cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:QBBridge.token,...data})});const t=await r.text();let j;try{j=JSON.parse(t)}catch(e){throw Error('Respuesta no válida de Google Apps Script.')}if(!j.success){if(j.code==='AUTH'){sessionStorage.removeItem('qb_token');QBBridge.token='';document.body.classList.add('qb-locked');document.getElementById('qb-login').style.display='grid'}throw Error(j.error||'Error de conexión.')}return j;}
-function qbDbFromServer(data){const db={app:'ktmex-quality-board',version:3,updated:new Date().toISOString(),kpis:[],values:{},weekly:{},daily:{},semiannual:{}};
- const local=(typeof SEED_KPIS!=='undefined'?SEED_KPIS:[]);db.kpis=local.map(k=>({...k}));
- (data.kpis||[]).forEach(sk=>{let k=db.kpis.find(x=>x.id===sk.id)||db.kpis.find(x=>x.name.trim().toLowerCase()===String(sk.name).trim().toLowerCase());if(!k)return;k.p=sk.pillar||k.p;k.name=sk.name||k.name;k.unit=sk.unit||k.unit;k.objective=sk.objective||k.objective;k.resp=sk.responsible||k.resp;k.cmp=sk.comparison||k.cmp;k.target=sk.target===''?k.target:sk.target;k.agg=sk.aggregation||k.agg;k.formula=sk.formula||k.formula;if(sk.parent)k.parent=sk.parent;else delete k.parent;});
- (data.results||[]).forEach(r=>{const k=db.kpis.find(x=>x.id===r.kpiId);if(!k||r.value===''||r.value===null||r.value===undefined)return;const y=String(r.year),raw=r.value,v=Number(raw),value=Number.isFinite(v)?v:String(raw);
-  if(r.periodType==='halfyear'){db.semiannual[y]=db.semiannual[y]||{};db.semiannual[y][k.id]=db.semiannual[y][k.id]||{};db.semiannual[y][k.id][String(r.periodKey).slice(-1)]=value;}
-  else if(r.periodType==='month'){db.values[y]=db.values[y]||{};db.values[y][k.id]=db.values[y][k.id]||Array(12).fill('');db.values[y][k.id][Number(r.month)-1]=value;}
-  else if(r.periodType==='week'){db.weekly[y]=db.weekly[y]||{};db.weekly[y][k.id]=db.weekly[y][k.id]||{};const m=String(r.periodKey).match(/W(\d+)/);if(m)db.weekly[y][k.id][Number(m[1])]=value;}
-  else if(r.periodType==='day'){db.daily[y]=db.daily[y]||{};db.daily[y][k.id]=db.daily[y][k.id]||{};const m=String(r.periodKey).match(/\d{4}-(\d{2})-(\d{2})/);if(m)db.daily[y][k.id][`${m[1]}-${m[2]}`]=value;}
-  QBBridge.remote.set(`${k.id}|${r.periodType}|${r.periodKey}`,value);
- });return sanitizeDB(db);}
-function qbDbRows(db){const a=[];Object.keys(db.values||{}).forEach(y=>Object.keys(db.values[y]||{}).forEach(id=>(db.values[y][id]||[]).forEach((v,i)=>{if(v!==''&&v!==null&&v!==undefined)a.push({kpiId:id,year:+y,month:i+1,periodType:'month',periodKey:`${y}-${String(i+1).padStart(2,'0')}`,value:v});})));Object.keys(db.weekly||{}).forEach(y=>Object.keys(db.weekly[y]||{}).forEach(id=>Object.keys(db.weekly[y][id]||{}).forEach(w=>{const v=db.weekly[y][id][w];if(v!==''&&v!==null&&v!==undefined)a.push({kpiId:id,year:+y,month:1,periodType:'week',periodKey:`${y}-W${String(w).padStart(2,'0')}`,value:v});})));Object.keys(db.daily||{}).forEach(y=>Object.keys(db.daily[y]||{}).forEach(id=>Object.keys(db.daily[y][id]||{}).forEach(md=>{const v=db.daily[y][id][md];if(v!==''&&v!==null&&v!==undefined){const [m,d]=md.split('-');a.push({kpiId:id,year:+y,month:+m,periodType:'day',periodKey:`${y}-${md}`,value:v});}})));Object.keys(db.semiannual||{}).forEach(y=>Object.keys(db.semiannual[y]||{}).forEach(id=>Object.entries(db.semiannual[y][id]||{}).forEach(([h,v])=>a.push({kpiId:id,year:+y,month:h==='1'?6:12,periodType:'halfyear',periodKey:`${y}-H${h}`,value:v}))));return a;}
-async function qbSyncDb(db){QBBridge.pendingDb=db;if(QBBridge.saving){QBBridge.queued=true;return;}QBBridge.saving=true;try{do{QBBridge.queued=false;db=QBBridge.pendingDb;const rows=qbDbRows(db),present=new Set(rows.map(r=>`${r.kpiId}|${r.periodType}|${r.periodKey}`)),changed=rows.filter(r=>{const key=`${r.kpiId}|${r.periodType}|${r.periodKey}`;return String(QBBridge.remote.get(key)??'')!==String(r.value??'');});QBBridge.remote.forEach((v,key)=>{if(!present.has(key)){const [kpiId,periodType,periodKey]=key.split('|');const y=Number(periodKey.slice(0,4)),m=periodType==='month'?Number(periodKey.slice(5,7)):periodType==='day'?Number(periodKey.slice(5,7)):1;changed.push({kpiId,year:y,month:m,periodType,periodKey,value:''});}});for(let i=0;i<changed.length;i+=100){const batch=changed.slice(i,i+100);const result=await qbApi('saveBatchResults',{items:batch});if(result.failed)throw Error(`Se guardaron ${result.saved}; rechazados ${result.failed}. ${result.errors?.[0]?.error||''}`);batch.forEach(r=>{const key=`${r.kpiId}|${r.periodType}|${r.periodKey}`;if(r.value==='')QBBridge.remote.delete(key);else QBBridge.remote.set(key,r.value);});}}while(QBBridge.queued);}catch(e){console.error(e);alert('No se pudieron sincronizar todos los cambios con la base central: '+e.message);}finally{QBBridge.saving=false;}}
-async function qbLogin(e){e.preventDefault();const b=document.getElementById('qb-login-submit'),err=document.getElementById('qb-login-error');b.disabled=true;err.textContent='Validando acceso…';try{const r=await qbApi('login',{username:document.getElementById('qb-login-user').value,password:document.getElementById('qb-login-pass').value});QBBridge.token=r.token;QBBridge.user=r.user;sessionStorage.setItem('qb_token',r.token);const data=await qbApi('appData');DB=qbDbFromServer(data);localStorage.setItem(DATA_KEY,JSON.stringify(DB));loadUi();applyLanguage();document.body.classList.remove('qb-locked');document.getElementById('qb-login').style.display='none';document.getElementById('qb-userbar').style.display='flex';document.getElementById('qb-user-name').textContent=r.user.displayName||r.user.username;document.getElementById('qb-user-role').textContent=r.user.role==='ADMIN'?'Administrador':'Usuario · '+(r.user.pillar||'');document.getElementById('btn-xl').style.display=r.user.role==='ADMIN'?'':'none';document.querySelector('.btn-add')?.style.setProperty('display',r.user.role==='ADMIN'?'':'none');document.getElementById('qb-login-pass').value='';renderAll();initNav();showHome();}catch(x){err.textContent=x.message;}finally{b.disabled=false;}}
-async function qbResume(){if(!QBBridge.token)return false;try{const me=await qbApi('me');QBBridge.user=me.user;const data=await qbApi('appData');DB=qbDbFromServer(data);localStorage.setItem(DATA_KEY,JSON.stringify(DB));loadUi();applyLanguage();document.body.classList.remove('qb-locked');document.getElementById('qb-login').style.display='none';document.getElementById('qb-userbar').style.display='flex';document.getElementById('qb-user-name').textContent=me.user.displayName||me.user.username;document.getElementById('qb-user-role').textContent=me.user.role==='ADMIN'?'Administrador':'Usuario · '+(me.user.pillar||'');document.getElementById('btn-xl').style.display=me.user.role==='ADMIN'?'':'none';document.querySelector('.btn-add')?.style.setProperty('display',me.user.role==='ADMIN'?'':'none');renderAll();initNav();showHome();return true;}catch(e){return false;}}
+async function qbVerifyBackend(showAlert=true){try{const h=await qbApi('health');QBBridge.backendVersion=String(h.version||'');const ok=QBBridge.backendVersion===String(QB_CONFIG.VERSION);if(!ok&&showAlert)alert(`La interfaz es ${QB_CONFIG.VERSION}, pero Google Apps Script responde con ${QBBridge.backendVersion||'una versión desconocida'}. Actualiza gas/Code.gs y publica una Nueva versión de la implementación antes de guardar.`);return ok;}catch(e){QBBridge.backendVersion='no disponible';if(showAlert)alert('No fue posible verificar la versión de Google Apps Script. Revisa la conexión y el despliegue antes de guardar. '+e.message);return false;}}
+function qbSetPending(value){QBBridge.hasPending=!!value;const b=document.getElementById('btn-save-central');if(!b)return;b.classList.toggle('pending',QBBridge.hasPending);b.textContent=QBBridge.hasPending?'💾 Guardar cambios *':'💾 Guardar';}
+function qbDbFromServer(data){
+ const db={app:'ktmex-quality-board',version:3,updated:new Date().toISOString(),kpis:[],values:{},weekly:{},daily:{},semiannual:{}};
+ QBBridge.remote=new Map();QBBridge.remoteKpis=new Map();QBBridge.tableColumns=data.tableColumns||null;
+ const seed=(typeof SEED_KPIS!=='undefined'?SEED_KPIS:[]);
+ // Use the active server catalog as the source of truth. Seed definitions only enrich
+ // built-in KPI metadata; removed/deactivated KPIs must not reappear after refresh.
+ if(Array.isArray(data.kpis)&&data.kpis.length){
+  db.kpis=data.kpis.map(sk=>{const base=seed.find(x=>String(x.id)===String(sk.id))||seed.find(x=>String(x.name).trim().toLowerCase()===String(sk.name||'').trim().toLowerCase());return base?{...base}:{id:String(sk.id),p:sk.pillar||'Q',name:sk.name||'',unit:sk.unit||'',objective:sk.objective||'',resp:sk.responsible||'',cmp:sk.comparison||'none',target:sk.target===''?'':sk.target,agg:sk.aggregation||'avg',formula:sk.formula||'',parent:sk.parent||''};});
+ }else db.kpis=seed.map(k=>({...k}));
+ (data.kpis||[]).forEach(sk=>{
+  QBBridge.remoteKpis.set(String(sk.id),{id:String(sk.id),pillar:sk.pillar||'',name:sk.name||'',unit:sk.unit||'',objective:sk.objective||'',responsible:sk.responsible||'',comparison:sk.comparison||'none',target:sk.target===''?'':sk.target,aggregation:sk.aggregation||'avg',formula:sk.formula||'',parent:sk.parent||''});
+  let k=db.kpis.find(x=>x.id===sk.id)||db.kpis.find(x=>x.name.trim().toLowerCase()===String(sk.name).trim().toLowerCase());
+  if(!k){k={id:sk.id,p:sk.pillar||'Q',name:sk.name||'',unit:sk.unit||'',objective:sk.objective||'',resp:sk.responsible||'',cmp:sk.comparison||'none',target:sk.target===''?'':sk.target,agg:sk.aggregation||'avg',formula:sk.formula||''};db.kpis.push(k);}
+  k.p=sk.pillar||k.p;k.name=sk.name||k.name;k.unit=sk.unit??k.unit;k.objective=sk.objective??k.objective;k.resp=sk.responsible||k.resp;k.cmp=sk.comparison||k.cmp;k.target=sk.target===''?k.target:sk.target;k.agg=sk.aggregation||k.agg;k.formula=sk.formula||k.formula;if(sk.parent)k.parent=sk.parent;else delete k.parent;
+ });
+ (data.results||[]).forEach(r=>{
+  const k=db.kpis.find(x=>x.id===r.kpiId);if(!k||r.value===''||r.value===null||r.value===undefined)return;
+  let type=String(r.periodType||'month').toLowerCase(),y=Number(r.year),key=String(r.periodKey||'').trim(),m=Number(r.month),raw=r.value,n=Number(raw),value=Number.isFinite(n)?n:String(raw);
+  type=({monthly:'month',weekly:'week',daily:'day',semester:'halfyear',semiannual:'halfyear'}[type]||type);
+  if(type==='month'){
+   const mt=key.match(/^(\d{4})-(\d{1,2})(?:-\d{1,2})?$/);
+   const keyMonth=mt?Number(mt[2]):NaN;
+   if(mt && keyMonth>=1 && keyMonth<=12){y=Number(mt[1]);m=keyMonth;}
+   else if(Number.isInteger(m)&&m>=1&&m<=12&&Number.isInteger(y)&&y>=2020&&y<=2100){key=`${y}-${String(m).padStart(2,'0')}`;}
+   else return;
+   if(!Number.isInteger(y)||y<2020||y>2100)return;
+   key=`${y}-${String(m).padStart(2,'0')}`;db.values[y]=db.values[y]||{};db.values[y][k.id]=db.values[y][k.id]||Array(12).fill('');db.values[y][k.id][m-1]=value;
+  }else if(type==='halfyear'){
+   const hm=key.match(/^(\d{4})-H([12])$/);if(hm){y=Number(hm[1]);}else if(Number.isInteger(y)&&Number.isInteger(m)&&m>=1&&m<=12){key=`${y}-${m<=6?'H1':'H2'}`;}else return;
+   db.semiannual[y]=db.semiannual[y]||{};db.semiannual[y][k.id]=db.semiannual[y][k.id]||{};db.semiannual[y][k.id][key.slice(-1)]=value;
+  }else if(type==='week'){
+   if(!/^\d{4}-W\d{2}$/.test(key))return;y=Number(key.slice(0,4));db.weekly[y]=db.weekly[y]||{};db.weekly[y][k.id]=db.weekly[y][k.id]||{};const wm=key.match(/W(\d+)/);if(wm)db.weekly[y][k.id][Number(wm[1])]=value;
+  }else if(type==='day'){
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(key))return;y=Number(key.slice(0,4));db.daily[y]=db.daily[y]||{};db.daily[y][k.id]=db.daily[y][k.id]||{};db.daily[y][k.id][key.slice(5)]=value;
+  }else return;
+  // Track only normalized, saveable keys. Legacy malformed rows are not turned into
+  // invalid delete requests during the next synchronization pass.
+  QBBridge.remote.set(`${k.id}|${type}|${key}`,value);
+ });
+ return sanitizeDB(db);
+}
+function qbDbRows(db){
+ const a=[];
+ Object.keys(db.values||{}).forEach(y=>{const year=Number(y);if(!Number.isInteger(year)||year<2020||year>2100)return;Object.keys(db.values[y]||{}).forEach(id=>(db.values[y][id]||[]).slice(0,12).forEach((v,i)=>{if(v!==''&&v!==null&&v!==undefined)a.push({kpiId:id,year,month:i+1,periodType:'month',periodKey:`${year}-${String(i+1).padStart(2,'0')}`,value:v});}));});
+ Object.keys(db.weekly||{}).forEach(y=>{const year=Number(y);if(!Number.isInteger(year)||year<2020||year>2100)return;Object.keys(db.weekly[y]||{}).forEach(id=>Object.keys(db.weekly[y][id]||{}).forEach(w=>{const v=db.weekly[y][id][w],week=Number(w);if(v!==''&&v!==null&&v!==undefined&&Number.isInteger(week)&&week>=1&&week<=53)a.push({kpiId:id,year,month:1,periodType:'week',periodKey:`${year}-W${String(week).padStart(2,'0')}`,value:v});}));});
+ Object.keys(db.daily||{}).forEach(y=>{const year=Number(y);if(!Number.isInteger(year)||year<2020||year>2100)return;Object.keys(db.daily[y]||{}).forEach(id=>Object.keys(db.daily[y][id]||{}).forEach(md=>{const v=db.daily[y][id][md];if(v!==''&&v!==null&&v!==undefined&&/^\d{2}-\d{2}$/.test(md)){const [m,d]=md.split('-').map(Number);if(m>=1&&m<=12&&d>=1&&d<=31)a.push({kpiId:id,year,month:m,periodType:'day',periodKey:`${year}-${md}`,value:v});}}));});
+ Object.keys(db.semiannual||{}).forEach(y=>{const year=Number(y);if(!Number.isInteger(year)||year<2020||year>2100)return;Object.keys(db.semiannual[y]||{}).forEach(id=>Object.entries(db.semiannual[y][id]||{}).forEach(([h,v])=>{if((h==='1'||h==='2')&&v!==''&&v!==null&&v!==undefined)a.push({kpiId:id,year,month:h==='1'?6:12,periodType:'halfyear',periodKey:`${year}-H${h}`,value:v});}));});
+ return a;
+}
+function qbApplyResultLocal(item){
+ const id=String(item.kpiId),type=String(item.periodType||'month'),year=String(item.year),value=typed(item.value),key=String(item.periodKey||'');
+ if(type==='month'){
+  const month=Number(item.month||key.slice(5,7));if(month<1||month>12)return;
+  ensureYear(year);const arr=monthDirect({id},year);arr[month-1]=value;DB.values[year][id]=arr;
+ }else if(type==='week'){
+  const week=Number(key.slice(-2));if(week<1||week>53)return;DB.weekly[year]=DB.weekly[year]||{};DB.weekly[year][id]=DB.weekly[year][id]||{};if(value===''||value===null)delete DB.weekly[year][id][week];else DB.weekly[year][id][week]=value;
+ }else if(type==='day'){
+  const md=key.slice(5);if(!/^\d{2}-\d{2}$/.test(md))return;DB.daily[year]=DB.daily[year]||{};DB.daily[year][id]=DB.daily[year][id]||{};if(value===''||value===null)delete DB.daily[year][id][md];else DB.daily[year][id][md]=value;
+ }else if(type==='halfyear'){
+  const h=key.slice(-1);if(!['1','2'].includes(h))return;DB.semiannual=DB.semiannual||{};DB.semiannual[year]=DB.semiannual[year]||{};DB.semiannual[year][id]=DB.semiannual[year][id]||{};DB.semiannual[year][id][h]=value;
+ }
+ if(key)QBBridge.remote.set(`${id}|${type}|${key}`,value);
+}
+async function qbSyncDb(db){
+ QBBridge.pendingDb=db;if(QBBridge.saving){QBBridge.queued=true;return {saved:0,failed:0,errors:[]};}QBBridge.saving=true;
+ let saved=0,failed=0,errors=[];
+ try{
+  do{
+   QBBridge.queued=false;db=QBBridge.pendingDb;
+   const rows=qbDbRows(db),present=new Set(rows.map(r=>`${r.kpiId}|${r.periodType}|${r.periodKey}`));
+   const changed=rows.filter(r=>{const key=`${r.kpiId}|${r.periodType}|${r.periodKey}`;return String(QBBridge.remote.get(key)??'')!==String(r.value??'');});
+   const validRemoteKey=(type,key)=>type==='month'?/^\d{4}-(0[1-9]|1[0-2])$/.test(key):type==='day'?/^\d{4}-(0[1-9]|1[0-2])-([0-2]\d|3[01])$/.test(key):type==='week'?/^\d{4}-W(0[1-9]|[1-4]\d|5[0-3])$/.test(key):type==='halfyear'?/^\d{4}-H[12]$/.test(key):false;
+   const activeKpiIds=new Set((db.kpis||[]).map(k=>String(k.id)));
+   QBBridge.remote.forEach((v,key)=>{if(!present.has(key)){const [kpiId,periodType,periodKey]=key.split('|');if(!activeKpiIds.has(String(kpiId)))return;if(!validRemoteKey(periodType,periodKey))return;const y=Number(periodKey.slice(0,4)),m=periodType==='month'||periodType==='day'?Number(periodKey.slice(5,7)):periodType==='halfyear'?(periodKey.endsWith('H1')?6:12):1;changed.push({kpiId,year:y,month:m,periodType,periodKey,value:''});}});
+   for(let i=0;i<changed.length;i+=100){
+    const batch=changed.slice(i,i+100),result=await qbApi('saveBatchResults',{items:batch});
+    saved+=Number(result.saved)||0;failed+=Number(result.failed)||0;errors=errors.concat(result.errors||[]);
+    batch.forEach((r,j)=>{const bad=(result.errors||[]).some(e=>e.index===j);if(bad)return;const key=`${r.kpiId}|${r.periodType}|${r.periodKey}`;if(r.value==='')QBBridge.remote.delete(key);else QBBridge.remote.set(key,r.value);});
+   }
+  }while(QBBridge.queued);
+ }finally{QBBridge.saving=false;}
+ return {saved,failed,errors};
+}
+async function saveQualityBoardNow(){
+ const b=document.getElementById('btn-save-central');if(!QBBridge.token){alert('Inicia sesión para guardar en la base central.');return;}
+ if(!(await qbVerifyBackend(true)))return;
+ if(b){b.disabled=true;b.textContent='Guardando…';}
+ let metaSaved=0,metaFailed=0,metaErrors=[],deactivated=0;
+ try{
+  if(QBBridge.user&&QBBridge.user.role==='ADMIN'){
+   const payload=DB.kpis.map(k=>({id:k.id,pillar:k.p,name:k.name,unit:k.unit||'',objective:k.objective||'',responsible:k.resp||'',comparison:k.cmp||'none',target:k.target===''?'':k.target,aggregation:k.agg||'avg',formula:k.formula||'',parent:k.parent||''}));
+   const changed=payload.filter(k=>{const old=QBBridge.remoteKpis.get(String(k.id));if(!old)return true;return ['pillar','name','unit','objective','responsible','comparison','target','aggregation','formula','parent'].some(f=>String(old[f]??'')!==String(k[f]??''));});
+   if(changed.length){const r=await qbApi('saveKpis',{kpis:changed});metaSaved=Number(r.saved)||0;metaFailed=Number(r.failed)||0;metaErrors=metaErrors.concat(r.errors||[]);}
+   const active=new Set(payload.map(k=>String(k.id))),remove=[...QBBridge.remoteKpis.keys()].filter(id=>!active.has(id));
+   if(remove.length){const r=await qbApi('deactivateKpis',{ids:remove});deactivated=Number(r.deactivated)||0;}
+  }
+  const localSnapshot=JSON.parse(JSON.stringify(DB));
+  const result=await qbSyncDb(DB),totalFailed=metaFailed+result.failed;
+  const latest=await qbApi('appData'),serverDb=qbDbFromServer(latest);
+  DB=totalFailed?localSnapshot:serverDb;
+  localStorage.setItem(DATA_KEY,JSON.stringify(DB));qbSetPending(totalFailed>0);renderAll();
+  const detail=[...metaErrors.map(e=>`KPI ${e.id||''}: ${e.error}`),...result.errors.map(e=>`${e.kpiId||''} ${e.periodType||''} ${e.periodKey||''} (año ${e.year??'—'}, mes ${e.month??'—'}): ${e.error}`)].slice(0,10);
+  alert(`${totalFailed?'Guardado parcial en la base central; los cambios rechazados permanecen pendientes.':'Guardado en la base central.'}\nResultados guardados/actualizados: ${result.saved}\nDefiniciones KPI actualizadas: ${metaSaved}\nKPI desactivados: ${deactivated}\nRechazados: ${totalFailed}${detail.length?'\n\nDetalles:\n'+detail.join('\n'):''}`);
+ }catch(e){qbSetPending(true);alert('No se pudo completar el guardado: '+e.message);}
+ finally{if(b){b.disabled=false;b.textContent=QBBridge.hasPending?'💾 Guardar cambios *':'💾 Guardar';}}
+}
+
+async function qbLogin(e){e.preventDefault();const b=document.getElementById('qb-login-submit'),err=document.getElementById('qb-login-error');b.disabled=true;err.textContent='Validando acceso…';try{const r=await qbApi('login',{username:document.getElementById('qb-login-user').value,password:document.getElementById('qb-login-pass').value});QBBridge.token=r.token;QBBridge.user=r.user;sessionStorage.setItem('qb_token',r.token);const backendOk=await qbVerifyBackend(false);const data=await qbApi('appData');DB=qbDbFromServer(data);qbSetPending(false);localStorage.setItem(DATA_KEY,JSON.stringify(DB));loadUi();applyLanguage();document.body.classList.remove('qb-locked');document.getElementById('qb-login').style.display='none';document.getElementById('qb-userbar').style.display='flex';document.getElementById('qb-user-name').textContent=r.user.displayName||r.user.username;document.getElementById('qb-user-role').textContent=r.user.role==='ADMIN'?'Administrador':'Usuario · '+(r.user.pillar||'');document.getElementById('btn-xl').style.display=r.user.role==='ADMIN'?'':'none';document.querySelector('.btn-add')?.style.setProperty('display',r.user.role==='ADMIN'?'':'none');document.getElementById('qb-login-pass').value='';renderAll();initNav();showHome();if(!backendOk)qbVerifyBackend(true);}catch(x){err.textContent=x.message;}finally{b.disabled=false;}}
+async function qbResume(){if(!QBBridge.token)return false;try{const me=await qbApi('me');QBBridge.user=me.user;const backendOk=await qbVerifyBackend(false);const data=await qbApi('appData');DB=qbDbFromServer(data);qbSetPending(false);localStorage.setItem(DATA_KEY,JSON.stringify(DB));loadUi();applyLanguage();document.body.classList.remove('qb-locked');document.getElementById('qb-login').style.display='none';document.getElementById('qb-userbar').style.display='flex';document.getElementById('qb-user-name').textContent=me.user.displayName||me.user.username;document.getElementById('qb-user-role').textContent=me.user.role==='ADMIN'?'Administrador':'Usuario · '+(me.user.pillar||'');document.getElementById('btn-xl').style.display=me.user.role==='ADMIN'?'':'none';document.querySelector('.btn-add')?.style.setProperty('display',me.user.role==='ADMIN'?'':'none');renderAll();initNav();showHome();if(!backendOk)qbVerifyBackend(true);return true;}catch(e){return false;}}
 async function qbLogout(){try{await qbApi('logout')}catch(e){}sessionStorage.removeItem('qb_token');QBBridge.token='';QBBridge.user=null;document.body.classList.add('qb-locked');document.getElementById('qb-login').style.display='grid';document.getElementById('qb-userbar').style.display='none';}
 document.addEventListener('DOMContentLoaded',()=>{document.getElementById('qb-login-form').addEventListener('submit',qbLogin);document.getElementById('qb-logout').addEventListener('click',qbLogout);});
 </script>
 <script>
 // =====================================================================
-// KTMEX QUALITY BOARD v1.1 — KPI Balanced Scorecard (SQDCP)
+// KTMEX - KPI BOARD v3.4.0 — KPI Balanced Scorecard (SQDCP)
 // Source: KPI_Balanced_Scorecard_KTMEX.xlsx, sheet "2026".
 // v1.1: chart customizer, day / week / month views, KPI pop-up, Excel export/import,
 //       year-over-year comparison.
@@ -1478,7 +1581,7 @@ const SEED_VALUES = { '2026': { k1: [0, '', '', '', '', '', '', '', '', '', '', 
 // ---------- i18n ----------
 const I18N = {
  "en": {
-  "appTitle": "Quality follow up board",
+  "appTitle": "KTMEX - KPI Board",
   "heroEyebrow": "KTMEX · QUALITY",
   "heroTagline": "One live view of every quality KPI: Safety, Quality, Delivery, Cost and People, their traffic light and their trend.",
   "presStart": "Present",
@@ -1522,7 +1625,7 @@ const I18N = {
   "secRemoveConfirm": "Remove \"{name}\" from the board?\n\nYou can bring it back from the Sections menu.",
   "secRemoved": "Section removed",
   "secMenuTitle": "Sections shown",
-  "footerText": "KTMEX · Quality · Live board — changes are saved automatically in this browser.",
+  "footerText": "KTMEX · KPI dashboard — changes remain pending until you press Save.",
   "presAuto": "Auto-play",
   "presFs": "Fullscreen",
   "presExit": "Exit",
@@ -1728,11 +1831,11 @@ const I18N = {
   "ovHint": "🍩 <b>Click a pillar</b> to open its section, or click a KPI in the list to see all its information.",
   "trendTip": "💡 Hover any bar to see how many KPIs were green, yellow and red in that period.",
   "cmpClickHint": "✏️ <b>Click any KPI</b> to open all its information and its chart by year.",
-  "tableTip": "💡 <b>Quick entry tip:</b> press Tab to jump to the next cell; 95.5 and 95,5 are both accepted, and results are saved as you type.",
+  "tableTip": "💡 <b>Quick entry tip:</b> press Tab to jump to the next cell; 95.5 and 95,5 are both accepted. Press Save to synchronize pending changes with the central database.",
   "tileClickHint": "✏️ <b>Click any card</b> to open all the KPI information: results, chart, departments and comparison with previous years."
  },
  "es": {
-  "appTitle": "Tablero de seguimiento de Calidad",
+  "appTitle": "KTMEX - KPI Board",
   "heroEyebrow": "KTMEX · QUALITY",
   "heroTagline": "Una vista en vivo de todos los KPIs de calidad: Seguridad, Calidad, Entrega, Costo y Personal, su semáforo y su tendencia.",
   "presStart": "Presentar",
@@ -1776,7 +1879,7 @@ const I18N = {
   "secRemoveConfirm": "¿Quitar \"{name}\" del tablero?\n\nPuedes regresarla desde el menú Secciones.",
   "secRemoved": "Sección quitada",
   "secMenuTitle": "Secciones visibles",
-  "footerText": "KTMEX · Calidad · Tablero en vivo — los cambios se guardan automáticamente en este navegador.",
+  "footerText": "KTMEX · Tablero de indicadores — los cambios quedan pendientes hasta presionar Guardar.",
   "presAuto": "Automático",
   "presFs": "Pantalla completa",
   "presExit": "Salir",
@@ -1982,11 +2085,11 @@ const I18N = {
   "ovHint": "🍩 <b>Haz clic en un pilar</b> para abrir su sección, o en un KPI de la lista para ver toda su información.",
   "trendTip": "💡 Pasa el cursor sobre cualquier barra para ver cuántos KPIs quedaron en verde, amarillo y rojo en ese periodo.",
   "cmpClickHint": "✏️ <b>Haz clic en cualquier KPI</b> para abrir toda su información y su gráfica por año.",
-  "tableTip": "💡 <b>Tip de captura rápida:</b> presiona Tab para pasar a la siguiente celda; se acepta 95.5 o 95,5 y todo se guarda al escribir.",
+  "tableTip": "💡 <b>Tip de captura rápida:</b> presiona Tab para pasar a la siguiente celda; se acepta 95.5 o 95,5. Presiona Guardar para sincronizar los cambios pendientes con la base central.",
   "tileClickHint": "✏️ <b>Haz clic en cualquier tarjeta</b> para abrir toda la información del KPI: resultados, gráfica, departamentos y comparación con años anteriores."
  },
  "ja": {
-  "appTitle": "品質フォローアップボード",
+  "appTitle": "KTMEX - KPI Board",
   "heroEyebrow": "KTMEX · 品質",
   "heroTagline": "安全・品質・納期・コスト・人材のすべての品質KPIと信号・傾向をひとつの画面でリアルタイムに把握。",
   "presStart": "プレゼン",
@@ -2030,7 +2133,7 @@ const I18N = {
   "secRemoveConfirm": "「{name}」をボードから削除しますか？\n\nセクションメニューから戻せます。",
   "secRemoved": "セクションを削除しました",
   "secMenuTitle": "表示するセクション",
-  "footerText": "KTMEX · 品質 · ライブボード — 変更はこのブラウザに自動保存されます。",
+  "footerText": "KTMEX · KPIボード — 「Guardar」を押すと中央データベースに保存されます。",
   "presAuto": "自動再生",
   "presFs": "全画面",
   "presExit": "終了",
@@ -2236,7 +2339,7 @@ const I18N = {
   "ovHint": "🍩 <b>柱をクリック</b>するとそのセクションへ、一覧のKPIをクリックするとすべての情報を表示します。",
   "trendTip": "💡 棒にカーソルを合わせると、その期間の緑・黄・赤のKPI数を表示します。",
   "cmpClickHint": "✏️ <b>KPIをクリック</b>すると、すべての情報と年別グラフを表示します。",
-  "tableTip": "💡 <b>入力のヒント：</b>Tabで次のセルへ移動。95.5 と 95,5 のどちらも入力可能で、入力と同時に保存されます。",
+  "tableTip": "💡 <b>入力のヒント：</b>Tabで次のセルへ移動。95.5 と 95,5 のどちらも入力可能で、保存するには「Guardar」を押してください。",
   "tileClickHint": "✏️ <b>カードをクリック</b>すると、実績・グラフ・部門・前年比較などKPIのすべての情報を表示します。"
  }
 };
@@ -2470,7 +2573,7 @@ function setUi(p, v) {
 function commit() {
     DB.updated = new Date().toISOString(); MEMO = new Map();
     try { localStorage.setItem(DATA_KEY, JSON.stringify(DB)); } catch (e) {}
-    if (typeof QBBridge !== 'undefined' && QBBridge.token) { clearTimeout(window.qbCloudSaveTimer); window.qbCloudSaveTimer=setTimeout(()=>qbSyncDb(DB),700); }
+    if (typeof QBBridge !== 'undefined' && QBBridge.token) qbSetPending(true);
     if (!connectedFileHandle) return;
     updateSyncStatus('pending'); clearTimeout(saveDebounceTimer);
     saveDebounceTimer = setTimeout(syncToConnectedFile, 1200);
@@ -2923,48 +3026,79 @@ function pngFromModal() { const cv = document.getElementById('cv-modal'); if (cv
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && modalKpi) closeKpi(); });
 
 // ---------- 9: results table (view + capture) by day / week / month ----------
+const TABLE_COLUMN_DEFS=[
+ {key:'responsible',label:'Responsable',head:()=>t('colResp'),value:k=>k.resp||'—'},
+ {key:'unit',label:'Unidad',head:()=>t('colUnit'),value:k=>k.unit||'—'},
+ {key:'objective',label:'Objetivo',head:()=>t('colObj'),value:k=>k.objective||'—'},
+ {key:'rule',label:'Regla de evaluación',head:()=>t('rule'),value:k=>CMP[k.cmp]||'—',adminOnly:true},
+ {key:'target',label:'Meta / %',head:()=>t('targetCol'),value:k=>k.target===''||k.target===null?'—':String(k.target),adminOnly:true},
+ {key:'aggregation',label:'Agregación',head:()=>t('agg'),value:k=>k.agg==='sum'?t('sum'):t('avg'),adminOnly:true},
+ {key:'formula',label:'Fórmula',head:()=>t('formula'),value:k=>k.formula||'—',adminOnly:true}
+];
+function getTableColumnSettings(){const d={responsible:true,unit:true,objective:true,rule:false,target:false,aggregation:false,annual:true,formula:false};return Object.assign(d,QBBridge.tableColumns||{});}
+function openTableColumns(){if(!QBBridge.user||QBBridge.user.role!=='ADMIN'){alert('La configuración de columnas es exclusiva del administrador general.');return;}const cfg=getTableColumnSettings(),host=document.getElementById('qb-table-cols-options');host.innerHTML=TABLE_COLUMN_DEFS.map(c=>`<label><input type="checkbox" data-table-col="${c.key}" ${cfg[c.key]?'checked':''}><span>${esc(c.label)}<small>${c.adminOnly?'Campo de configuración del KPI':'Información del indicador'}</small></span></label>`).join('')+`<label><input type="checkbox" data-table-col="annual" ${cfg.annual?'checked':''}><span>Resultado anual<small>Columna de consolidado anual</small></span></label>`;document.getElementById('qb-table-cols-modal').style.display='flex';}
+function closeTableColumns(){document.getElementById('qb-table-cols-modal').style.display='none';}
+async function persistTableColumns_(cfg){if(!(await qbVerifyBackend(true)))return;const r=await qbApi('saveTableColumns',{columns:cfg});QBBridge.tableColumns=r.columns||cfg;renderTable();closeTableColumns();alert('La configuración de columnas se guardó para todos los usuarios.');}
+async function saveTableColumns(){const cfg=getTableColumnSettings();document.querySelectorAll('[data-table-col]').forEach(el=>cfg[el.dataset.tableCol]=el.checked);try{await persistTableColumns_(cfg);}catch(e){alert('No se pudo guardar la configuración: '+e.message);}}
+async function resetTableColumns(){const cfg={responsible:true,unit:true,objective:true,rule:false,target:false,aggregation:false,annual:true,formula:false};try{await persistTableColumns_(cfg);}catch(e){alert('No se pudo restablecer la configuración: '+e.message);}}
+function gradeCode(v){const s=String(v??'').trim().toUpperCase();return ['A','B','C'].includes(s)?s.toLowerCase():'';}
 function renderTable() {
-    const chips = document.getElementById('tbl-chips'), tbl = document.getElementById('tbl'); if (!tbl) return;
-    const ed = UI.edit, per = String(UI.period), y = UI.year, gran = UI.gran, labels = granLabels(y, gran);
-    const ttl = document.getElementById('tbl-sub'); if (ttl) ttl.textContent = granTitle();
-    chips.innerHTML = ['all'].concat(PILLARS).map(p => `<button type="button" class="gantt-chip${UI.tblPillar === p ? ' on' : ''}" onclick="setUi('tblPillar','${p}')">${p !== 'all' ? `<span class="sw" style="background:${PCOLOR[p]}"></span>` : ''}${esc(p === 'all' ? t('allPillars') : t('pillar' + p))} <span class="n">${DB.kpis.filter(k => counted(k) && (p === 'all' || k.p === p)).length}</span></button>`).join('') +
-        `<span class="view-switch">${['day', 'week', 'month'].map(g => `<button type="button" class="${gran === g ? 'on' : ''}" onclick="setUi('gran','${g}')">${esc(t('gran_' + g))}</button>`).join('')}</span>` +
-        (gran === 'day' ? `<select class="st-select" onchange="setUi('dayMonth', +this.value)">${months().map((m, i) => `<option value="${i}"${+UI.dayMonth === i ? ' selected' : ''}>${esc(m)}</option>`).join('')}</select>` : '') +
-        `<button type="button" class="sc-chip${ed ? ' on' : ''}" style="--pc:#16a34a" onclick="toggleEdit()">${esc(ed ? t('editDone') : t('edit'))}</button><span class="sc-hint">${esc(t(ed ? 'editHint_' + gran : 'viewHint'))}</span>`;
-    const curIdx = gran === 'month' ? per : '';
-    let h = `<thead><tr><th class="sc-c-num">#</th><th class="sc-c-name">${esc(t('colKpi'))}</th>` + (gran === 'month' || ed ? `<th>${esc(t('colResp'))}</th><th>${esc(t('colUnit'))}</th><th>${esc(t('colObj'))}</th>` : `<th>${esc(t('colUnit'))}</th>`) +
-        (ed ? `<th>${esc(t('rule'))}</th><th>${esc(t('targetCol'))}</th><th>${esc(t('agg'))}</th>` : '') +
-        labels.map((m, i) => `<th class="sc-c-m${curIdx === String(i) ? ' sc-cur' : ''}"${gran === 'week' ? ` title="${esc(weekRange(y, i + 1))}"` : ''}>${esc(m)}</th>`).join('') +
-        `<th class="sc-c-y${per === 'ytd' ? ' sc-cur' : ''}">${esc(t('colYear'))}</th>${ed ? '<th></th>' : ''}</tr></thead><tbody>`;
-    const cols = labels.length + 3 + (gran === 'month' || ed ? 3 : 1) + (ed ? 4 : 0); let n = 0;
-    const own = gran === 'week' ? 'w' : gran === 'day' ? 'd' : 'm';
-    PILLARS.filter(p => UI.tblPillar === 'all' || UI.tblPillar === p).forEach(p => {
-        h += `<tr class="sc-group" style="--pc:${PCOLOR[p]}"><td colspan="${cols}"><b>${p}</b>${esc(t('pillar' + p).toUpperCase())}${ed ? ` <button type="button" class="sc-mini" onclick="addKpi('${p}')">${esc(t('addKpi'))}</button>` : ''}</td></tr>`;
-        DB.kpis.forEach((k, ki) => {
-            if (k.p !== p) return; if (!k.parent) n++;
-            const ser = granSeries(k, y, gran), a = ytdResult(k, y);
-            const inp = (f, v, cls = '') => `<input type="text" class="${cls}" value="${esc(v)}" onchange="setKpi(${ki},'${f}',this.value)">`;
-            const direct = i => gran === 'month' ? monthDirect(k, y)[i] : gran === 'week' ? ((rd('weekly', y, k.id) || {})[i + 1] ?? '') : ((rd('daily', y, k.id) || {})[dkey(+UI.dayMonth, i + 1)] ?? '');
-            h += `<tr class="sc-row${k.parent ? ' sc-subrow' : ''}${k.calc ? ' sc-calcrow' : ''}" ${ed ? '' : `onclick="openKpi('${k.id}')"`}><td class="sc-c-num">${k.parent ? '' : n}</td>` +
-                (ed ? `<td class="sc-c-name">${inp('name', k.name, 'left')}</td><td>${inp('resp', k.resp, 'left')}</td><td>${inp('unit', k.unit)}</td><td>${inp('objective', k.objective, 'left')}</td>` +
-                      `<td><select onchange="setKpi(${ki},'cmp',this.value)">${Object.keys(CMP).map(c => `<option value="${c}"${k.cmp === c ? ' selected' : ''}>${esc(t('rule_' + c))}</option>`).join('')}</select></td>` +
-                      `<td>${inp('target', k.target)}</td><td><select onchange="setKpi(${ki},'agg',this.value)"><option value="avg"${k.agg !== 'sum' ? ' selected' : ''}>${esc(t('avg'))}</option><option value="sum"${k.agg === 'sum' ? ' selected' : ''}>${esc(t('sum'))}</option></select></td>`
-                    : `<td class="sc-c-name"><span class="sc-dot" style="background:${stc('overview', a.s)}"></span><span title="${esc(k.formula ? t('formula') + ': ' + k.formula : '')}">${k.parent ? '↳ ' : ''}${esc(k.name)}</span>${k.calc ? ` <em class="qb-badge">${esc(t('avgBadge'))}</em>` : ''}</td>` +
-                      (gran === 'month' ? `<td>${esc(k.resp)}</td><td>${esc(k.unit)}</td><td title="${esc(ruleText(k))}">${esc(k.objective || '—')}</td>` : `<td>${esc(k.unit)}</td>`)) +
-                ser.map((x, i) => {
-                    const s = statusOf(k, x.v, x.c), cur = curIdx === String(i) ? ' sc-cur' : '', der = x.src && x.src !== own ? ' sc-der' : '';
-                    if (ed && k.calc && x.src === 'c') return `<td class="sc-c-m sc-s-${s}${cur} sc-der" id="c-${k.id}-${i}" title="${esc(t('derived_c'))}">${esc(fmt(k, x.v))}</td>`;
-                    return ed ? `<td class="sc-c-m sc-s-${s}${cur}" id="c-${k.id}-${i}"><input type="text" inputmode="decimal" value="${esc(direct(i))}" placeholder="${x.v !== null && der ? esc(fmt(k, x.v)) : ''}" onchange="setVal('${k.id}',${i},this.value)"></td>`
-                              : `<td class="sc-c-m sc-s-${s}${cur}${der}" title="${der ? esc(t('derived_' + x.src)) : ''}">${x.v === null ? '' : esc(fmt(k, x.v))}</td>`;
-                }).join('') +
-                `<td class="sc-c-y sc-s-${a.s}${per === 'ytd' ? ' sc-cur' : ''}" id="y-${k.id}" title="${esc(t(k.agg === 'sum' ? 'sum' : 'avg'))}">${esc(fmt(k, a.v))}</td>` +
-                (ed ? `<td><button type="button" class="cs-x" title="${esc(t('delKpi'))}" onclick="delKpi(${ki})">✕</button></td>` : '') + '</tr>';
-        });
+    const chips=document.getElementById('tbl-chips'),tbl=document.getElementById('tbl');if(!tbl)return;
+    const ed=UI.edit,per=String(UI.period),y=UI.year,gran=UI.gran,labels=granLabels(y,gran),cfg=getTableColumnSettings(),isAdmin=!QBBridge.user||QBBridge.user.role==='ADMIN';
+    const ttl=document.getElementById('tbl-sub');if(ttl)ttl.textContent=granTitle();
+    const metaCols=TABLE_COLUMN_DEFS.filter(c=>cfg[c.key]&&(!c.adminOnly||ed||cfg[c.key]));
+    const canEditMeta=ed&&isAdmin;
+    chips.innerHTML=['all'].concat(PILLARS).map(p=>`<button type="button" class="gantt-chip${UI.tblPillar===p?' on':''}" onclick="setUi('tblPillar','${p}')">${p!=='all'?`<span class="sw" style="background:${PCOLOR[p]}"></span>`:''}${esc(p==='all'?t('allPillars'):t('pillar'+p))} <span class="n">${DB.kpis.filter(k=>counted(k)&&(p==='all'||k.p===p)).length}</span></button>`).join('')+
+      `<span class="view-switch">${['day','week','month'].map(g=>`<button type="button" class="${gran===g?'on':''}" onclick="setUi('gran','${g}')">${esc(t('gran_'+g))}</button>`).join('')}</span>`+
+      (gran==='day'?`<select class="st-select" onchange="setUi('dayMonth', +this.value)">${months().map((m,i)=>`<option value="${i}"${+UI.dayMonth===i?' selected':''}>${esc(m)}</option>`).join('')}</select>`:'')+
+      `<button type="button" class="sc-chip${ed?' on':''}" style="--pc:#16a34a" onclick="toggleEdit()">${esc(ed?t('editDone'):t('edit'))}</button>`+
+      (isAdmin?`<button type="button" class="sc-chip" onclick="openTableColumns()">⚙ Modificar columnas</button>`:'')+
+      `<span class="sc-hint">${esc(t(ed?'editHint_'+gran:'viewHint'))}</span>`;
+    const curIdx=gran==='month'?per:'',annual=cfg.annual;
+    let h='<thead><tr><th class="sc-c-num">#</th><th class="sc-c-name">'+esc(t('colKpi'))+'</th>';
+    metaCols.forEach(c=>{h+=`<th>${esc(c.head())}</th>`;});
+    h+=labels.map((m,i)=>`<th class="sc-c-m${curIdx===String(i)?' sc-cur':''}"${gran==='week'?` title="${esc(weekRange(y,i+1))}"`:''}>${esc(m)}</th>`).join('');
+    if(annual)h+=`<th class="sc-c-y${per==='ytd'?' sc-cur':''}">${esc(t('colYear'))}</th>`;
+    if(ed&&canEditMeta)h+='<th></th>';
+    h+='</tr></thead><tbody>';
+    const cols=2+metaCols.length+labels.length+(annual?1:0)+(ed&&canEditMeta?1:0);
+    const own=gran==='week'?'w':gran==='day'?'d':'m';let n=0;
+    PILLARS.filter(p=>UI.tblPillar==='all'||UI.tblPillar===p).forEach(p=>{
+      h+=`<tr class="sc-group" style="--pc:${PCOLOR[p]}"><td colspan="${cols}"><b>${p}</b>${esc(t('pillar'+p).toUpperCase())}${canEditMeta?` <button type="button" class="sc-mini" onclick="addKpi('${p}')">${esc(t('addKpi'))}</button>`:''}</td></tr>`;
+      DB.kpis.forEach((k,ki)=>{
+       if(k.p!==p)return;if(!k.parent)n++;
+       const ser=granSeries(k,y,gran),a=ytdResult(k,y);
+       const inp=(f,v,cls='')=>`<input type="text" class="${cls}" value="${esc(v)}" onchange="setKpi(${ki},'${f}',this.value)">`;
+       const direct=i=>gran==='month'?monthDirect(k,y)[i]:gran==='week'?((rd('weekly',y,k.id)||{})[i+1]??''):((rd('daily',y,k.id)||{})[dkey(+UI.dayMonth,i+1)]??'');
+       h+=`<tr class="sc-row${k.parent?' sc-subrow':''}${k.calc?' sc-calcrow':''}" ${ed?'':`onclick="openKpi('${k.id}')"`}><td class="sc-c-num">${k.parent?'':n}</td><td class="sc-c-name">${canEditMeta&&ed?inp('name',k.name,'left'):`<span class="sc-dot" style="background:${stc('overview',a.s)}"></span><span title="${esc(k.formula?t('formula')+': '+k.formula:'')}">${k.parent?'↳ ':''}${esc(k.name)}</span>${k.calc?` <em class="qb-badge">${esc(t('avgBadge'))}</em>`:''}`}</td>`;
+       metaCols.forEach(c=>{
+        const value=c.value(k);
+        if(canEditMeta&&ed){
+         if(c.key==='responsible')h+=`<td>${inp('resp',k.resp,'left')}</td>`;
+         else if(c.key==='unit')h+=`<td>${inp('unit',k.unit)}</td>`;
+         else if(c.key==='objective')h+=`<td>${inp('objective',k.objective,'left')}</td>`;
+         else if(c.key==='rule')h+=`<td><select onchange="setKpi(${ki},'cmp',this.value)">${Object.keys(CMP).map(x=>`<option value="${x}"${k.cmp===x?' selected':''}>${esc(t('rule_'+x))}</option>`).join('')}</select></td>`;
+         else if(c.key==='target')h+=`<td>${inp('target',k.target)}</td>`;
+         else if(c.key==='aggregation')h+=`<td><select onchange="setKpi(${ki},'agg',this.value)"><option value="avg"${k.agg!=='sum'?' selected':''}>${esc(t('avg'))}</option><option value="sum"${k.agg==='sum'?' selected':''}>${esc(t('sum'))}</option></select></td>`;
+         else h+=`<td>${esc(value)}</td>`;
+        }else h+=`<td>${esc(value)}</td>`;
+       });
+       ser.forEach((x,i)=>{
+        const grade=gradeCode(direct(i)),status=statusOf(k,x.v,x.c),cur=curIdx===String(i)?' sc-cur':'',der=x.src&&x.src!==own?' sc-der':'';
+        if(ed&&k.calc&&x.src==='c'){h+=`<td class="sc-c-m sc-s-${status}${cur} sc-der" id="c-${k.id}-${i}" title="${esc(t('derived_c'))}">${esc(fmt(k,x.v))}</td>`;return;}
+        if(ed){h+=`<td class="sc-c-m sc-s-${grade?'x':status}${cur}${grade?' qb-grade-'+grade:''}" id="c-${k.id}-${i}"><input type="text" inputmode="${k.category?'text':'decimal'}" class="${grade?'qb-grade-input qb-grade-'+grade:''}" value="${esc(direct(i))}" placeholder="${x.v!==null&&der?esc(fmt(k,x.v)):''}" onchange="setVal('${k.id}',${i},this.value)"></td>`;}
+        else if(grade){h+=`<td class="sc-c-m sc-grade-${grade}${cur}${der}"><span class="qb-grade-pill qb-grade-${grade}">${grade.toUpperCase()}</span></td>`;}
+        else h+=`<td class="sc-c-m sc-s-${status}${cur}${der}" title="${der?esc(t('derived_'+x.src)):''}">${x.v===null?'':esc(fmt(k,x.v))}</td>`;
+       });
+       if(annual)h+=`<td class="sc-c-y sc-s-${a.s}${per==='ytd'?' sc-cur':''}" id="y-${k.id}" title="${esc(t(k.agg==='sum'?'sum':'avg'))}">${esc(fmt(k,a.v))}</td>`;
+       if(ed&&canEditMeta)h+=`<td><button type="button" class="cs-x" title="${esc(t('delKpi'))}" onclick="delKpi(${ki})">✕</button></td>`;
+       h+='</tr>';
+      });
     });
-    tbl.innerHTML = h + '</tbody>';
-    const lg = document.getElementById('tbl-legend');
-    if (lg) lg.innerHTML = [['g', 'legG'], ['y', 'legY'], ['r', 'legR'], ['x', 'legX']].map(([s, k]) => `<span><i style="--c:${s === 'x' ? '#e2e8f0' : stc('overview', s)}"></i>${esc(t(k))}</span>`).join('') + `<span><i style="--c:#fff;border:1px dashed #94a3b8"></i><em>${esc(t('legDerived'))}</em></span>`;
+    tbl.innerHTML=h+'</tbody>';
+    const lg=document.getElementById('tbl-legend');if(lg)lg.innerHTML=[['g','legG'],['y','legY'],['r','legR'],['x','legX']].map(([st,key])=>`<span><i style="--c:${st==='x'?'#e2e8f0':stc('overview',st)}"></i>${esc(t(key))}</span>`).join('')+`<span><i style="--c:#fff;border:1px dashed #94a3b8"></i><em>${esc(t('legDerived'))}</em></span>`;
 }
+
 function setVal(id, i, raw) {
     const k = DB.kpis.find(x => x.id === id); if (!k) return;
     const v = typed(raw), y = UI.year;
@@ -2972,24 +3106,27 @@ function setVal(id, i, raw) {
     else if (UI.gran === 'week') setMap('weekly', k, y, i + 1, v);
     else setMap('daily', k, y, dkey(+UI.dayMonth, i + 1), v);
     commit();
-    const pt = granSeries(k, y)[i], cell = document.getElementById(`c-${id}-${i}`);
-    if (cell) { cell.className = cell.className.replace(/sc-s-\w/, 'sc-s-' + statusOf(k, pt.v, pt.c)); const inp = cell.querySelector('input'); if (inp) inp.placeholder = v === '' && pt.v !== null ? fmt(k, pt.v) : ''; }
+    const pt = granSeries(k, y)[i], cell = document.getElementById(`c-${id}-${i}`), grade=gradeCode(v);
+    if (cell) { cell.className = cell.className.replace(/sc-s-\w/, 'sc-s-' + (grade?'x':statusOf(k, pt.v, pt.c))).replace(/qb-grade-[abc]/g,''); if(grade)cell.classList.add('qb-grade-'+grade); const gi=cell.querySelector('input'); if(gi){gi.classList.remove('qb-grade-a','qb-grade-b','qb-grade-c');if(grade)gi.classList.add('qb-grade-'+grade);}  const inp = cell.querySelector('input'); if (inp) inp.placeholder = v === '' && pt.v !== null ? fmt(k, pt.v) : ''; }
     const yc = document.getElementById('y-' + id); if (yc) { const a = ytdResult(k, y); yc.className = yc.className.replace(/sc-s-\w/, 'sc-s-' + a.s); yc.textContent = fmt(k, a.v); }
     UI.sel[k.p] = id; renderVisuals();
 }
 function setKpi(ki, f, raw) {
+    if (QBBridge.user && QBBridge.user.role !== 'ADMIN') { alert('Solo el administrador general puede modificar la definición de los KPI.'); renderTable(); return; }
     const k = DB.kpis[ki]; if (!k) return;
     k[f] = f === 'target' ? (String(raw).trim() === '' ? '' : (num(raw) ?? '')) : String(raw).trim();
     if (f === 'objective' && k.cmp === 'none') { const po = parseObjective(k[f]); if (po.cmp !== 'none') Object.assign(k, po); }
     commit(); renderAll();
 }
 function addKpi(p) {
+    if (QBBridge.user && QBBridge.user.role !== 'ADMIN') { alert('Solo el administrador general puede agregar KPI.'); return; }
     let i = DB.kpis.length + 1; while (DB.kpis.some(k => k.id === 'k' + i)) i++;
     const k = { id: 'k' + i, p, name: t('newKpi'), unit: '', objective: '', resp: '', cmp: 'none', target: '', agg: 'avg', formula: '' };
     let at = -1; DB.kpis.forEach((x, j) => { if (x.p === p) at = j; });
     DB.kpis.splice(at + 1, 0, k); commit(); renderAll();
 }
 function delKpi(ki) {
+    if (QBBridge.user && QBBridge.user.role !== 'ADMIN') { alert('Solo el administrador general puede quitar KPI.'); return; }
     const k = DB.kpis[ki]; if (!k || !confirm(t('delKpiConfirm', { name: k.name }))) return;
     DB.kpis.splice(ki, 1); DB.kpis.forEach(x => { if (x.calc) x.calc = x.calc.filter(id => id !== k.id); if (x.parent === k.id) delete x.parent; }); DB.kpis.forEach(x => { if (x.calc && !x.calc.length) delete x.calc; });
     ['values', 'weekly', 'daily'].forEach(f => Object.keys(DB[f]).forEach(y => { delete DB[f][y][k.id]; }));
@@ -3036,7 +3173,7 @@ function applySections() {
             tools.dataset.done = '1';
             const fam = CHART_TYPES[chartFam(s.key)] ? chartFam(s.key) : null;
             tools.innerHTML = (fam ? `<select class="chart-type-select" aria-label="${esc(t('studioType'))}" onchange="setStyle('${s.key}', { type: this.value })">${CHART_TYPES[fam].map(ty => `<option value="${ty}"${getStyle(s.key).type === ty ? ' selected' : ''}>${esc(t('ct_' + ty))}</option>`).join('')}</select>` +
-                    `<button type="button" class="chart-gear" title="${esc(t('studioTitle'))}" onclick="openStudio('${s.key}')">⚙<span class="gear-label"> ${esc(t('studioShort'))}</span></button>` +
+                    `<button type="button" class="chart-gear" title="${esc(t('studioTitle'))}" onclick="openStudio('${s.key}')">⚙<span class="gear-label"> Personalizar</span></button>` +
                     `<button type="button" class="chart-gear" title="PNG" onclick="downloadPng('${s.key}')">⬇<span class="gear-label"> PNG</span></button>` : '') +
                 `<button type="button" class="chart-gear chart-del" title="${esc(t('secRemove'))}" onclick="removeSection('${s.key}')">🗑</button>`;
         }
@@ -3160,6 +3297,8 @@ async function exportExcel() {
 }
 
 async function importKpiSheetOnly(wb){
+ if(!(await qbVerifyBackend(true)))return;
+ if(QBBridge.hasPending){alert('Primero presiona Guardar para sincronizar los cambios pendientes; después importa el Excel.');return;}
  const X=await loadXlsx(),ws=wb.Sheets["KPI´s"],rows=X.utils.sheet_to_json(ws,{header:1,defval:'',raw:true});
  const header=rows.findIndex(r=>String(r[1]||'').trim().toLowerCase()==='key performance indicator');if(header<0){alert('No se encontró el encabezado Key Performance Indicator en la hoja KPI´s.');return;}
  const monthCols=[9,10,11,12,13,14,15,16,17,18,19,20],monthNames=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -3443,7 +3582,7 @@ async function openAreaCapture(p){ACTIVE_AREA=p;const names={S:'Seguridad',Q:'Ca
 function closeAreaCapture(){document.getElementById('qb-area-modal').style.display='none';}
 function renderAreaPeriodControls(){const type=document.getElementById('qb-area-period').value,lab=document.getElementById('qb-area-key-label');if(type==='month'){lab.innerHTML='Mes<select id="qb-area-key">'+months().map((m,i)=>`<option value="${String(i+1).padStart(2,'0')}" ${i===new Date().getMonth()?'selected':''}>${esc(m)}</option>`).join('')+'</select>';}else if(type==='week'){const n=weeksInYear(document.getElementById('qb-area-year').value);lab.innerHTML='Semana ISO<select id="qb-area-key">'+Array.from({length:n},(_,i)=>`<option value="${String(i+1).padStart(2,'0')}">W${String(i+1).padStart(2,'0')}</option>`).join('')+'</select>';}else{const today=new Date().toISOString().slice(0,10);lab.innerHTML='Fecha<input id="qb-area-key" type="date" value="'+today+'">';}loadAreaCaptureValues();}
 async function loadAreaCaptureValues(){const host=document.getElementById('qb-area-rows');if(!host)return;try{const data=await qbApi('appData'),type=document.getElementById('qb-area-period').value,year=Number(document.getElementById('qb-area-year').value);AREA_KPIS=(data.kpis||[]).filter(k=>k.pillar===ACTIVE_AREA&&!k.category&&!((data.kpis||[]).some(c=>c.parent===k.id)));AREA_RESULTS=data.results||[];const keyEl=document.getElementById('qb-area-key');let key=type==='month'?`${year}-${keyEl.value}`:type==='week'?`${year}-W${keyEl.value}`:keyEl.value;host.innerHTML=AREA_KPIS.map(k=>{const rec=AREA_RESULTS.find(r=>r.kpiId===k.id&&r.periodType===type&&r.periodKey===key);return `<div class="qb-area-row"><div><b>${esc(k.name)}</b><small>${esc(k.unit||'')} · Responsable: ${esc(k.responsible||'—')} · Objetivo: ${esc(k.objective||'—')}</small></div><input type="text" inputmode="decimal" data-area-kpi="${esc(k.id)}" value="${esc(rec?rec.value:'')}" placeholder="Resultado"></div>`}).join('')||'<p>No hay indicadores asignados a esta área.</p>';}catch(e){host.innerHTML='<p>'+esc(e.message)+'</p>';}}
-async function saveAreaCapture(){const type=document.getElementById('qb-area-period').value,year=Number(document.getElementById('qb-area-year').value),sel=document.getElementById('qb-area-key'),key=type==='month'?`${year}-${sel.value}`:type==='week'?`${year}-W${sel.value}`:sel.value;const inputs=[...document.querySelectorAll('[data-area-kpi]')];let saved=0;try{for(const input of inputs){const value=input.value.trim();if(value==='')continue;const k=AREA_KPIS.find(x=>x.id===input.dataset.areaKpi);await qbApi('saveResult',{kpiId:k.id,year,month:type==='day'?Number(key.slice(5,7)):type==='month'?Number(sel.value):1,periodType:type,periodKey:key,value,comment:''});saved++;}const data=await qbApi('appData');DB=qbDbFromServer(data);localStorage.setItem(DATA_KEY,JSON.stringify(DB));renderAll();alert(`Registros guardados: ${saved}`);await loadAreaCaptureValues();}catch(e){alert('No se pudieron guardar todos los registros. Guardados: '+saved+'. Error: '+e.message);}}
+async function saveAreaCapture(){if(!(await qbVerifyBackend(true)))return;const type=document.getElementById('qb-area-period').value,year=Number(document.getElementById('qb-area-year').value),sel=document.getElementById('qb-area-key'),key=type==='month'?`${year}-${String(sel.value).padStart(2,'0')}`:type==='week'?`${year}-W${String(sel.value).padStart(2,'0')}`:sel.value;const inputs=[...document.querySelectorAll('[data-area-kpi]')];let saved=0;try{for(const input of inputs){const value=input.value.trim();if(value==='')continue;const k=AREA_KPIS.find(x=>x.id===input.dataset.areaKpi);const payload={kpiId:k.id,year,month:type==='day'?Number(key.slice(5,7)):type==='month'?Number(sel.value):1,periodType:type,periodKey:key,value,comment:''};await qbApi('saveResult',payload);qbApplyResultLocal(payload);saved++;}localStorage.setItem(DATA_KEY,JSON.stringify(DB));renderAll();alert(`Registros guardados: ${saved}`);await loadAreaCaptureValues();}catch(e){alert('No se pudieron guardar todos los registros. Guardados: '+saved+'. Error: '+e.message);}}
 // V3.3.0 — Excel por apartado/pilar. La plantilla permite intercambio seguro de resultados.
 function areaExcelKpis(){return DB.kpis.filter(k=>k.p===ACTIVE_AREA);}
 async function exportAreaExcel(){
@@ -3462,7 +3601,7 @@ async function exportAreaExcel(){
 async function importAreaExcel(input){
  const file=input.files&&input.files[0];input.value='';if(!file)return;
  const X=await loadXlsx().catch(()=>null);if(!X){alert('No fue posible cargar el componente de Excel.');return;}
- try{
+ try{if(!(await qbVerifyBackend(true)))return;
   const wb=X.read(await file.arrayBuffer(),{type:'array'}),ws=wb.Sheets['Resultados']||wb.Sheets[wb.SheetNames[0]];if(!ws)throw Error('El archivo no contiene una hoja de resultados.');
   const data=X.utils.sheet_to_json(ws,{defval:'',raw:true});if(!data.length)throw Error('La hoja no contiene registros.');
   const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
@@ -3489,8 +3628,8 @@ async function importAreaExcel(input){
   const preview=`Importación de ${file.name}\nApartado: ${ACTIVE_AREA}\nRegistros válidos: ${items.length}\nFilas con error: ${errors.length}\n\nLos registros con el mismo indicador y periodo se actualizarán. ¿Deseas continuar?`;
   if(!confirm(preview))return;
   let saved=0,failed=0,serverErrors=[];
-  for(let i=0;i<items.length;i+=100){const res=await qbApi('saveBatchResults',{items:items.slice(i,i+100)});saved+=Number(res.saved)||0;failed+=Number(res.failed)||0;serverErrors=serverErrors.concat(res.errors||[]);}
-  const latest=await qbApi('appData');DB=qbDbFromServer(latest);localStorage.setItem(DATA_KEY,JSON.stringify(DB));AREA_RESULTS=latest.results||[];renderAll();await loadAreaCaptureValues();
+  for(let i=0;i<items.length;i+=100){const batch=items.slice(i,i+100),res=await qbApi('saveBatchResults',{items:batch}),bad=new Set((res.errors||[]).map(x=>Number(x.index)));saved+=Number(res.saved)||0;failed+=Number(res.failed)||0;serverErrors=serverErrors.concat(res.errors||[]);batch.forEach((item,j)=>{if(!bad.has(j))qbApplyResultLocal(item);});}
+  localStorage.setItem(DATA_KEY,JSON.stringify(DB));renderAll();await loadAreaCaptureValues();
   const details=[...errors,...serverErrors.map(x=>`Servidor: ${x.error}`)].slice(0,12);
   alert(`Importación terminada.\nGuardados/actualizados: ${saved}\nRechazados por servidor: ${failed}\nFilas inválidas: ${errors.length}${details.length?'\n\nDetalles:\n'+details.join('\n'):''}`);
  }catch(e){alert('No se pudo importar el Excel: '+e.message);}
@@ -3502,7 +3641,7 @@ function closeCustomerSatisfaction(){document.getElementById('qb-csat-modal').st
 async function refreshCustomerSatisfaction(){const host=document.getElementById('qb-csat-forms');host.innerHTML='<p>Cargando evaluaciones…</p>';try{const d=await qbApi('appData');const records=(d.results||[]).filter(r=>['k5toyota','k5'].includes(r.kpiId));CSAT_RECORDS=records;const yr=new Date().getFullYear(),half=new Date().getMonth()<6?'H1':'H2';const items=[{id:'k5toyota',name:'Customer Satisfaction Toyota',type:'halfyear',period:yr+'-'+half,label:'Semestre',periods:[{v:yr+'-H1',t:'Primer semestre (H1)'},{v:yr+'-H2',t:'Segundo semestre (H2)'}]},{id:'k5',name:'Customer Satisfaction TTMX',type:'month',period:yr+'-'+String(new Date().getMonth()+1).padStart(2,'0'),label:'Mes',periods:Array.from({length:12},(_,i)=>({v:yr+'-'+String(i+1).padStart(2,'0'),t:new Date(yr,i,1).toLocaleString('es-MX',{month:'long'})}))}];host.innerHTML=items.map(x=>{const current=records.find(r=>r.kpiId===x.id&&r.periodKey===x.period);return `<div class="qb-csat-box"><b>${x.name}</b><label>Año</label><input type="number" min="2020" max="2100" id="csat-year-${x.id}" value="${yr}" onchange="refreshCsatPeriod('${x.id}')"><label>${x.label}</label><select id="csat-period-${x.id}" onchange="refreshCsatCurrent('${x.id}')">${x.periods.map(o=>`<option value="${o.v}" ${o.v===x.period?'selected':''}>${o.t}</option>`).join('')}</select><label>Evaluación</label><select id="csat-value-${x.id}"><option value="">Sin evaluación</option>${['A','B','C'].map(v=>`<option value="${v}" ${current&&current.value===v?'selected':''}>${v}</option>`).join('')}</select><button onclick="saveCustomerGrade('${x.id}','${x.type}')" style="margin-top:12px;padding:9px 14px;background:#0e7490;color:white;border:0;border-radius:8px;font-weight:700;cursor:pointer">Guardar evaluación</button><small style="display:block;color:#64748b;margin-top:8px">${x.id==='k5toyota'?'Frecuencia semestral':'Frecuencia mensual'}</small></div>`}).join('');renderCustomerGradeChart(records);}catch(e){host.innerHTML='<p>'+esc(e.message)+'</p>';}}
 function refreshCsatPeriod(id){const y=document.getElementById('csat-year-'+id).value,sel=document.getElementById('csat-period-'+id);if(id==='k5toyota')sel.innerHTML=['H1','H2'].map(h=>`<option value="${y}-${h}">${h==='H1'?'Primer semestre':'Segundo semestre'} (${h})</option>`).join('');else sel.innerHTML=Array.from({length:12},(_,i)=>{const k=y+'-'+String(i+1).padStart(2,'0');return `<option value="${k}">${new Date(+y,i,1).toLocaleString('es-MX',{month:'long'})}</option>`}).join('');refreshCsatCurrent(id);}
 function refreshCsatCurrent(id){const period=document.getElementById('csat-period-'+id).value,rec=CSAT_RECORDS.find(r=>r.kpiId===id&&r.periodKey===period);document.getElementById('csat-value-'+id).value=rec?rec.value:'';}
-async function saveCustomerGrade(id,type){const periodKey=document.getElementById('csat-period-'+id).value,value=document.getElementById('csat-value-'+id).value;if(!value){alert('Selecciona A, B o C.');return;}const year=Number(periodKey.slice(0,4)),month=type==='halfyear'?(periodKey.endsWith('H1')?6:12):Number(periodKey.slice(5,7));try{await qbApi('saveResult',{kpiId:id,year,month,periodType:type,periodKey,value,comment:''});alert('Evaluación guardada correctamente.');await refreshCustomerSatisfaction();const data=await qbApi('appData');DB=qbDbFromServer(data);localStorage.setItem(DATA_KEY,JSON.stringify(DB));renderAll();}catch(e){alert('No se pudo guardar: '+e.message);}}
+async function saveCustomerGrade(id,type){if(!(await qbVerifyBackend(true)))return;const periodKey=document.getElementById('csat-period-'+id).value,value=document.getElementById('csat-value-'+id).value;if(!value){alert('Selecciona A, B o C.');return;}const year=Number(periodKey.slice(0,4)),month=type==='halfyear'?(periodKey.endsWith('H1')?6:12):Number(periodKey.slice(5,7)),payload={kpiId:id,year,month,periodType:type,periodKey,value,comment:''};try{await qbApi('saveResult',payload);qbApplyResultLocal(payload);localStorage.setItem(DATA_KEY,JSON.stringify(DB));alert('Evaluación guardada correctamente.');await refreshCustomerSatisfaction();renderAll();}catch(e){alert('No se pudo guardar: '+e.message);}}
 function renderCustomerGradeChart(records){
  const groups=[{id:'k5toyota',name:'Toyota',frequency:'Semestral'},{id:'k5',name:'TTMX',frequency:'Mensual'}];
  const letters=['A','B','C'];
@@ -3515,7 +3654,7 @@ function renderCustomerGradeChart(records){
   return `<section class="qb-csat-group" aria-label="${group.name}: ${group.frequency}">
    <div class="qb-csat-group-head"><b>${group.name}</b><span>${group.frequency}</span></div>
    <div class="qb-csat-bars" role="img" aria-label="${group.name}: ${counts.map(item=>item.letter+' '+item.count).join(', ')}">
-    ${counts.map(item=>`<div class="qb-csat-bar"><div class="qb-csat-bar-track"><i style="height:${Math.max(item.count?4:2,item.count/max*82)}px"></i></div><b>${item.letter}: ${item.count}</b></div>`).join('')}
+    ${counts.map(item=>`<div class="qb-csat-bar qb-csat-bar-${item.letter.toLowerCase()}"><div class="qb-csat-bar-track"><i style="height:${Math.max(item.count?4:2,item.count/max*82)}px"></i></div><b>${item.letter}: ${item.count}</b></div>`).join('')}
    </div>
    <div class="qb-csat-total">Total de evaluaciones: ${total}</div>
   </section>`;
