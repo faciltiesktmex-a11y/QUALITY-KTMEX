@@ -1160,7 +1160,7 @@ body.qb-locked>*:not(#qb-login){visibility:hidden}#qb-userbar{position:fixed;rig
 #qb-area-modal{position:fixed;inset:0;z-index:7900;background:#0f172a99;display:none;align-items:center;justify-content:center;padding:18px}#qb-area-card{background:#fff;border-radius:18px;padding:22px;width:min(100%,900px);max-height:92vh;overflow:auto;color:#172033}#qb-area-card h2{margin:0 0 6px}#qb-area-controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}#qb-area-controls label{display:grid;gap:5px;font-size:12px;font-weight:700}#qb-area-controls select,#qb-area-controls input{padding:9px;border:1px solid #cbd5e1;border-radius:8px}#qb-area-rows{display:grid;gap:10px}.qb-area-row{display:grid;grid-template-columns:minmax(180px,1fr) minmax(120px,220px);gap:14px;align-items:center;padding:12px;border:1px solid #e2e8f0;border-radius:10px}.qb-area-row small{display:block;color:#64748b;margin-top:4px}.qb-area-row input{padding:10px;border:1px solid #cbd5e1;border-radius:8px;width:100%}.qb-area-actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}.qb-area-actions button{padding:10px 15px;border:0;border-radius:9px;background:#0e7490;color:white;font-weight:700;cursor:pointer}@media(max-width:600px){.qb-area-row{grid-template-columns:1fr}}
 
 
-/* V3.5.0 · administración de usuarios, contraseña inicial y aviso de actualización */
+/* V3.5.1 · bridge de datos, guardado central, administración de usuarios y avisos */
 #qb-users-btn{border:0;border-radius:16px;padding:7px 11px;background:#dcfce7;color:#166534;font-weight:800;cursor:pointer}
 #qb-users-modal,#qb-temp-pass-modal,#qb-version-modal{position:fixed;inset:0;z-index:8800;background:#0f172a99;display:none;align-items:center;justify-content:center;padding:16px}
 #qb-users-card,#qb-temp-pass-card,#qb-version-card{background:#fff;color:#172033;border-radius:18px;padding:22px;width:min(100%,1000px);max-height:92vh;overflow:auto;box-shadow:0 24px 70px #0004}
@@ -1357,7 +1357,7 @@ body.qb-locked>*:not(#qb-login){visibility:hidden}#qb-userbar{position:fixed;rig
     <div class="sec-empty" id="sec-empty" style="display:none;"><div data-i18n="secEmpty">All sections are hidden.</div><button type="button" class="btn" onclick="restoreAllSections()" data-i18n="secRestoreAll">Restore all</button></div>
     <footer class="foot">
         <span class="foot-brand">◆ <b data-i18n="appTitle">KTMEX - KPI Board</b></span>
-        <span class="foot-meta"><span data-i18n="footerText">KTMEX · KPI Balanced Scorecard — changes remain pending until you press Guardar.</span> · KTMEX - KPI Board V3.4.0 <span id="foot-upd"></span></span>
+        <span class="foot-meta"><span data-i18n="footerText">KTMEX · KPI Balanced Scorecard — changes remain pending until you press Guardar.</span> · KTMEX - KPI Board V3.5.1 <span id="foot-upd"></span></span>
     </footer>
 
     <div class="sec-pop" id="sec-pop" role="dialog"></div>
@@ -1436,7 +1436,7 @@ body.qb-locked>*:not(#qb-login){visibility:hidden}#qb-userbar{position:fixed;rig
 <div id="qb-force-password-modal"><div id="qb-force-password-card"><div class="qb-force-mark">K<span>Q</span></div><h2>Actualiza tu contraseña</h2><p>Por seguridad, debes sustituir tu contraseña temporal antes de usar KTMEX - KPI Board.</p><label>Contraseña temporal / actual<input id="qb-force-current" type="password" autocomplete="current-password" required></label><label>Nueva contraseña (mínimo 12 caracteres)<input id="qb-force-new" type="password" autocomplete="new-password" required minlength="12"></label><label>Confirmar nueva contraseña<input id="qb-force-confirm" type="password" autocomplete="new-password" required minlength="12"></label><div id="qb-force-error" role="alert"></div><button type="button" id="qb-force-save" onclick="qbSubmitForcedPassword()">Guardar nueva contraseña</button></div></div>
 <div id="qb-version-modal" onclick="if(event.target===this)qbCloseVersionNotes()"><div id="qb-version-card"><div class="qb-version-kicker">KTMEX · KPI BOARD</div><h2 id="qb-version-title">Novedades de la versión</h2><p>El sistema se actualizó. Estos son los cambios incluidos:</p><ul id="qb-version-list"></ul><div class="qb-version-actions"><button type="button" onclick="qbCloseVersionNotes()">Entendido</button></div></div></div>
 <script>
-window.QB_CONFIG={API_URL:'https://script.google.com/macros/s/AKfycbyjhOeEPVJ70v745Hu9G2rrLA-sWOjxfhjNdSh223H04rWDNlQ3y9-IKBXRUk8D8wEv/exec',VERSION:'3.5.0'};
+window.QB_CONFIG={API_URL:'https://script.google.com/macros/s/AKfycbyjhOeEPVJ70v745Hu9G2rrLA-sWOjxfhjNdSh223H04rWDNlQ3y9-IKBXRUk8D8wEv/exec',VERSION:'3.5.1'};
 const QBBridge={token:sessionStorage.getItem('qb_token')||'',user:null,remote:new Map(),remoteKpis:new Map(),tableColumns:null,backendVersion:null,saving:false,queued:false,hasPending:false};
 let QB_USERS=[],QB_EDITING_USER=null;
 async function qbApi(action,data={}){const r=await fetch(QB_CONFIG.API_URL,{method:'POST',mode:'cors',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:QBBridge.token,...data})});const t=await r.text();let j;try{j=JSON.parse(t)}catch(e){throw Error('Respuesta no válida de Google Apps Script.')}if(!j.success){if(j.code==='AUTH'){sessionStorage.removeItem('qb_token');QBBridge.token='';document.body.classList.add('qb-locked');document.getElementById('qb-login').style.display='grid'}throw Error(j.error||'Error de conexión.')}return j;}
@@ -1497,6 +1497,12 @@ async function qbCopyTempPassword(){const el=document.getElementById('qb-temp-pa
 // ── Aviso de actualización y novedades al volver a iniciar sesión ─────
 const QB_VERSION_KEY='ktmex_kpi_board_version_vista';
 const QB_RELEASE_NOTES={
+ '3.5.1':[
+  'Se corrige el inicio de sesión: se agrega el adaptador que transforma los datos de Google Sheets al modelo interno del dashboard.',
+  'Se completa la sincronización central: Guardar envía resultados diarios, semanales, mensuales y semestrales modificados y conserva los rechazos pendientes.',
+  'Se completa la actualización local de resultados después de guardar capturas de áreas y Customer Satisfaction.',
+  'Se sincronizan cambios de catálogo para el administrador general y las bajas lógicas conservan los históricos.'
+ ],
  '3.5.0':[
   'Nueva administración de usuarios para Dulce Rangel con permiso exclusivo para gestionar cuentas.',
   'Alta de usuarios con contraseña temporal generada automáticamente y cambio obligatorio en el primer ingreso.',
@@ -1519,7 +1525,7 @@ setTimeout(qbCheckPublishedVersion,8000);setInterval(qbCheckPublishedVersion,15*
 </script>
 <script>
 // =====================================================================
-// KTMEX - KPI BOARD v3.5.0 — KPI Balanced Scorecard (SQDCP)
+// KTMEX - KPI BOARD v3.5.1 — KPI Balanced Scorecard (SQDCP)
 // Source: KPI_Balanced_Scorecard_KTMEX.xlsx, sheet "2026".
 // v1.1: chart customizer, day / week / month views, KPI pop-up, Excel export/import,
 //       year-over-year comparison.
@@ -2442,6 +2448,167 @@ function ensureYear(y) { if (!DB.values[y]) DB.values[y] = {}; }
 function setMonth(k, y, m, v) { if (typeof QBBridge!=='undefined' && QBBridge.user && QBBridge.user.role!=='ADMIN' && QBBridge.user.pillar!==k.p) { alert('No tienes permiso para modificar este pilar.'); return; } ensureYear(y); const a = monthDirect(k, y); a[m] = v; DB.values[y][k.id] = a; }
 function setMap(kind, k, y, key, v) { if (typeof QBBridge!=='undefined' && QBBridge.user && QBBridge.user.role!=='ADMIN' && QBBridge.user.pillar!==k.p) { alert('No tienes permiso para modificar este pilar.'); return; } ensureYear(y); const o = (DB[kind][y] = DB[kind][y] || {}), x = (o[k.id] = o[k.id] || {}); if (v === '' || v === null) delete x[key]; else x[key] = v; }
 const typed = v => { const s = String(v ?? '').trim(), n = num(s); return s === '' ? '' : (n === null ? s : n); };
+
+// ---------- central Google Sheets bridge (V3.5.1) ----------
+function qbNormalizePeriodType_(value){
+    const t=String(value||'month').toLowerCase();
+    return ({monthly:'month',weekly:'week',daily:'day',semester:'halfyear'})[t]||t;
+}
+function qbNormalizePeriodKey_(type, row){
+    let key=String(row.periodKey||'').trim(), year=Number(row.year)||0, month=Number(row.month)||0;
+    if(type==='month'){
+        const m=key.match(/^(\d{4})[-/](\d{1,2})(?:[-/]\d{1,2})?$/);
+        if(m){year=Number(m[1]);month=Number(m[2]);}
+        if(!year||!month){
+            if(!year&&/^\d{4}/.test(key))year=Number(key.slice(0,4));
+            if(!month&&Number.isInteger(month)&&month>=1&&month<=12)month=Number(row.month);
+        }
+        if(!year||month<1||month>12)return '';
+        return year+'-'+String(month).padStart(2,'0');
+    }
+    if(type==='day'){
+        const m=key.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+        return m?m[1]+'-'+String(+m[2]).padStart(2,'0')+'-'+String(+m[3]).padStart(2,'0'):'';
+    }
+    if(type==='week'){
+        const m=key.match(/^(\d{4})-W(\d{1,2})$/i);
+        return m?m[1]+'-W'+String(+m[2]).padStart(2,'0'):'';
+    }
+    if(type==='halfyear'){
+        const m=key.match(/^(\d{4})-H([12])$/i);
+        return m?m[1]+'-H'+m[2]:'';
+    }
+    return '';
+}
+function qbRecordMapKey_(kpiId,type,key){return String(kpiId)+'|'+type+'|'+String(key);}
+function qbMapResultIntoDb_(db,row){
+    const id=String(row.kpiId||''); if(!id)return;
+    const type=qbNormalizePeriodType_(row.periodType),key=qbNormalizePeriodKey_(type,row);
+    if(!key)return;
+    const year=Number(key.slice(0,4)),value=(row.value===null||row.value===undefined)?'':row.value;
+    if(type==='month'){
+        db.values[year]=db.values[year]||{};
+        const a=Array.isArray(db.values[year][id])?db.values[year][id].slice():Array(12).fill('');
+        while(a.length<12)a.push('');a[Number(key.slice(5,7))-1]=value;db.values[year][id]=a;
+    }else if(type==='week'){
+        db.weekly[year]=db.weekly[year]||{};db.weekly[year][id]=db.weekly[year][id]||{};
+        db.weekly[year][id][String(Number(key.slice(6,8)))]=value;
+    }else if(type==='day'){
+        db.daily[year]=db.daily[year]||{};db.daily[year][id]=db.daily[year][id]||{};
+        db.daily[year][id][key.slice(5,7)+'-'+key.slice(8,10)]=value;
+    }else if(type==='halfyear'){
+        db.semiannual[year]=db.semiannual[year]||{};db.semiannual[year][id]=db.semiannual[year][id]||{};
+        db.semiannual[year][id][key.endsWith('H1')?'1':'2']=value;
+    }
+}
+function qbDbFromServer(payload){
+    if(!payload||payload.success!==true||!Array.isArray(payload.kpis)||!Array.isArray(payload.results))
+        throw new Error('La base central respondió con una estructura incompleta. Verifica que Apps Script esté actualizado a V3.5.1.');
+    const kpis=payload.kpis.map(raw=>{
+        const id=String(raw.id||raw.kpiId||'');
+        const k={id,p:String(raw.pillar||raw.p||'Q'),name:String(raw.name||''),unit:String(raw.unit||''),
+            objective:String(raw.objective||''),resp:String(raw.responsible||raw.resp||''),
+            cmp:String(raw.comparison||raw.cmp||'none'),target:(raw.target===''||raw.target===null||raw.target===undefined)?'':Number(raw.target),
+            agg:String(raw.aggregation||raw.agg||'avg'),formula:String(raw.formula||'')};
+        const parent=String(raw.parent||'');if(parent)k.parent=parent;
+        if(['k5','k5toyota'].includes(id)||/grade\s*a\/b\/c/i.test(k.unit)||/customer satisfaction/i.test(k.name)){
+            k.category=true;k.cadence=id==='k5toyota'?'halfyear':'month';
+        }
+        return k;
+    }).filter(k=>k.id&&PILLARS.includes(k.p));
+    // Parent -> children list required by the original dashboard calculation engine.
+    kpis.forEach(k=>{const children=kpis.filter(c=>c.parent===k.id).map(c=>c.id);if(children.length)k.calc=children;});
+    const db={app:'ktmex-quality-board',version:3,updated:new Date().toISOString(),kpis,values:{},weekly:{},daily:{},semiannual:{}};
+    QBBridge.remote=new Map();
+    (payload.results||[]).forEach(row=>{
+        const type=qbNormalizePeriodType_(row.periodType),key=qbNormalizePeriodKey_(type,row);
+        if(!key)return;
+        const value=(row.value===null||row.value===undefined)?'':row.value;
+        QBBridge.remote.set(qbRecordMapKey_(row.kpiId,type,key),value);
+        qbMapResultIntoDb_(db,Object.assign({},row,{periodType:type,periodKey:key}));
+        if(row.updatedAt&&String(row.updatedAt)>db.updated)db.updated=String(row.updatedAt);
+    });
+    QBBridge.remoteKpis=new Map(kpis.map(k=>[k.id,Object.assign({},k)]));
+    QBBridge.tableColumns=payload.tableColumns||null;
+    return sanitizeDB(db)||db;
+}
+function qbApplyResultLocal(item){
+    if(!DB||!item)return;
+    const row=Object.assign({},item),type=qbNormalizePeriodType_(row.periodType),key=qbNormalizePeriodKey_(type,row);
+    if(!key)throw new Error('No se pudo actualizar la vista local: periodo inválido.');
+    row.periodType=type;row.periodKey=key;qbMapResultIntoDb_(DB,row);
+    QBBridge.remote.set(qbRecordMapKey_(row.kpiId,type,key),row.value==null?'':row.value);
+    DB.updated=new Date().toISOString();MEMO=new Map();
+}
+function qbBuildLocalResultMap_(){
+    const map=new Map();
+    const allowed=new Set((DB&&DB.kpis||[]).map(k=>String(k.id)));
+    Object.keys(DB.values||{}).forEach(y=>Object.keys(DB.values[y]||{}).forEach(id=>{
+        if(!allowed.has(String(id)))return;const arr=DB.values[y][id]||[];
+        for(let m=0;m<12;m++){const v=arr[m];if(v!==''&&v!==null&&v!==undefined){const key=`${id}|month|${y}-${String(m+1).padStart(2,'0')}`;map.set(key,{kpiId:id,year:+y,month:m+1,periodType:'month',periodKey:`${y}-${String(m+1).padStart(2,'0')}`,value:v,comment:''});}}
+    }));
+    Object.keys(DB.weekly||{}).forEach(y=>Object.keys(DB.weekly[y]||{}).forEach(id=>{
+        if(!allowed.has(String(id)))return;Object.entries(DB.weekly[y][id]||{}).forEach(([w,v])=>{if(v===''||v===null||v===undefined)return;const ww=String(Number(w)).padStart(2,'0'),key=`${y}-W${ww}`;map.set(`${id}|week|${key}`,{kpiId:id,year:+y,month:1,periodType:'week',periodKey:key,value:v,comment:''});});
+    }));
+    Object.keys(DB.daily||{}).forEach(y=>Object.keys(DB.daily[y]||{}).forEach(id=>{
+        if(!allowed.has(String(id)))return;Object.entries(DB.daily[y][id]||{}).forEach(([md,v])=>{if(v===''||v===null||v===undefined)return;const mmdd=String(md).split('-');if(mmdd.length!==2)return;const key=`${y}-${String(+mmdd[0]).padStart(2,'0')}-${String(+mmdd[1]).padStart(2,'0')}`;map.set(`${id}|day|${key}`,{kpiId:id,year:+y,month:+mmdd[0],periodType:'day',periodKey:key,value:v,comment:''});});
+    }));
+    Object.keys(DB.semiannual||{}).forEach(y=>Object.keys(DB.semiannual[y]||{}).forEach(id=>{
+        if(!allowed.has(String(id)))return;Object.entries(DB.semiannual[y][id]||{}).forEach(([h,v])=>{if(v===''||v===null||v===undefined)return;const key=`${y}-H${h}`;map.set(`${id}|halfyear|${key}`,{kpiId:id,year:+y,month:h==='1'?6:12,periodType:'halfyear',periodKey:key,value:v,comment:''});});
+    }));
+    return map;
+}
+function qbSameResult_(a,b){
+    if(a===null||a===undefined)a='';if(b===null||b===undefined)b='';
+    if(String(a).trim()===''&&String(b).trim()==='')return true;
+    const na=Number(a),nb=Number(b);
+    if(String(a).trim()!==''&&String(b).trim()!==''&&Number.isFinite(na)&&Number.isFinite(nb))return Math.abs(na-nb)<1e-9;
+    return String(a).trim().toUpperCase()===String(b).trim().toUpperCase();
+}
+function qbKpiPayload_(k){return {id:k.id,pillar:k.p,name:k.name,unit:k.unit,objective:k.objective,responsible:k.resp,comparison:k.cmp||'none',target:k.target,aggregation:k.agg||'avg',formula:k.formula||'',parent:k.parent||''};}
+async function saveQualityBoardNow(){
+    const btn=document.getElementById('btn-save-central');if(QBBridge.saving)return;
+    if(!(await qbVerifyBackend(true)))return;
+    QBBridge.saving=true;if(btn){btn.disabled=true;btn.textContent='Guardando…';}
+    let saved=0,rejected=0,details=[];
+    try{
+        // Synchronize KPI definitions only for the global administrator.
+        if(QBBridge.user&&QBBridge.user.role==='ADMIN'){
+            const currentIds=new Set(DB.kpis.map(k=>String(k.id)));
+            const changed=DB.kpis.filter(k=>{
+                const old=QBBridge.remoteKpis.get(String(k.id));
+                if(!old)return true;
+                return JSON.stringify(qbKpiPayload_(k))!==JSON.stringify(qbKpiPayload_(old));
+            }).map(qbKpiPayload_);
+            if(changed.length){const r=await qbApi('saveKpis',{kpis:changed});saved+=Number(r.saved)||0;rejected+=Number(r.failed)||0;(r.errors||[]).forEach(e=>details.push(`KPI ${e.id||e.index}: ${e.error}`));}
+            const removed=[...QBBridge.remoteKpis.keys()].filter(id=>!currentIds.has(id));
+            if(removed.length){const r=await qbApi('deactivateKpis',{ids:removed});if(r.deactivated!==undefined)saved+=Number(r.deactivated)||0;}
+        }
+        // Compare local periods to the central snapshot. Only changed/new/cleared rows are sent.
+        const local=qbBuildLocalResultMap_(),activeIds=new Set(DB.kpis.map(k=>String(k.id))),allKeys=new Set(local.keys());
+        QBBridge.remote.forEach((v,key)=>{const id=String(key).split('|')[0];if(activeIds.has(id))allKeys.add(key);});
+        const outgoing=[];
+        allKeys.forEach(key=>{
+            const id=String(key).split('|')[0];if(!activeIds.has(id))return;
+            const loc=local.get(key),remote=QBBridge.remote.get(key);
+            const val=loc?loc.value:'';
+            if(!QBBridge.remote.has(key)||!qbSameResult_(val,remote)){
+                if(loc)outgoing.push(loc);
+                else {const parts=key.split('|'),type=parts[1],periodKey=parts.slice(2).join('|'),year=Number(periodKey.slice(0,4));outgoing.push({kpiId:id,year,month:type==='month'?Number(periodKey.slice(5,7)):type==='day'?Number(periodKey.slice(5,7)):type==='halfyear'?(periodKey.endsWith('H1')?6:12):1,periodType:type,periodKey,value:'',comment:''});}
+            }
+        });
+        for(let i=0;i<outgoing.length;i+=100){
+            const batch=outgoing.slice(i,i+100),r=await qbApi('saveBatchResults',{items:batch}),bad=new Set((r.errors||[]).map(e=>Number(e.index)));
+            saved+=Number(r.saved)||0;rejected+=Number(r.failed)||0;
+            (r.errors||[]).forEach(e=>details.push(`${e.kpiId||'KPI'} · ${e.periodType||''} ${e.periodKey||''}: ${e.error}`));
+            batch.forEach((item,j)=>{if(!bad.has(j)){QBBridge.remote.set(qbRecordMapKey_(item.kpiId,qbNormalizePeriodType_(item.periodType),item.periodKey),item.value==null?'':item.value);}});
+        }
+        // Refresh authoritative server data only when all operations succeeded.
+        if(rejected===0){const latest=await qbApi('appData');DB=qbDbFromServer(latest);localStorage.setItem(DATA_KEY,JSON.stringify(DB));qbSetPending(false);renderAll();alert(`Sincronización terminada.\nRegistros y definiciones guardados: ${saved}.\nRechazados: 0.`);}
+        else {localStorage.setItem(DATA_KEY,JSON.stringify(DB));qbSetPending(true);alert(`No se pudieron sincronizar todos los cambios.\nGuardados: ${saved}\nRechazados: ${rejected}\n\n${details.slice(0,12).join('\n')}\n\nLos cambios no guardados permanecen en este navegador. Corrige los registros indicados y vuelve a presionar Guardar.`);}
+    }catch(e){qbSetPending(true);alert('No se pudo completar la sincronización con la base central: '+e.message+'\nLos cambios locales se conservaron.');}
+    finally{QBBridge.saving=false;if(btn){btn.disabled=false;btn.textContent=QBBridge.hasPending?'💾 Guardar cambios *':'💾 Guardar';}}
+}
 
 // memo cache — cleared on every data change / render
 let MEMO = new Map();
